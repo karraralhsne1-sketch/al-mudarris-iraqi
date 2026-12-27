@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b16b8">
-<title>المدرس العراقي | اختبر. تطوّر. تميّز.</title>
+<title>شد حيلك | اختبر. تطوّر. تميّز.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,27 +29,109 @@ footer{padding:25px 0 35px;text-align:center;color:#d9c8ff;font-size:11px;border
 @media(max-width:440px){.wrap{width:calc(100% - 30px)}h1{font-size:43px}.lead{font-size:14px}.art{height:315px}.disc{width:230px;height:230px}.orbit{width:300px;height:130px}.orbit.o2{width:300px;height:160px}.book{transform:scale(.72) rotate(-9deg) rotateY(-17deg)}.float{padding:9px 11px}.float b{font-size:10px}.float small{font-size:9px}.f3{top:130px}.grid{grid-template-columns:1fr 1fr}.panelhead h3{font-size:18px}}
 @media(prefers-reduced-transparency:reduce){.glass,.float,.panel,.stage,.subject,.mobilebar{backdrop-filter:none;background:#5720b7}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== SHID HAYLAK / CINEMATIC PURPLE SYSTEM ===== */
+:root{
+ --p:#8A18FF;--p2:#B02CFF;--p3:#D18BFF;--deep:#16002F;
+ --ink:#fff;--muted:#E9D3FF;--glass:rgba(151,55,255,.19);
+ --stroke:rgba(221,173,255,.48);--shadow:0 28px 90px rgba(12,0,35,.62)
+}
+body{background:#17002f}
+body:before{
+ background:
+ radial-gradient(ellipse at 52% 5%,rgba(181,48,255,.68) 0,transparent 34%),
+ radial-gradient(ellipse at 4% 44%,rgba(108,0,255,.38) 0,transparent 34%),
+ radial-gradient(ellipse at 92% 78%,rgba(160,20,255,.34) 0,transparent 32%),
+ linear-gradient(145deg,#100020 0%,#26004D 28%,#4B078B 57%,#1A0036 100%);
+}
+body:after{opacity:.19;background-image:radial-gradient(rgba(229,190,255,.9) .7px,transparent .8px);background-size:25px 25px}
+.glow{opacity:.7;filter:blur(90px)}.g1{background:#A600FF;width:430px;height:430px}.g2{background:#5B00FF;width:520px;height:520px}
+header{background:rgba(25,0,51,.76);border-bottom:1px solid rgba(210,150,255,.45);box-shadow:0 8px 35px #10002088}
+header:after{content:"";position:absolute;bottom:-1px;right:0;width:34%;height:2px;background:linear-gradient(90deg,transparent,#E7B7FF,#8D22FF);box-shadow:0 0 15px #C45BFF}
+.brandmark{background:linear-gradient(145deg,#F1D8FF 0%,#C46BFF 35%,#6D13C7 75%,#39006E 100%);color:white;box-shadow:inset 3px 3px 7px #fff9,inset -5px -6px 12px #26004f99,0 0 22px #B44DFF99,0 12px 30px #0d002c}
+.glass{border:1px solid rgba(235,199,255,.62);background:linear-gradient(135deg,rgba(209,142,255,.32),rgba(91,0,166,.22));box-shadow:inset 0 1px 1px #fff8,inset 0 -8px 18px #41007844,0 12px 32px #0e002d77,0 0 0 1px #8d2be522;backdrop-filter:blur(22px);border-radius:18px}
+.glass:hover{background:linear-gradient(135deg,rgba(235,190,255,.42),rgba(120,0,220,.3));box-shadow:inset 0 1px 2px #fff,0 18px 45px #0c002e99,0 0 24px #B34DFF77}
+.glass.primary{background:linear-gradient(135deg,#DFA5FF,#9C38F5 52%,#5D0DB5);color:#fff;border-color:#F0D5FF;box-shadow:inset 0 2px 3px #fff9,inset 0 -7px 15px #39006c77,0 13px 35px #0b002d99,0 0 25px #A82DFF77}
+.kicker{background:linear-gradient(110deg,#a52aff45,#4b008b66);border-color:#dca9ff77;box-shadow:inset 0 1px #fff5,0 0 24px #a42cff33}
+.dot{background:#F3D6FF;box-shadow:0 0 0 5px #ce83ff28,0 0 18px #e6aaff}
+h1{ text-shadow:0 8px 45px #080014aa}
+h1 span{color:#E7B7FF;text-shadow:0 0 18px #D46BFF,0 0 42px #A323FF99}
+.lead,.screen-title p{color:#E8D0FF}
+.art .disc{background:radial-gradient(circle at 30% 20%,#F0C9FF 0,#B84CFF 23%,#8118E8 48%,#3A007A 78%,#19002E 100%);box-shadow:inset -28px -35px 60px #16002fbb,inset 18px 18px 36px #fff7,0 45px 100px #080015cc,0 0 65px #9D24FF88}
+.orbit{border:2px solid #E4B8FF99;box-shadow:0 0 9px #fff8,0 0 26px #B23BFF88,inset 0 0 16px #A32DFF44}
+.orbit.o2{border-color:#9D4BFFaa}
+.book{filter:drop-shadow(28px 32px 28px #090014cc) drop-shadow(0 0 18px #A72BFF77)}
+.bookface{background:linear-gradient(145deg,#DFA6FF 0%,#A342F2 35%,#6411B7 70%,#31005C 100%);color:#fff;border:1px solid #F0D2FF;box-shadow:inset 9px 0 0 #ffffff35,inset -8px 0 0 #26004e,inset 0 0 32px #e6b6ff55}
+.bookface:before{border:1px solid #F1D5FF99}
+.bookface small{color:#F4DFFF}
+.float{background:linear-gradient(135deg,rgba(210,145,255,.42),rgba(65,0,120,.48));border:1px solid #E6BFFF99;box-shadow:inset 0 1px 2px #fff9,inset 0 -10px 20px #24004455,0 20px 50px #09001f99,0 0 22px #A52DFF44}
+.float .ico{background:linear-gradient(145deg,#F3D9FF,#B34DFF 50%,#5B0AA9);color:white;box-shadow:inset 2px 2px 5px #fff9,inset -4px -5px 8px #26004788,0 5px 13px #100020aa,0 0 15px #D78AFF99}
+.eyebrow{color:#E6B7FF;text-shadow:0 0 15px #B84DFF77}
+.screen{position:relative}
+.screen:not(#home):before{content:"";position:absolute;top:18px;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,#7D17D9 12%,#E4B0FF 50%,#7D17D9 88%,transparent);box-shadow:0 0 14px #B33DFF99}
+.screen-title{position:relative;padding-bottom:24px}
+.screen-title:after{content:"";position:absolute;bottom:0;right:12%;left:12%;height:2px;background:linear-gradient(90deg,transparent,#B14CFF,#F1CFFF,#B14CFF,transparent);box-shadow:0 0 18px #A52EFF}
+.screen-title h2{ text-shadow:0 5px 24px #10001f99}
+.stage,.panel,.subject{
+ background:linear-gradient(145deg,rgba(174,79,255,.27),rgba(56,0,106,.46) 58%,rgba(26,0,52,.68));
+ border:1px solid rgba(220,166,255,.58);
+ box-shadow:inset 0 1px 1px #fff7,inset 0 -18px 28px #1a003b55,0 22px 50px #09001999,0 0 0 1px #9b3aff22;
+ backdrop-filter:blur(20px)
+}
+.stage:before{content:"";position:absolute;top:0;right:18px;left:18px;height:2px;background:linear-gradient(90deg,transparent,#F2D5FF,#A33BFF,transparent);box-shadow:0 0 15px #C16AFF}
+.stage:after{background:radial-gradient(circle,#D88CFF4d,#7B1DFF00 72%)}
+.stage:hover,.subject:hover{transform:translateY(-8px) scale(1.015);border-color:#F0D5FF;box-shadow:inset 0 1px 2px #fff9,0 28px 65px #080017bb,0 0 35px #A82EFF66}
+.stage .symbol,.subject .icon{
+ background:linear-gradient(145deg,#F1D5FF 0%,#C06AFF 35%,#8120D4 70%,#450078 100%);
+ color:#fff;border:1px solid #F0D5FF99;
+ box-shadow:inset 3px 3px 8px #fff9,inset -6px -8px 13px #29004f99,0 9px 19px #10002099,0 0 22px #B14BFF66;
+ text-shadow:0 2px 4px #300052
+}
+.stage .symbol{width:64px;height:64px;border-radius:21px;font-size:29px}
+.subject .icon{width:58px;height:58px;border-radius:19px;font-size:24px}
+.grid .choice{background:linear-gradient(135deg,#A940F044,#42007877);border:1px solid #DCA9FF88;box-shadow:inset 0 1px #fff6,0 9px 24px #0a001e77}
+.grid .choice:before{content:"✦";display:inline-block;margin-left:9px;color:#E8B8FF;text-shadow:0 0 12px #C45BFF}
+.grid .choice:hover{background:linear-gradient(135deg,#C46AFF66,#6100B888);border-color:#F5DCFF}
+.panel{position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;right:7%;left:7%;height:2px;background:linear-gradient(90deg,transparent,#F0CFFF,#A52CFF,transparent);box-shadow:0 0 18px #B74DFF}
+.panelhead{padding-bottom:17px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,transparent,#8E2DE0,#E7B9FF,#8E2DE0,transparent) 1}
+.bottom{position:relative;padding-top:20px}
+.bottom:before{content:"";position:absolute;top:0;right:20%;left:20%;height:1px;background:linear-gradient(90deg,transparent,#D69AFF,#7C1BCC,transparent);box-shadow:0 0 12px #A42EFF}
+.note{border-top:1px solid #D6A3FF66;border-bottom:1px solid #D6A3FF66;padding:12px 0;margin-top:22px}
+footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#8D2BDB,#E6B7FF,#8D2BDB,transparent) 1;background:linear-gradient(180deg,#22004466,#100020cc)}
+.mobilebar{background:linear-gradient(120deg,rgba(107,12,183,.94),rgba(34,0,69,.96));border-color:#DDAEFF99;box-shadow:0 0 0 1px #8F30D855,0 15px 45px #070012cc,0 0 25px #A62EFF66}
+.mobilebar button.active{color:#F4D7FF;text-shadow:0 0 13px #E5A7FF}
+#menu{background:#260047!important;border-bottom:1px solid #D18BFF88;box-shadow:0 15px 30px #090016aa}
+@media(max-width:820px){
+ .screen:not(#home):before{top:10px}
+ .stage{min-height:190px}
+ .stage .symbol{margin:12px 0}
+ .panel{border-radius:23px}
+ .mobilebar{bottom:9px}
+}
+@media(prefers-reduced-transparency:reduce){.glass,.float,.panel,.stage,.subject,.mobilebar{backdrop-filter:none;background:#350064}}
+
 </style>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div>
 <header><div class="wrap nav">
-<a class="brand" href="#" onclick="go('home');return false"><span class="brandmark">م</span> المدرس العراقي</a>
+<a class="brand" href="#" onclick="go('home');return false"><span class="brandmark">ش</span> شد حيلك</a>
 <nav class="navlinks"><a href="#" onclick="go('home');return false">الرئيسية</a><a href="#" onclick="go('stages');return false">المراحل</a><a href="#" onclick="go('subjects');return false">المواد</a></nav>
 <a class="glass primary small" href="https://t.me/dodeksks" target="_blank" rel="noopener">افتح البوت ↗</a><button class="menu" onclick="toggleMenu()">☰</button>
 </div><div id="menu" hidden style="padding:13px 20px;background:#351568"><a href="#" onclick="go('home');return false">الرئيسية　</a><a href="#" onclick="go('stages');return false">المراحل　</a><a href="#" onclick="go('subjects');return false">المواد</a></div></header>
 <main>
 <section class="screen active" id="home"><div class="wrap hero">
-<div><div class="kicker"><i class="dot"></i> المنصة التعليمية للطالب العراقي</div><h1>مستقبلك يبدأ<br><span>من هنا.</span></h1><p class="lead">اختر مرحلتك، تعرّف على موادك، وابدأ اختبارك مباشرة عبر بوت المدرس العراقي على تيليجرام.</p><div class="actions"><button class="glass primary" onclick="go('stages')">اكتشف المراحل <b>←</b></button><a class="glass" href="https://t.me/dodeksks" target="_blank" rel="noopener">ابدأ الاختبار ↗</a></div></div>
-<div class="art"><div class="disc"></div><div class="orbit"></div><div class="orbit o2"></div><div class="book"><div class="bookface"><strong>المدرس<br>العراقي</strong><small>LEARN • GROW • ACHIEVE</small></div></div><div class="float f1"><span class="ico">✦</span><div><b>كل المراحل</b><small>من الابتدائية إلى الإعدادية</small></div></div><div class="float f2"><span class="ico">✓</span><div><b>اختبارات تفاعلية</b><small>داخل بوت تيليجرام</small></div></div><div class="float f3"><span class="ico">◈</span><div><b>رحلتك الدراسية</b><small>تبدأ بخطوة واحدة</small></div></div></div>
+<div><div class="kicker"><i class="dot"></i> المنصة التعليمية للطالب العراقي</div><h1>مستقبلك يبدأ<br><span>من هنا.</span></h1><p class="lead">اختر مرحلتك، تعرّف على موادك، وابدأ اختبارك مباشرة عبر بوت شد حيلك على تيليجرام.</p><div class="actions"><button class="glass primary" onclick="go('stages')">اكتشف المراحل <b>←</b></button><a class="glass" href="https://t.me/dodeksks" target="_blank" rel="noopener">ابدأ الاختبار ↗</a></div></div>
+<div class="art"><div class="disc"></div><div class="orbit"></div><div class="orbit o2"></div><div class="book"><div class="bookface"><strong>المدرس<br>العراقي</strong><small>LEARN • PRACTICE • WIN</small></div></div><div class="float f1"><span class="ico">✦</span><div><b>كل المراحل</b><small>من الابتدائية إلى الإعدادية</small></div></div><div class="float f2"><span class="ico">✓</span><div><b>اختبارات تفاعلية</b><small>داخل بوت تيليجرام</small></div></div><div class="float f3"><span class="ico">◈</span><div><b>رحلتك الدراسية</b><small>تبدأ بخطوة واحدة</small></div></div></div>
 </div></section>
 <section class="screen" id="stages"><div class="wrap selector"><div class="screen-title"><div class="eyebrow">01 — YOUR STAGE</div><h2>اختر مرحلتك الدراسية</h2><p>حدد المرحلة لننتقل بك إلى الصفوف المتاحة.</p></div><div class="stage-grid">
-<button class="stage" onclick="selectStage('primary','المرحلة الابتدائية',['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'])"><div class="num">01 / PRIMARY</div><div class="symbol">✿</div><h3>الابتدائية</h3><p>من الصف الأول إلى السادس</p></button>
-<button class="stage" onclick="selectStage('middle','المرحلة المتوسطة',['الأول المتوسط','الثاني المتوسط','الثالث المتوسط'])"><div class="num">02 / INTERMEDIATE</div><div class="symbol">◇</div><h3>المتوسطة</h3><p>من الصف الأول إلى الثالث</p></button>
-<button class="stage" onclick="selectStage('secondary','المرحلة الإعدادية',['الرابع الإعدادي','الخامس الإعدادي','السادس الإعدادي'])"><div class="num">03 / SECONDARY</div><div class="symbol">✧</div><h3>الإعدادية</h3><p>من الصف الرابع إلى السادس</p></button>
+<button class="stage" onclick="selectStage('primary','المرحلة الابتدائية',['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'])"><div class="num">01 / PRIMARY</div><div class="symbol" aria-hidden="true">✺</div><h3>الابتدائية</h3><p>من الصف الأول إلى السادس</p></button>
+<button class="stage" onclick="selectStage('middle','المرحلة المتوسطة',['الأول المتوسط','الثاني المتوسط','الثالث المتوسط'])"><div class="num">02 / INTERMEDIATE</div><div class="symbol" aria-hidden="true">◈</div><h3>المتوسطة</h3><p>من الصف الأول إلى الثالث</p></button>
+<button class="stage" onclick="selectStage('secondary','المرحلة الإعدادية',['الرابع الإعدادي','الخامس الإعدادي','السادس الإعدادي'])"><div class="num">03 / SECONDARY</div><div class="symbol" aria-hidden="true">✦</div><h3>الإعدادية</h3><p>من الصف الرابع إلى السادس</p></button>
 </div><div class="bottom"><button class="glass" onclick="go('home')">→ الرئيسية</button></div></div></section>
 <section class="screen" id="grades"><div class="wrap selector"><div class="panel"><div class="panelhead"><div><h3 id="gradeTitle">اختر صفك</h3><p>اختر الصف للانتقال إلى المواد والاختبارات.</p></div><span class="eyebrow">02 — YOUR GRADE</span></div><div class="grid" id="gradeGrid"></div><div class="bottom"><button class="glass" onclick="go('stages')">→ تغيير المرحلة</button><button class="glass" onclick="go('home')">الرئيسية</button></div></div></div></section>
-<section class="screen" id="subjects"><div class="wrap selector"><div class="screen-title"><div class="eyebrow">03 — YOUR SUBJECTS</div><h2>موادك الدراسية</h2><p id="subjectCaption">اختر المادة، وسيتم فتح بوت المدرس العراقي لإكمال الاختبار.</p></div><div class="subject-grid">
+<section class="screen" id="subjects"><div class="wrap selector"><div class="screen-title"><div class="eyebrow">03 — YOUR SUBJECTS</div><h2>موادك الدراسية</h2><p id="subjectCaption">اختر المادة، وسيتم فتح بوت شد حيلك لإكمال الاختبار.</p></div><div class="subject-grid">
 <a class="subject" href="https://t.me/dodeksks" target="_blank" rel="noopener"><div class="icon">∑</div><b>الرياضيات</b><small>افتح البوت ↗</small></a>
 <a class="subject" href="https://t.me/dodeksks" target="_blank" rel="noopener"><div class="icon">⚛</div><b>الفيزياء</b><small>افتح البوت ↗</small></a>
 <a class="subject" href="https://t.me/dodeksks" target="_blank" rel="noopener"><div class="icon">⚗</div><b>الكيمياء</b><small>افتح البوت ↗</small></a>
@@ -60,13 +142,13 @@ footer{padding:25px 0 35px;text-align:center;color:#d9c8ff;font-size:11px;border
 <a class="subject" href="https://t.me/dodeksks" target="_blank" rel="noopener"><div class="icon">▤</div><b>التاريخ</b><small>افتح البوت ↗</small></a>
 </div><div class="note">الاختبارات تتم حصرياً داخل بوت تيليجرام الرسمي.</div><div class="bottom"><a class="glass primary" href="https://t.me/dodeksks" target="_blank" rel="noopener">انتقل إلى البوت الرسمي ↗</a><button class="glass" onclick="go('grades')">→ تغيير الصف</button></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footbrand">المدرس العراقي</div>منصة تعليمية للطالب العراقي · © 2026</div></footer>
+<footer><div class="wrap"><div class="footbrand">شد حيلك</div>منصة تعليمية للطالب العراقي · © 2026</div></footer>
 <nav class="mobilebar"><button class="active" onclick="go('home')"><span>⌂</span>الرئيسية</button><button onclick="go('stages')"><span>▦</span>المراحل</button><button onclick="go('subjects')"><span>◇</span>المواد</button><a href="https://t.me/dodeksks" target="_blank" rel="noopener" style="color:white;display:flex;flex-direction:column;align-items:center;font-size:10px;padding:4px 10px"><span style="font-size:18px">➤</span>البوت</a></nav>
 <script>
 let chosenStage='',chosenGrade='';
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').hidden=true;window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.mobilebar button').forEach(b=>b.classList.remove('active'));let idx={home:0,stages:1,grades:1,subjects:2}[id];let btn=document.querySelectorAll('.mobilebar button')[idx];if(btn)btn.classList.add('active')}
 function selectStage(key,title,grades){chosenStage=key;document.getElementById('gradeTitle').textContent=title+' — اختر صفك';document.getElementById('gradeGrid').innerHTML=grades.map((g,i)=>`<button class="choice" onclick="selectGrade('${g.replace(/'/g,"\\'")}')">${String(i+1).padStart(2,'0')}　${g}　↗</button>`).join('');go('grades')}
-function selectGrade(g){chosenGrade=g;document.getElementById('subjectCaption').textContent='الصف المحدد: '+g+' — اختر المادة لفتح بوت المدرس العراقي.';go('subjects')}
+function selectGrade(g){chosenGrade=g;document.getElementById('subjectCaption').textContent='الصف المحدد: '+g+' — اختر المادة لفتح بوت شد حيلك.';go('subjects')}
 function toggleMenu(){document.getElementById('menu').hidden=!document.getElementById('menu').hidden}
 </script>
 </body></html>

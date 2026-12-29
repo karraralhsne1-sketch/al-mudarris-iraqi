@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 150">
+<defs>
+ <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7E7FF"/><stop offset=".32" stop-color="#D28BFF"/><stop offset=".7" stop-color="#8426D8"/><stop offset="1" stop-color="#330052"/></linearGradient>
+ <radialGradient id="b" cx=".28" cy=".18" r=".9"><stop stop-color="#7B26B8"/><stop offset=".6" stop-color="#2A064B"/><stop offset="1" stop-color="#11001E"/></radialGradient>
+ <filter id="g"><feGaussianBlur stdDeviation="3" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(420 8)">
+ <circle cx="67" cy="67" r="64" fill="url(#b)"/>
+ <circle cx="67" cy="67" r="54" fill="none" stroke="url(#m)" stroke-width="2.5" stroke-dasharray="3 6"/>
+ <path d="M20 85 C37 66 47 43 63 42 C81 41 90 65 109 38" fill="none" stroke="url(#m)" stroke-width="7" stroke-linecap="round" filter="url(#g)"/>
+ <text x="67" y="105" text-anchor="middle" font-family="Noto Sans Arabic,Arial,sans-serif" font-size="68" font-weight="700" fill="url(#m)">ش</text>
+ <circle cx="35" cy="23" r="4" fill="#F6DFFF"/><circle cx="64" cy="13" r="3" fill="#D99EFF"/><circle cx="94" cy="23" r="4" fill="#C478FF"/>
+</g>
+<text x="390" y="90" text-anchor="end" font-family="Noto Sans Arabic,Arial,sans-serif" font-size="65" font-weight="700" fill="#F7E8FF">شد حيلك</text>
+<path d="M60 117 H383" stroke="url(#m)" stroke-width="2" stroke-linecap="round"/>
+<text x="380" y="139" text-anchor="end" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#D9B0FA">LEARN · MOVE · ACHIEVE</text>
+</svg>

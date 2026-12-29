@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b16b8">
-<title>شد حيلك | اختبر. تطوّر. تميّز.</title>
+<title>شد حيلك | عالم تعليمي ثلاثي الأبعاد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -229,19 +229,183 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
  .results-top-actions{align-items:flex-start}
 }
 
+
+/* ======================================================
+   SHID HAYLAK — MOTION UNIVERSE / WORLD-CLASS 3D SYSTEM
+   ====================================================== */
+:root{
+ --motion-bg:#100019;
+ --motion-deep:#1b0032;
+ --motion-purple:#6512b7;
+ --motion-violet:#8c22ed;
+ --motion-electric:#bd4cff;
+ --motion-lilac:#e4b7ff;
+ --motion-white:#fff4ff;
+ --motion-glass:rgba(92,21,153,.27);
+ --motion-border:rgba(224,174,255,.52);
+ --motion-shadow:0 28px 80px rgba(6,0,18,.68);
+}
+html{background:var(--motion-bg)}
+body{background:transparent!important;color:#fff;isolation:isolate}
+body:before{content:none!important}
+body:after{content:none!important}
+#experienceCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;background:radial-gradient(ellipse at 48% 24%,#4b0b78 0%,#1e0034 48%,#0e0019 100%)}
+.motion-grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.motion-glow{position:fixed;z-index:1;pointer-events:none;border-radius:50%;filter:blur(85px);opacity:.22}
+.motion-glow-a{width:440px;height:440px;top:-230px;right:-100px;background:#b22dff}
+.motion-glow-b{width:520px;height:520px;bottom:-330px;left:-200px;background:#6913c8}
+header{z-index:40;background:rgba(20,0,35,.63)!important;border-bottom:1px solid rgba(212,153,255,.35)!important;backdrop-filter:blur(24px) saturate(150%)!important;box-shadow:0 12px 45px #08001155}
+header:after{content:"";position:absolute;right:0;bottom:-1px;width:42%;height:1px;background:linear-gradient(90deg,transparent,#dba5ff,#7c1be0);box-shadow:0 0 18px #bb4dff}
+.nav{position:relative}
+.brand{letter-spacing:.2px;text-shadow:0 2px 24px #c17bff55}
+.brandmark{background:linear-gradient(145deg,#f5e3ff 0%,#c57cff 36%,#7115c5 72%,#320054 100%)!important;color:#fff!important;box-shadow:inset 3px 3px 7px #fff9,inset -6px -8px 13px #200039bb,0 0 24px #b445ff88,0 12px 28px #080014!important;overflow:hidden}
+.brandmark-motion{position:relative;transform-style:preserve-3d;animation:brandHover 5s ease-in-out infinite}
+.brandmark-motion svg{width:100%;height:100%;filter:drop-shadow(0 2px 5px #3a005f88)} .brandmark-pulse{animation:brandPulse .72s cubic-bezier(.2,.8,.2,1)!important}@keyframes brandPulse{0%{transform:scale(1) rotateY(0)}45%{transform:scale(1.17) rotateY(25deg)}100%{transform:scale(1) rotateY(0)}}
+@keyframes brandHover{0%,100%{transform:rotateY(-12deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(12deg) rotateX(-4deg) translateY(-3px)}}
+.navlinks a{position:relative;color:#ead9ff!important;transition:color .25s}
+.navlinks a:after{content:"";position:absolute;bottom:-10px;right:0;width:0;height:1.5px;background:#e7bbff;box-shadow:0 0 12px #ce80ff;transition:width .3s}
+.navlinks a:hover:after{width:100%}
+.glass{border:1px solid rgba(239,204,255,.57)!important;background:linear-gradient(135deg,rgba(211,147,255,.28),rgba(68,0,110,.34))!important;box-shadow:inset 0 1.5px 1px #fff8,inset 0 -9px 20px #29004777,0 12px 35px #08001288,0 0 0 1px #972bdf20!important;backdrop-filter:blur(22px) saturate(150%)!important;border-radius:17px!important;position:relative;overflow:hidden;transform-style:preserve-3d}
+.glass:before{content:"✦";display:inline-grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border-radius:8px;background:linear-gradient(145deg,#fff2ff,#cc80ff 45%,#6512b7);color:#4a0878;text-shadow:0 1px 0 #fff;box-shadow:inset 1px 1px 3px #fff,0 4px 9px #160021aa,0 0 11px #d18bff66;font-size:12px;line-height:1}
+.glass:hover{transform:translateY(-4px) rotateX(4deg)!important;border-color:#fff!important;box-shadow:inset 0 1px 2px #fff,0 20px 42px #06000eaa,0 0 25px #b24bff88!important}
+.glass.primary{background:linear-gradient(135deg,#e6c1ff 0%,#a942f0 43%,#5b0b9d 100%)!important;color:#fff!important;border-color:#f0d8ff!important;box-shadow:inset 0 2px 2px #fff9,inset 0 -8px 16px #30005299,0 16px 38px #090015bb,0 0 28px #b542ff88!important}
+.glass.primary:before{background:linear-gradient(145deg,#fff,#e4baff 55%,#9b42e2);color:#50107c}
+#menu{background:rgba(28,0,49,.94)!important;border-bottom:1px solid #d7a0ff55;backdrop-filter:blur(22px);z-index:45}
+main{position:relative;z-index:2;min-height:calc(100vh - 150px);perspective:1400px}
+.screen{position:relative;z-index:2;backface-visibility:hidden;transform-style:preserve-3d}
+.screen.active{animation:screenEnterMotion .95s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes screenEnterMotion{0%{opacity:0;transform:translate3d(0,42px,-90px) rotateX(7deg) scale(.965);filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0)}}
+.screen.active .screen-title,.screen.active .hero>div:first-child,.screen.active .panel,.screen.active .stage,.screen.active .subject,.screen.active .share-layout,.screen.active .result-grade-grid{animation:staggerReveal .8s cubic-bezier(.16,1,.3,1) both}
+.screen.active .stage:nth-child(2),.screen.active .subject:nth-child(2){animation-delay:.07s}
+.screen.active .stage:nth-child(3),.screen.active .subject:nth-child(3){animation-delay:.12s}
+.screen.active .subject:nth-child(4){animation-delay:.17s}
+@keyframes staggerReveal{from{opacity:0;transform:translateY(30px) rotateX(7deg);filter:blur(5px)}to{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)}}
+#home{min-height:calc(100vh - 120px);padding-top:48px!important;padding-bottom:40px!important}
+.hero{grid-template-columns:1fr .92fr;gap:22px;align-items:center;min-height:620px}
+.hero>div:first-child{position:relative;z-index:5;max-width:590px}
+.kicker,.results-badge,.eyebrow{background:linear-gradient(110deg,#ac40ff32,#3d006a77)!important;border-color:#e4b5ff77!important;box-shadow:inset 0 1px #fff5,0 0 25px #aa3fff33}
+.dot{background:#f7e1ff!important;box-shadow:0 0 0 5px #dc95ff25,0 0 20px #e4a7ff!important}
+h1{font-size:clamp(44px,5.2vw,76px)!important;text-shadow:0 12px 55px #07000eaa;line-height:1.22!important}
+h1 span{color:#e6baff!important;text-shadow:0 0 22px #d26aff,0 0 58px #9a24ff99!important}
+.lead{color:#eadbfa!important;max-width:520px;line-height:2.05!important}
+.motion-art-label{position:relative;min-height:460px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;isolation:isolate}.motion-art-label:before{content:"";position:absolute;z-index:-1;width:min(29vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f0d4ff 0,#b65bff 18%,#6d16b8 50%,#24003e 80%);box-shadow:inset -24px -25px 46px #10001eaa,inset 15px 15px 30px #fff8,0 28px 80px #070011aa,0 0 60px #a938ff88;transform:translateY(-26px) rotateY(-18deg)}.motion-art-label:after{content:"";position:absolute;z-index:-1;width:min(40vw,470px);height:150px;border:1px solid #e7b6ff99;border-radius:50%;transform:translateY(-32px) rotate(-25deg);box-shadow:0 0 25px #b64aff55}
+.art-orbit-label{position:absolute;top:45px;left:0;font:700 9px ui-sans-serif,Arial,sans-serif;letter-spacing:2px;color:#e7c7ff;opacity:.78;display:flex;align-items:center;gap:9px}
+.art-orbit-dot{width:7px;height:7px;background:#eabaff;border-radius:50%;box-shadow:0 0 15px #e5a1ff}
+.art-caption{font:800 clamp(38px,5vw,66px)/.91 ui-sans-serif,Arial,sans-serif;color:#ffffff1c;letter-spacing:-4px;text-align:left;text-shadow:0 8px 45px #080012}
+.art-caption em{font-style:normal;color:#e7c0ff66}
+.art-coordinate{position:absolute;bottom:8px;left:0;color:#e3baff99;font:9px ui-monospace,monospace;letter-spacing:2px}
+.screen-title{position:relative;padding-bottom:23px!important}
+.screen-title:after{content:"";position:absolute;right:13%;left:13%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#e9baff,#9631e6,#e9baff,transparent);box-shadow:0 0 17px #bd5cff99}
+.stage,.panel,.subject,.share-copy,.qr-panel,.results-filter-panel,.baghdad-directory-block{background:linear-gradient(145deg,rgba(151,48,221,.27),rgba(46,0,79,.61) 55%,rgba(18,0,34,.77))!important;border:1px solid rgba(219,167,255,.52)!important;box-shadow:inset 0 1px 1px #fff7,inset 0 -22px 32px #18002988,0 24px 70px #08001199,0 0 24px #9f38e51c!important;backdrop-filter:blur(22px) saturate(140%)!important}
+.stage:before,.panel:before{content:"";position:absolute;top:0;right:9%;left:9%;height:1px;background:linear-gradient(90deg,transparent,#fff,#ad47ff,transparent);box-shadow:0 0 17px #c868ff}
+.stage:hover,.subject:hover{transform:translateY(-8px) rotateX(2deg) scale(1.012)!important;border-color:#fff!important;box-shadow:inset 0 1px #fff,0 30px 65px #05000cbb,0 0 34px #bd4cff66!important}
+.stage .symbol,.subject .icon,.result-location-icon,.share-emblem{background:linear-gradient(145deg,#f5e0ff 0%,#c271ff 38%,#8023cf 72%,#36005f 100%)!important;color:#fff!important;border:1px solid #f2d4ff!important;box-shadow:inset 3px 3px 7px #fff9,inset -7px -9px 13px #25003eaa,0 10px 23px #090012aa,0 0 22px #bc4aff66!important;text-shadow:0 2px 5px #26003d}
+.stage:after{background:radial-gradient(circle,#d18aff55,#7c20d800 72%)!important}
+.grid .choice,.result-location{background:linear-gradient(135deg,#a648e638,#33005a99)!important;border:1px solid #d7a1ff77!important;box-shadow:inset 0 1px #fff5,0 11px 25px #07001177!important}
+.grid .choice:hover,.result-location:hover{background:linear-gradient(135deg,#c56aff70,#510087bb)!important;border-color:#fff!important;box-shadow:0 0 26px #b445ff77!important}
+.results-filter-panel select,.results-filter-panel input{background:rgba(31,0,51,.86)!important;border-color:#d6a0ff88!important}
+.results-rule i,.results-source-note,.results-footnote,.share-footnote,.bottom{border-color:#dca1ff66!important}
+.results-rule i{background:linear-gradient(90deg,transparent,#e8c3ff)!important}
+.results-grade-mark{background:linear-gradient(145deg,#f7e3ff,#bd6aff 45%,#5a0c98)!important;box-shadow:inset 3px 3px 8px #fff,inset -8px -10px 15px #260044aa,0 14px 33px #05000f99,0 0 28px #be58ff88!important}
+.share-url-row{background:#1a002d99!important;border-color:#db9cff88!important}
+.share-url-row input{color:#fff!important}
+.qr-frame{box-shadow:0 18px 35px #080010aa,inset 0 0 0 1px #fff!important}
+footer{position:relative;z-index:2;background:linear-gradient(180deg,#19002e66,#0c0017e8)!important;border-top:1px solid #d69aff44!important;color:#d7b7f3!important}
+.mobilebar{z-index:50!important;background:linear-gradient(120deg,rgba(89,12,145,.96),rgba(24,0,44,.97))!important;border:1px solid #e3afff9a!important;box-shadow:0 0 0 1px #8f30d855,0 15px 45px #05000cdd,0 0 30px #aa32ff55!important}
+.mobilebar button.active{color:#fff!important;text-shadow:0 0 14px #e7aaff!important}
+.motion-loading header,.motion-loading main,.motion-loading footer,.motion-loading .mobilebar{visibility:hidden}
+.intro-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 42%,#4a0876 0,#1d0034 42%,#0c0014 100%);overflow:hidden;transition:opacity .9s cubic-bezier(.16,1,.3,1),visibility .9s}
+.intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-noise{position:absolute;inset:0;opacity:.17;background-image:radial-gradient(#fff 0.65px,transparent .8px);background-size:20px 20px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+.intro-orbit{position:absolute;width:min(84vw,560px);height:min(84vw,560px);border:1px solid #c17bff42;border-radius:50%;box-shadow:0 0 50px #8f23e022,inset 0 0 40px #8f23e022;animation:introOrbit 16s linear infinite}
+.intro-orbit:before,.intro-orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#e2adff;box-shadow:0 0 20px #dd8aff;top:17%;left:18%}
+.intro-orbit:after{top:auto;left:auto;right:13%;bottom:28%;width:5px;height:5px}
+.intro-orbit-two{width:min(66vw,440px);height:min(66vw,440px);border-style:dashed;animation-direction:reverse;animation-duration:25s}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+.intro-logo-wrap{position:relative;z-index:2;text-align:center;animation:introLogoReveal 1.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes introLogoReveal{0%{opacity:0;transform:translateY(35px) scale(.7) rotateX(35deg);filter:blur(12px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+.intro-logo{width:150px;height:150px;filter:drop-shadow(0 0 25px #b44aff99);animation:introFloat 5s ease-in-out infinite}
+.intro-dash{transform-origin:90px 90px;animation:introOrbit 15s linear infinite}
+@keyframes introFloat{50%{transform:translateY(-9px) rotateY(12deg)}}
+.intro-wordmark{font-size:27px;font-weight:700;letter-spacing:5px;margin-top:17px;color:#f6eaff;text-shadow:0 0 28px #bb5affaa}
+.intro-subtitle{font:700 9px ui-sans-serif,Arial,sans-serif;letter-spacing:4px;color:#c88cff;margin-top:12px}
+.intro-loader{width:145px;height:2px;background:#ffffff1c;margin-top:38px;overflow:hidden;border-radius:2px}
+.intro-loader span{display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#f5dfff,#a329ff,transparent);transform:translateX(-100%);animation:introLoad 2.2s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes introLoad{to{transform:translateX(100%)}}
+.intro-skip{position:absolute;bottom:34px;right:50%;transform:translateX(50%);border:1px solid #ffffff44;border-radius:30px;background:#ffffff10;color:#ead8ff;padding:9px 17px;font-size:11px;backdrop-filter:blur(12px)}
+.intro-skip b{margin-right:6px;color:#e5b3ff}
+@media(max-width:820px){
+ .motion-art-label:before{width:210px;transform:translateY(-6px)}.motion-art-label:after{width:300px;height:100px;transform:translateY(-8px) rotate(-25deg)}
+ .hero{grid-template-columns:1fr!important;min-height:unset!important;text-align:center!important}
+ .hero>div:first-child{margin:auto}
+ .motion-art-label{min-height:170px;order:2;margin-top:15px}
+ .art-caption{font-size:43px;text-align:center;letter-spacing:-2px}
+ .art-orbit-label{top:5px;left:50%;transform:translateX(-50%);white-space:nowrap}
+ .art-coordinate{left:50%;transform:translateX(-50%);bottom:0}
+ #experienceCanvas{opacity:.74}
+ .screen{padding-top:35px!important}
+}
+@media(max-width:480px){
+ h1{font-size:43px!important}
+ .intro-logo{width:128px;height:128px}
+ .intro-wordmark{font-size:22px}
+ .motion-art-label{min-height:135px}
+ .art-caption{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ #experienceCanvas{opacity:.28}
+}
+
 </style>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}
+</script>
+<link rel="icon" type="image/svg+xml" href="shid-haylak-logo.svg">
+
 </head>
-<body>
+<body class="motion-loading">
+<canvas id="experienceCanvas" aria-hidden="true"></canvas>
+<div class="motion-grain" aria-hidden="true"></div>
+<div class="motion-glow motion-glow-a" aria-hidden="true"></div>
+<div class="motion-glow motion-glow-b" aria-hidden="true"></div>
+<div class="intro-screen" id="introScreen" aria-label="مقدمة منصة شد حيلك">
+  <div class="intro-noise"></div>
+  <div class="intro-orbit intro-orbit-one"></div><div class="intro-orbit intro-orbit-two"></div>
+  <div class="intro-logo-wrap">
+    <svg class="intro-logo" viewBox="0 0 180 180" role="img" aria-label="شعار شد حيلك">
+      <defs>
+        <linearGradient id="introMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4D9FF"/><stop offset=".32" stop-color="#C477FF"/><stop offset=".68" stop-color="#7C20DA"/><stop offset="1" stop-color="#31005F"/></linearGradient>
+        <filter id="introGlow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="90" cy="90" r="68" fill="none" stroke="#B75BFF" stroke-width="1.5" stroke-dasharray="4 7" class="intro-dash"/>
+      <path d="M90 12 C134 12 168 47 168 90 C168 133 134 168 90 168 C46 168 12 133 12 90 C12 47 46 12 90 12Z" fill="url(#introMetal)" opacity=".13" stroke="#EACBFF" stroke-width="1.5"/>
+      <path d="M47 111 C61 95 69 80 82 73 C97 65 112 72 126 55" fill="none" stroke="url(#introMetal)" stroke-width="10" stroke-linecap="round" filter="url(#introGlow)"/>
+      <circle cx="55" cy="54" r="6" fill="#F1D6FF"/><circle cx="90" cy="34" r="5" fill="#D69AFF"/><circle cx="124" cy="49" r="4.5" fill="#C47BFF"/>
+      <path d="M43 121 C56 109 63 83 81 81 C99 79 105 106 121 88 C129 79 134 66 140 55" fill="none" stroke="url(#introMetal)" stroke-width="9" stroke-linecap="round" filter="url(#introGlow)"/>
+      <path d="M52 139 C68 127 79 116 94 117 C108 118 118 127 133 111" fill="none" stroke="#F5DFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="intro-wordmark">شــد حــيــلــك</div>
+    <div class="intro-subtitle">LEARN · MOVE · ACHIEVE</div>
+  </div>
+  <div class="intro-loader"><span></span></div>
+  <button class="intro-skip" type="button" onclick="skipIntro()">تخطي المقدمة <b>↗</b></button>
+</div>
 <div class="glow g1"></div><div class="glow g2"></div>
 <header><div class="wrap nav">
-<a class="brand" href="#" onclick="go('home');return false"><span class="brandmark">ش</span> شد حيلك</a>
+<a class="brand" href="#" onclick="go('home');return false"><span class="brandmark brandmark-motion"><svg viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="brandGoldless" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6E4FF"/><stop offset=".42" stop-color="#C77CFF"/><stop offset="1" stop-color="#6712C2"/></linearGradient></defs><circle cx="36" cy="36" r="31" fill="none" stroke="url(#brandGoldless)" stroke-width="2" stroke-dasharray="3 5"/><path d="M16 44 C25 35 29 24 39 25 C48 26 49 35 57 23" fill="none" stroke="url(#brandGoldless)" stroke-width="5" stroke-linecap="round"/><path d="M15 46 C23 38 26 28 36 28 C46 28 49 42 58 30 C62 25 64 20 67 16" fill="none" stroke="url(#brandGoldless)" stroke-width="5" stroke-linecap="round"/><path d="M20 56 C29 49 37 44 45 47 C51 49 55 54 61 49" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="17" r="3" fill="#F8E7FF"/><circle cx="36" cy="10" r="3" fill="#D89BFF"/><circle cx="49" cy="16" r="3" fill="#B45CFF"/></svg></span> شد حيلك</a>
 <nav class="navlinks"><a href="#" onclick="go('home');return false">الرئيسية</a><a href="#" onclick="go('stages');return false">المراحل</a><a href="#" onclick="go('subjects');return false">المواد</a><a href="#" onclick="go('results');return false">النتائج الوزارية</a><a href="#" onclick="go('share');return false">مشاركة المنصة</a></nav>
 <a class="glass primary small" href="https://t.me/dodeksks" target="_blank" rel="noopener">افتح البوت ↗</a><button class="menu" onclick="toggleMenu()">☰</button>
 </div><div id="menu" hidden style="padding:13px 20px;background:#351568"><a href="#" onclick="go('home');return false">الرئيسية　</a><a href="#" onclick="go('stages');return false">المراحل　</a><a href="#" onclick="go('subjects');return false">المواد　</a><a href="#" onclick="go('results');return false">النتائج الوزارية　</a><a href="#" onclick="go('share');return false">مشاركة</a></div></header>
-<main>
+<main id="motionMain">
 <section class="screen active" id="home"><div class="wrap hero">
-<div><div class="kicker"><i class="dot"></i> المنصة التعليمية للطالب العراقي</div><h1>مستقبلك يبدأ<br><span>من هنا.</span></h1><p class="lead">اختر مرحلتك، تعرّف على موادك، وابدأ اختبارك مباشرة عبر بوت شد حيلك على تيليجرام.</p><div class="actions"><button class="glass primary" onclick="go('stages')">اكتشف المراحل <b>←</b></button><a class="glass" href="https://t.me/dodeksks" target="_blank" rel="noopener">ابدأ الاختبار ↗</a><button class="glass" onclick="go('share')">شارك المنصة <b>↗</b></button><button class="glass" onclick="go('results')">النتائج الوزارية <b>✦</b></button></div></div>
-<div class="art"><div class="disc"></div><div class="orbit"></div><div class="orbit o2"></div><div class="book"><div class="bookface"><strong>شد<br>حيلك</strong><small>LEARN • PRACTICE • WIN</small></div></div><div class="float f1"><span class="ico">✦</span><div><b>كل المراحل</b><small>من الابتدائية إلى الإعدادية</small></div></div><div class="float f2"><span class="ico">✓</span><div><b>اختبارات تفاعلية</b><small>داخل بوت تيليجرام</small></div></div><div class="float f3"><span class="ico">◈</span><div><b>رحلتك الدراسية</b><small>تبدأ بخطوة واحدة</small></div></div></div>
+<div><div class="kicker"><i class="dot"></i> عالم تعليمي تفاعلي · SHID HAYLAK</div><h1>ابدأ رحلتك<br><span>بأسلوب مختلف.</span></h1><p class="lead">عالم تعليمي جديد يجمع بين المعرفة والتجربة التفاعلية. اختر مرحلتك، استكشف موادك، وانتقل إلى اختباراتك عبر بوت شد حيلك.</p><div class="actions"><button class="glass primary" onclick="go('stages')">اكتشف المراحل <b>←</b></button><a class="glass" href="https://t.me/dodeksks" target="_blank" rel="noopener">ابدأ الاختبار ↗</a><button class="glass" onclick="go('share')">شارك المنصة <b>↗</b></button><button class="glass" onclick="go('results')">النتائج الوزارية <b>✦</b></button></div></div>
+<div class="art motion-art-label" aria-hidden="true">
+          <div class="art-orbit-label"><span class="art-orbit-dot"></span> SHID HAYLAK / 3D WORLD</div>
+          <div class="art-caption">A NEW WAY<br><em>TO LEARN</em></div>
+          <div class="art-coordinate">32°N · IRAQ · 3D / 01</div>
+        </div></div>
 </div></section>
 <section class="screen" id="stages"><div class="wrap selector"><div class="screen-title"><div class="eyebrow">01 — YOUR STAGE</div><h2>اختر مرحلتك الدراسية</h2><p>حدد المرحلة لننتقل بك إلى الصفوف المتاحة.</p></div><div class="stage-grid">
 <button class="stage" onclick="selectStage('primary','المرحلة الابتدائية',['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'])"><div class="num">01 / PRIMARY</div><div class="symbol" aria-hidden="true">✺</div><h3>الابتدائية</h3><p>من الصف الأول إلى السادس</p></button>
@@ -292,7 +456,7 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
         <h3>امسح الرمز وافتح المنصة</h3>
         <p>افتح كاميرا هاتفك ووجّهها نحو الرمز للوصول إلى الموقع.</p>
         <a class="glass primary qr-download" href="share-qr.png" download="shid-haylak-qr.png"><span>⇩</span> تنزيل رمز QR</a>
-        <div class="qr-caption">SHID HAYLAK · OFFICIAL WEBSITE</div>
+        <div class="qr-caption">SHID HAYLAK · MOTION UNIVERSE</div>
       </div>
     </div>
     <div class="share-footnote"><span>✦</span> شارك الرابط أو الرمز — كلاهما يؤدي إلى الموقع الرسمي نفسه.</div>
@@ -393,7 +557,7 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
 <nav class="mobilebar"><button class="active" onclick="go('home')"><span>⌂</span>الرئيسية</button><button onclick="go('stages')"><span>▦</span>المراحل</button><button onclick="go('subjects')"><span>◇</span>المواد</button><button onclick="go('results')"><span>✦</span>النتائج</button><button onclick="go('share')"><span>↗</span>مشاركة</button><a href="https://t.me/dodeksks" target="_blank" rel="noopener" style="color:white;display:flex;flex-direction:column;align-items:center;font-size:10px;padding:4px 10px"><span style="font-size:18px">➤</span>البوت</a></nav>
 <script>
 let chosenStage='',chosenGrade='';
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').hidden=true;window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.mobilebar button').forEach(b=>b.classList.remove('active'));let idx={home:0,stages:1,grades:1,subjects:2,results:3,'results-grade':3,share:4}[id];let btn=document.querySelectorAll('.mobilebar button')[idx];if(btn)btn.classList.add('active')}
+function goOriginal(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').hidden=true;window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.mobilebar button').forEach(b=>b.classList.remove('active'));let idx={home:0,stages:1,grades:1,subjects:2,results:3,'results-grade':3,share:4}[id];let btn=document.querySelectorAll('.mobilebar button')[idx];if(btn)btn.classList.add('active')}
 function selectStage(key,title,grades){chosenStage=key;document.getElementById('gradeTitle').textContent=title+' — اختر صفك';document.getElementById('gradeGrid').innerHTML=grades.map((g,i)=>`<button class="choice" onclick="selectGrade('${g.replace(/'/g,"\\'")}')">${String(i+1).padStart(2,'0')}　${g}　↗</button>`).join('');go('grades')}
 function selectGrade(g){chosenGrade=g;document.getElementById('subjectCaption').textContent='الصف المحدد: '+g+' — اختر المادة لفتح بوت شد حيلك.';go('subjects')}
 function toggleMenu(){document.getElementById('menu').hidden=!document.getElementById('menu').hidden}
@@ -551,4 +715,275 @@ function filterResultLocations(){
 }
 
 </script>
+
+<script>
+function go(id){
+  if(typeof goOriginal==="function") goOriginal(id);
+  if(window.setMotionScene) window.setMotionScene(id);
+  document.body.dataset.scene=id;
+  document.querySelectorAll(".brandmark-motion").forEach(mark=>{
+    mark.classList.remove("brandmark-pulse"); void mark.offsetWidth; mark.classList.add("brandmark-pulse");
+  });
+}
+function skipIntro(){
+  const intro=document.getElementById("introScreen");
+  if(!intro)return;
+  intro.classList.add("is-leaving");
+  document.body.classList.remove("motion-loading");
+  setTimeout(()=>intro.remove(),950);
+}
+(()=>{
+  const intro=document.getElementById("introScreen");
+  if(intro){
+    window.setTimeout(skipIntro,2450);
+    const skip=intro.querySelector(".intro-skip");
+    if(skip)skip.addEventListener("click",skipIntro,{once:true});
+  }
+})();
+</script>
+
+
+<script type="module">
+import * as THREE from "three";
+
+const canvas=document.getElementById("experienceCanvas");
+if(canvas){
+  let renderer,scene,camera,world,core,chainGroup,particleField,clock;
+  let ready=false,raf=0,frameCounter=0;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile=()=>window.innerWidth<760;
+  const pointer={x:0,y:0,tx:0,ty:0};
+  const sceneTargets={
+    home:{x:-1.45,y:0.08,z:0,scale:1,rotY:0.08,rotX:0},
+    stages:{x:1.0,y:-.12,z:0,scale:.78,rotY:.5,rotX:-.1},
+    grades:{x:-.85,y:.1,z:0,scale:.7,rotY:-.52,rotX:.12},
+    subjects:{x:1.15,y:-.05,z:0,scale:.72,rotY:.8,rotX:-.08},
+    results:{x:-1.05,y:.2,z:0,scale:.75,rotY:-.8,rotX:.1},
+    "results-grade":{x:.9,y:.05,z:0,scale:.68,rotY:1.1,rotX:-.14},
+    share:{x:-.65,y:-.1,z:0,scale:.8,rotY:-1.1,rotX:.1}
+  };
+  let target={...sceneTargets.home};
+  const material=(color,metalness=.65,roughness=.24,emissive=0x260044,intensity=.25)=>{
+    return new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:intensity});
+  };
+  const matV=material(0x7d1ac8,.86,.2,0x51008d,.65);
+  const matLilac=material(0xd9a6ff,.72,.18,0x7b20c3,.38);
+  const matDark=material(0x310052,.8,.27,0x23003e,.22);
+  const matGlow=new THREE.MeshBasicMaterial({color:0xd69aff});
+  const smoothstep=(a,b,t)=>{t=THREE.MathUtils.clamp((t-a)/(b-a),0,1);return t*t*(3-2*t)};
+
+  function makeLogoTexture(){
+    const c=document.createElement("canvas");c.width=512;c.height=512;
+    const ctx=c.getContext("2d");
+    ctx.clearRect(0,0,512,512);
+    const grad=ctx.createLinearGradient(100,80,410,430);
+    grad.addColorStop(0,"#fff1ff");grad.addColorStop(.35,"#e5b5ff");grad.addColorStop(.7,"#b45aff");grad.addColorStop(1,"#5a0d9a");
+    ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.shadowColor="#f2caff";ctx.shadowBlur=32;ctx.strokeStyle=grad;ctx.lineWidth=32;
+    ctx.beginPath();ctx.moveTo(88,346);ctx.bezierCurveTo(145,286,150,177,237,169);ctx.bezierCurveTo(322,160,337,268,408,123);ctx.stroke();
+    ctx.shadowBlur=13;ctx.lineWidth=11;ctx.strokeStyle="rgba(255,235,255,.7)";
+    ctx.beginPath();ctx.moveTo(112,398);ctx.bezierCurveTo(177,352,211,312,272,325);ctx.bezierCurveTo(330,338,359,350,416,301);ctx.stroke();
+    ctx.shadowBlur=20;ctx.fillStyle="#f3d7ff";
+    [[151,121,15],[256,83,13],[365,112,12]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();});
+    const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;return texture;
+  }
+  function roundShape(w,h,r){
+    const s=new THREE.Shape();
+    s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);
+    s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);
+    s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);
+    s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+    return s;
+  }
+  function createEmblem(){
+    const g=new THREE.Group();
+    const geom=new THREE.ExtrudeGeometry(roundShape(1.75,1.9,.28),{depth:.24,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:12});
+    geom.center();
+    const badge=new THREE.Mesh(geom,material(0x7e28c4,.84,.19,0x7200b7,.55));badge.castShadow=true;badge.receiveShadow=true;g.add(badge);
+    const edge=new THREE.Mesh(new THREE.TorusGeometry(1.12,.025,8,90),matLilac);edge.scale.set(1.02,1.08,1);edge.position.z=.28;g.add(edge);
+    const tex=makeLogoTexture();
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.62),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+    face.position.z=.27;g.add(face);
+    const dots=new THREE.Group();
+    [-.25,0,.25].forEach((x,i)=>{
+      const dot=new THREE.Mesh(new THREE.SphereGeometry(.075-i*.008,24,18),[matLilac,matGlow,matLilac][i]);
+      dot.position.set(x,1.17+Math.abs(x)*.08,.32);dots.add(dot);
+    });
+    g.add(dots);g.userData.dots=dots;
+    return g;
+  }
+  function createChain(){
+    const group=new THREE.Group();
+    const geo=new THREE.TorusGeometry(.17,.052,9,22);
+    const count=28;
+    for(let i=0;i<count;i++){
+      const t=i/count*Math.PI*2;
+      const link=new THREE.Mesh(geo,i%3===0?matLilac:matV);
+      link.scale.set(1.32,.82,1);
+      link.position.set(Math.cos(t)*2.22,Math.sin(t)*.91,Math.sin(t*2)*.2);
+      link.rotation.z=t+Math.PI/2;
+      link.rotation.y=(i%2?-.5:.5)+Math.sin(t)*.15;
+      link.castShadow=true;group.add(link);
+    }
+    return group;
+  }
+  function createBook(){
+    const g=new THREE.Group();
+    const cover=new THREE.Mesh(new THREE.BoxGeometry(.92,1.12,.14),material(0x7620bd,.72,.22,0x5a0b85,.4));
+    cover.position.x=-.04;g.add(cover);
+    const pages=new THREE.Mesh(new THREE.BoxGeometry(.84,1.05,.13),material(0xe0baff,.32,.42,0x5c2789,.1));
+    pages.position.set(.04,0,.08);g.add(pages);
+    const spine=new THREE.Mesh(new THREE.BoxGeometry(.12,1.15,.19),matLilac);spine.position.x=-.47;g.add(spine);
+    const lineMat=new THREE.MeshBasicMaterial({color:0xf0d8ff});
+    for(let y=-.28;y<=.3;y+=.19){const line=new THREE.Mesh(new THREE.BoxGeometry(.4,.018,.01),lineMat);line.position.set(.09,y,.16);g.add(line);}
+    g.rotation.set(.22,-.35,-.32);g.scale.setScalar(.8);return g;
+  }
+  function createAtom(){
+    const g=new THREE.Group();
+    const nucleus=new THREE.Mesh(new THREE.IcosahedronGeometry(.18,2),matLilac);g.add(nucleus);
+    for(let i=0;i<3;i++){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.58,.022,8,70),i===1?matLilac:matV);
+      ring.rotation.x=Math.PI/2*(i===0?0:1);ring.rotation.y=i*.9;g.add(ring);
+      const e=new THREE.Mesh(new THREE.SphereGeometry(.065,16,12),matGlow);
+      e.position.set(Math.cos(i*2.1)*.58,Math.sin(i*2.1)*.58,0);ring.add(e);
+    }
+    return g;
+  }
+  function createCap(){
+    const g=new THREE.Group();
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,4,1),matV);
+    base.rotation.y=Math.PI/4;base.position.y=-.02;g.add(base);
+    const top=new THREE.Mesh(new THREE.BoxGeometry(1.15,.08,1.15),matLilac);
+    top.rotation.y=Math.PI/4;top.position.y=.1;g.add(top);
+    const tassel=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.58,8),matGlow);
+    tassel.position.set(.38,.02,.36);tassel.rotation.z=-.3;g.add(tassel);
+    const end=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),matLilac);end.position.set(.46,-.27,.36);g.add(end);
+    g.scale.setScalar(.75);return g;
+  }
+  function createParticles(){
+    const count=310,positions=new Float32Array(count*3),sizes=new Float32Array(count);
+    for(let i=0;i<count;i++){
+      positions[i*3]=(Math.random()-.5)*17;
+      positions[i*3+1]=(Math.random()-.5)*10;
+      positions[i*3+2]=(Math.random()-.5)*9;
+      sizes[i]=Math.random();
+    }
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+    const points=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xdcb1ff,size:.026,transparent:true,opacity:.65,sizeAttenuation:true,depthWrite:false}));
+    return points;
+  }
+  function init(){
+    try{
+      renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile(),powerPreference:"high-performance",stencil:false,depth:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile()?1.15:1.65));
+      renderer.setClearColor(0x000000,0);
+      renderer.setSize(window.innerWidth,window.innerHeight,false);
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.32;
+      scene=new THREE.Scene();
+      camera=new THREE.PerspectiveCamera(34,window.innerWidth/window.innerHeight,.1,80);
+      camera.position.set(0,0,10.5);
+      const ambient=new THREE.AmbientLight(0xb777ee,1.25);scene.add(ambient);
+      const key=new THREE.PointLight(0xf1cbff,95,20,2);key.position.set(-3,4,6);scene.add(key);
+      const rim=new THREE.PointLight(0x951eff,85,18,2);rim.position.set(4,-2,4);scene.add(rim);
+      const front=new THREE.PointLight(0xd68aff,45,16,2);front.position.set(0,-4,3);scene.add(front);
+      world=new THREE.Group();scene.add(world);
+      const halo=new THREE.Mesh(new THREE.TorusGeometry(1.65,.018,8,140),new THREE.MeshBasicMaterial({color:0xb94cff,transparent:true,opacity:.8}));
+      halo.rotation.x=.55;halo.rotation.y=-.2;world.add(halo);
+      const halo2=new THREE.Mesh(new THREE.TorusGeometry(2.0,.012,8,160),new THREE.MeshBasicMaterial({color:0xe3b5ff,transparent:true,opacity:.47}));
+      halo2.rotation.x=1.12;halo2.rotation.y=.7;world.add(halo2);
+      core=new THREE.Group();core.add(createEmblem());world.add(core);
+      chainGroup=createChain();world.add(chainGroup);
+      const book=createBook();book.position.set(2.2,1.1,.2);book.rotation.z=-.6;world.add(book);
+      const atom=createAtom();atom.position.set(-2.1,-1.2,.55);atom.scale.setScalar(.8);world.add(atom);
+      const cap=createCap();cap.position.set(2.2,-1.3,.7);cap.rotation.set(.3,-.4,.2);world.add(cap);
+      const shardGeo=new THREE.IcosahedronGeometry(.21,1);
+      for(let i=0;i<7;i++){
+        const shard=new THREE.Mesh(shardGeo,i%2?matLilac:matV);
+        const a=i/7*Math.PI*2;
+        shard.position.set(Math.cos(a)*2.65,Math.sin(a)*1.65,Math.sin(a*2)*.6);
+        shard.rotation.set(a*.4,a*.8,a);shard.scale.setScalar(.5+Math.random()*.6);
+        world.add(shard);
+      }
+      particleField=createParticles();scene.add(particleField);
+      clock=new THREE.Clock();ready=true;
+      resize();
+      if(!reduced) animate();
+      else renderer.render(scene,camera);
+      document.documentElement.classList.add("webgl-ready");
+      window.dispatchEvent(new Event("shid3dready"));
+    }catch(error){
+      console.warn("3D renderer fallback:",error);
+      document.documentElement.classList.add("webgl-fallback");
+      canvas.style.display="none";
+    }
+  }
+  function resize(){
+    if(!renderer||!camera)return;
+    const w=window.innerWidth,h=window.innerHeight;
+    camera.aspect=w/h;camera.fov=mobile()?39:34;camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile()?1.15:1.65));
+    renderer.setSize(w,h,false);
+    if(world){
+      if(mobile())target.x=0;
+    }
+  }
+  function setState(id){
+    const s=sceneTargets[id]||sceneTargets.home;
+    target={...s};
+  }
+  function animate(){
+    raf=requestAnimationFrame(animate);
+    if(document.hidden)return;
+    const dt=Math.min(clock.getDelta(),.04);
+    frameCounter++;
+    if(mobile() && frameCounter%2) return; // cap small-device rendering to ~30fps
+    const t=clock.elapsedTime;
+    pointer.x+=(pointer.tx-pointer.x)*.045;
+    pointer.y+=(pointer.ty-pointer.y)*.045;
+    const mobileShift=mobile();
+    world.position.x+=( (mobileShift?0:target.x)-world.position.x)*.035;
+    world.position.y+=(target.y+(mobileShift?-1.05:0)+Math.sin(t*.45)*.055-world.position.y)*.025;
+    world.rotation.y+=(target.rotY+pointer.x*.16+Math.sin(t*.18)*.05-world.rotation.y)*.025;
+    world.rotation.x+=(target.rotX-pointer.y*.1+Math.sin(t*.23)*.04-world.rotation.x)*.025;
+    world.scale.x+=(target.scale*(mobileShift?.84:1)-world.scale.x)*.025;
+    world.scale.y=world.scale.z=world.scale.x;
+    core.rotation.y=Math.sin(t*.42)*.11+pointer.x*.08;
+    core.rotation.x=Math.cos(t*.37)*.06-pointer.y*.07;
+    core.position.y=Math.sin(t*.7)*.09;
+    chainGroup.rotation.z=t*.09;
+    chainGroup.rotation.x=.18+Math.sin(t*.3)*.08;
+    chainGroup.children.forEach((m,i)=>{m.position.z=Math.sin(t*.7+i*.35)*.12;});
+    particleField.rotation.y=t*.012+pointer.x*.02;
+    particleField.rotation.x=pointer.y*.02;
+    renderer.render(scene,camera);
+  }
+  window.addEventListener("resize",resize,{passive:true});
+  window.addEventListener("pointermove",e=>{
+    pointer.tx=(e.clientX/window.innerWidth-.5)*2;
+    pointer.ty=(e.clientY/window.innerHeight-.5)*2;
+  },{passive:true});
+  window.addEventListener("deviceorientation",e=>{
+    if(typeof e.gamma==="number" && mobile()){
+      pointer.tx=THREE.MathUtils.clamp(e.gamma/35,-1,1);
+      pointer.ty=THREE.MathUtils.clamp((e.beta-35)/45,-1,1);
+    }
+  },{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced&&ready&&!raf)animate()});
+  window.setMotionScene=(id)=>setState(id);
+  init();
+}
+</script>
+
+
+<script>
+window.addEventListener("error",function(e){
+ if(e && e.message && /three|WebGL|module/i.test(e.message)){
+   document.documentElement.classList.add("webgl-fallback");
+   const c=document.getElementById("experienceCanvas");if(c)c.style.display="none";
+ }
+});
+</script>
+
 </body></html>

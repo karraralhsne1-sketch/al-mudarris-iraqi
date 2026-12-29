@@ -82,3 +82,15 @@ Useful references:
 - Added improved beveled glass controls and a sequenced page transition with a Three.js scene crossfade cue.
 - The current 5-question quiz remains a UI/flow demonstration and must be replaced with grade- and curriculum-specific verified question banks before it is presented as an academic quiz.
 - Admissions filters still require an authoritative structured Ministry dataset/API before showing actual institutions or cutoffs. Class libraries still need source-verified uploads and an admin/content backend.
+
+
+## Video-reference motion pass (V8)
+- Added `VIDEO_REFERENCE_STUDY_AR.md` with a timed breakdown of the supplied 13.287-second reference clip and the design principles extracted from it.
+- Replaced the oversized planet-like hero sphere and reframed the academic background to remove the wireframe globe and busy right-side panel.
+- Added an interlocking glass-link sculpture, geometric intro shards, and a 17-link Three.js foreground sweep for page changes.
+- Added direction-aware perspective transitions for page panels and rebuilt the bottom route into seven destinations: home, stages, library, admissions, tests, results, and news.
+- Removed a duplicate stage preview from the homepage and reduced decorative labels to keep the first screen calmer.
+- Added dedicated Three.js objects for the learning library and university-admissions pages.
+
+### Validation notes
+Inline JavaScript syntax, import-map JSON, duplicate IDs, navigation counts, and offline DOM interactions were checked. The Chromium smoke test intentionally omitted the external Three.js module to test UI flows without CDN access; actual WebGL rendering and physical-phone GPU performance still need verification after deployment.

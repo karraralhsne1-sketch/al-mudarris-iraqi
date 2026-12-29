@@ -94,3 +94,11 @@ Useful references:
 
 ### Validation notes
 Inline JavaScript syntax, import-map JSON, duplicate IDs, navigation counts, and offline DOM interactions were checked. The Chromium smoke test intentionally omitted the external Three.js module to test UI flows without CDN access; actual WebGL rendering and physical-phone GPU performance still need verification after deployment.
+
+
+## V9 — actual 3D architecture pass
+- Replaced the previous CSS-only ring sculpture in the hero with a real Three.js architectural scene layer: monumental arch, columns, reflective floor, curved knowledge path, and four bevelled glass portal objects.
+- Added restrained portal float and camera parallax; the linked metallic/glass chain remains the transition object between sections.
+- Replaced the previous hero background asset with a custom academic library scene featuring students, architectural arches, study displays, and a clear text area; it contains no planet/globe centerpiece.
+- Mobile layout removes the decorative CSS ring group and gives the hero background a vertical crop with a readable text panel.
+- Three.js is loaded from the configured CDN import map; a network connection is required for the live WebGL scene. If WebGL or the CDN is unavailable, the academic hero image and CSS UI remain as fallback.

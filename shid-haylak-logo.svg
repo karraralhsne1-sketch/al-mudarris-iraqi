@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
 <defs>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7E7FF"/><stop offset=".3" stop-color="#D08BFF"/><stop offset=".68" stop-color="#8224D5"/><stop offset="1" stop-color="#2D004E"/></linearGradient>
- <radialGradient id="bg" cx=".28" cy=".18" r=".9"><stop stop-color="#8E28D9"/><stop offset=".55" stop-color="#3A075F"/><stop offset="1" stop-color="#13001F"/></radialGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <radialGradient id="bg" cx=".24" cy=".16" r=".9"><stop stop-color="#7C28AC"/><stop offset=".55" stop-color="#2D0648"/><stop offset="1" stop-color="#10001C"/></radialGradient>
+ <linearGradient id="alloy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF4FF"/><stop offset=".3" stop-color="#E3B5FF"/><stop offset=".62" stop-color="#A64BD8"/><stop offset="1" stop-color="#4B0A70"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<circle cx="90" cy="90" r="82" fill="url(#bg)"/>
-<circle cx="90" cy="90" r="71" fill="none" stroke="url(#metal)" stroke-width="3" stroke-dasharray="4 7"/>
-<path d="M28 108 C48 91 58 63 77 58 C98 53 107 82 129 51 C140 35 150 30 157 30" fill="none" stroke="url(#metal)" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M37 125 C56 109 69 92 86 90 C103 88 115 104 138 80" fill="none" stroke="#EAC8FF" stroke-opacity=".65" stroke-width="3.5" stroke-linecap="round"/>
-<circle cx="54" cy="42" r="6" fill="#F5DFFF"/><circle cx="90" cy="25" r="5" fill="#D89CFF"/><circle cx="126" cy="39" r="5" fill="#BD70FF"/>
+<circle cx="90" cy="90" r="86" fill="url(#bg)"/>
+<circle cx="90" cy="90" r="74" fill="none" stroke="url(#alloy)" stroke-width="2.8" stroke-dasharray="4 7"/>
+<circle cx="90" cy="90" r="62" fill="none" stroke="#D9A4F9" stroke-opacity=".32" stroke-width="1"/>
+<path d="M31 111 C49 91 59 65 79 62 C100 59 109 86 126 62 C136 49 144 37 153 35" fill="none" stroke="url(#alloy)" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M43 133 C61 119 74 104 91 106 C109 108 121 120 140 98" fill="none" stroke="#F1D7FF" stroke-opacity=".65" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="54" cy="42" r="6" fill="#F8E9FF"/><circle cx="90" cy="26" r="5.2" fill="#D9A1FA"/><circle cx="128" cy="42" r="5" fill="#BB68E6"/>
 </svg>

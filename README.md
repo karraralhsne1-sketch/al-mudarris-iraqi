@@ -1,48 +1,69 @@
-# منصة شد حيلك — Motion Path + Ministry News
+# SHID HAYLAK — Premium Motion / Glass Worlds V5
 
-## ما الجديد؟
-- استبدال شريط التنقل السفلي التقليدي بمسار متصل ثلاثي الأبعاد.
-- كرة بنفسجية مجسمة قابلة للسحب؛ عند انتقالها بين المحطات تتغير شاشة الموقع ويُحرك مشهد Three.js الكاميرا.
-- يمكن اختيار المحطات بالضغط، السحب بالإصبع/الماوس، سحب الصفحة أفقياً على الهاتف، أو الأسهم على لوحة المفاتيح.
-- إضافة شاشة "آخر الأخبار" مع منشورات موثقة من قناة وزارة التربية الرسمية.
-- الأخبار تُعرض مع العنوان والملخص والتاريخ والرابط إلى المنشور الأصلي.
-- زر إعادة تحميل القائمة، ورابط مباشر للقناة الرسمية، ورابط إلى قناة الوزارة على يوتيوب.
-- الحفاظ على صفحات المراحل والمواد والنتائج والمشاركة ورمز QR.
+## Experience structure
+The homepage now follows an intentional hierarchy:
+1. One clear primary action: start the student's learning journey.
+2. One secondary action: open the Telegram test bot.
+3. A separate quick-access glass panel for study stages, ministry results, official news, and sharing.
+4. A preview of the three educational worlds.
 
-## مصدر الأخبار والمزامنة
-المصدر هو القناة الرسمية الموثقة لوزارة التربية العراقية:
-https://t.me/Educationiq
+## Original 3D worlds
+Three independent procedural 3D environments are generated in Three.js:
+- Primary: open book, translucent crystal, learning blocks, floating light details.
+- Intermediate: atom, electron paths, molecular structure, scientific prism.
+- Preparatory: graduation cap, layered books, academic columns, orbital details.
 
-لا توفر Telegram أداة رسمية مضمنة تعرض كامل موجز القناة الحي؛ الأداة الرسمية تسمح بتضمين منشورات فردية فقط. لذلك يستخدم المشروع GitHub Actions لجلب صفحة Telegram العامة كل 30 دقيقة تقريباً، ويحفظ `news.json` في المستودع عندما تظهر منشورات جديدة، ثم ينشر الموقع مباشرة إلى GitHub Pages من نفس التشغيل. لا يعتمد على أن `GITHUB_TOKEN` يطلق عملية نشر ثانية.
+The scenes are separate Three.js groups and are activated according to the chosen stage. The camera position and look target interpolate on navigation. The central brand mark is a custom beveled 3D medallion with a sculpted abstract Arabic "ش" stroke and three signature points.
 
-## ملفات المشروع
-- `index.html` — واجهة الموقع.
-- `news.json` — ملف موجز الأخبار المنشور.
-- `scripts/fetch_ministry_news.py` — جامع منشورات القناة العامة.
-- `.github/workflows/sync-ministry-news.yml` — مهمة المزامنة والنشر المجدولة.
-- `share-qr.png` — رمز المشاركة.
-- `shid-haylak-logo.svg` — رمز الهوية.
-- `shid-haylak-wordmark.svg` — الشعار الأفقي.
+Note: these are original procedural geometries built in code, not imported high-poly Blender/GLB character assets. This keeps the project portable and the download small. A next production-art phase can replace or augment them with hand-modelled GLB assets.
 
-## إعداد GitHub Pages لمرة واحدة
-هذه النسخة تستخدم GitHub Actions للنشر، وليس النشر القديم من `main / root`.
+## Motion and sound
+- Cinematic introduction and branded 3D logo reveal.
+- Eased camera transitions between home, stage gallery, selected stage, subjects, results, news, and sharing.
+- Optional generated UI chime using the Web Audio API.
+- Sound is OFF by default and starts only after the user explicitly enables it.
+- Respects `prefers-reduced-motion`.
 
-1. افتح المستودع ثم **Settings**.
-2. اختر **Pages**.
-3. في **Build and deployment → Source** اختر **GitHub Actions**.
-4. احفظ الإعداد.
-5. ارفع ملفات هذه الحزمة إلى المستودع مع الحفاظ على المسارات.
-6. افتح تبويب **Actions** وشغّل `Deploy Shid Haylak + Sync Ministry News` يدوياً أول مرة إذا لم يبدأ تلقائياً.
-7. بعد نجاح التشغيل، ينشر الموقع نفسه ويتحدث موجز الأخبار آلياً.
+## Mobile performance
+- Device pixel ratio is capped to reduce fill-rate load.
+- Antialiasing is disabled on low-power/mobile devices.
+- Lower particle count on mobile.
+- Mobile rendering is throttled to a lower frame rate.
+- WebGL rendering pauses when the browser tab is hidden.
+- Existing stage cards remain usable as a CSS fallback when WebGL is unavailable.
+- Three.js resources are procedural and do not require external 3D model downloads.
 
-## أمان ومصداقية
-- لا يحتاج سير العمل إلى Telegram token أو كلمة مرور؛ يقرأ الصفحة العامة فقط.
-- محتوى الأخبار يُعرض باستخدام `textContent` ولا يُنفذ كـ HTML.
-- كل خبر يرتبط بالمنشور الأصلي على قناة الوزارة.
-- إذا فشل الجلب أو تغير شكل صفحة Telegram، يحافظ السكربت على ملف الأخبار السابق ولا ينشئ موجزاً فارغاً.
-- الجدولة كل 30 دقيقة تقريبية وقد تتأخر حسب ضغط GitHub Actions.
+## Existing features retained
+- Six-station kinetic navigation chain with draggable orb.
+- Telegram test bot: https://t.me/dodeksks
+- Ministry results archive: third intermediate and sixth preparatory.
+- Ministry of Education news feed from the public preview of @Educationiq.
+- Share screen and `share-qr.png`.
+- GitHub Actions news sync and GitHub Pages deployment workflow.
 
-## التقنيات
-- GitHub Pages للنشر.
-- GitHub Actions للمزامنة والنشر المجدولين.
-- Three.js 0.188.0 للمشهد الثلاثي الأبعاد.
+## Deployment
+Upload these files to the root of the existing repository, preserving folders:
+- `index.html` — replace the current page
+- `news.json`
+- `share-qr.png`
+- `shid-haylak-logo.svg`
+- `shid-haylak-wordmark.svg`
+- `.github/workflows/sync-ministry-news.yml`
+- `scripts/fetch_ministry_news.py`
+
+Do not upload the ZIP archive itself.
+
+### GitHub Pages setup
+The workflow deploys through GitHub Actions. In repository Settings → Pages → Build and deployment → Source, choose **GitHub Actions**. Then open Actions and run `Deploy Shid Haylak + Sync Ministry News` once manually if the workflow does not start after commit.
+
+## Research basis and design rationale
+This release uses a curated review of award-winning WebGL case studies and established interaction/performance guidance. It does not claim that 500 complete websites were manually audited or that external AI models were run.
+
+Useful references:
+- Three.js renderer and responsive/performance guidance: https://threejs.org/docs/pages/WebGLRenderer
+- Three.js responsive rendering: https://threejs.org/manual/pages/responsive.html
+- Three.js animation loop and tab behavior: https://threejs.org/manual/pages/creating-a-scene
+- Spline scene optimization: https://docs.spline.design/exporting-your-scene/how-to-optimize-your-scene
+- NN/g visual hierarchy and homepage usability: https://www.nngroup.com/articles/principles-visual-design/ and https://www.nngroup.com/articles/113-design-guidelines-homepage-usability/
+- Rive state machine transitions: https://rive.app/docs/editor/state-machine/state-machine
+- Immersive WebGL case examples: https://www.cosmos.studio/projects/cosmos-studio-3d-agency-website

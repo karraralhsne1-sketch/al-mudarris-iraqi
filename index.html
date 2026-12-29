@@ -692,6 +692,20 @@ main{position:relative;z-index:2;perspective:1200px}
 #soundToggle.sound-enabled .sound-toggle-icon{animation:soundPulse 1.5s ease-in-out infinite}
 @keyframes soundPulse{50%{box-shadow:0 0 0 5px #c16bff22,0 0 18px #efcaff}}
 
+
+/* Navigation chain is part of the page flow on every screen: no overlap with study cards. */
+.motion-nav{height:90px!important;margin:20px auto 8px!important}
+.motion-nav-hint,.motion-nav-current{display:none!important}
+
+.motion-nav{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:22px auto 14px!important;transform:none!important;width:min(790px,calc(100% - 46px))!important}
+.motion-nav-current{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;margin:82px auto 0!important;justify-content:center;min-height:14px}
+.motion-current-caption{display:none!important}
+body{padding-bottom:0!important}
+/* The navigation chain flows below long subject pages instead of covering study cards. */
+body[data-scene="subject-world"] .motion-nav{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:22px auto 18px!important;transform:none!important}
+body[data-scene="subject-world"] .motion-nav-current{position:relative!important;bottom:auto!important;margin:82px auto 0!important}
+body[data-scene="subject-world"]{padding-bottom:0!important}
+
 /* Responsive composition — preserve the experience without forcing a desktop layout onto phones. */
 @media(max-width:980px){
  .home-hero-grid{grid-template-columns:1fr .9fr;gap:10px;min-height:510px}
@@ -795,6 +809,68 @@ main{position:relative;z-index:2;perspective:1200px}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  #experienceCanvas{opacity:.55}
 }
+
+
+/* =========================================================
+   SHID HAYLAK — ACADEMIC WORLDS / GLASS + SUBJECT EDITIONS
+   ========================================================= */
+.home-hero-grid{position:relative;isolation:isolate;border-radius:34px;overflow:hidden;padding:24px 24px 30px!important;margin:8px 0 18px;}
+.home-hero-grid:before{content:"";position:absolute;inset:0;z-index:-2;border:1px solid rgba(245,230,255,.18);border-radius:34px;background-image:linear-gradient(90deg,rgba(10,8,18,.12) 0%,rgba(13,10,24,.46) 45%,rgba(13,10,24,.94) 100%),linear-gradient(0deg,rgba(11,8,19,.76),transparent 58%),url('./assets/shid-haylak-academic-world.webp');background-size:cover;background-position:center 53%;box-shadow:inset 0 1px #fff2,0 34px 90px #03020880;}
+.home-hero-grid:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 75%,rgba(159,111,215,.18),transparent 48%),linear-gradient(135deg,rgba(255,255,255,.045),transparent 35%);}
+.home-copy,.home-art-stage{position:relative;z-index:1}.home-art-stage:before{opacity:.48;mix-blend-mode:screen}.home-art-orbit{border-color:rgba(236,222,255,.45)}
+/* high-end glass controls: optical edge, bevel, inner reflection and pressed state */
+.glass,.home-start-button,.home-bot-link,.command-card,.home-stage-mini,.stage,.choice,.subject,.blog-tile,.class-subject-card,.subject-resource,.subject-back{
+ position:relative;isolation:isolate;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.18,.86,.22,1),box-shadow .42s,border-color .35s,background .35s;
+}
+.glass,.home-start-button,.home-bot-link,.command-card,.home-stage-mini,.stage,.choice,.subject,.blog-tile,.class-subject-card,.subject-resource{
+ border:1px solid rgba(248,241,255,.30)!important;
+ background:linear-gradient(142deg,rgba(255,255,255,.23) 0%,rgba(255,255,255,.075) 34%,rgba(39,22,60,.42) 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.12),0 16px 35px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.22)!important;
+ backdrop-filter:blur(27px) saturate(160%)!important;-webkit-backdrop-filter:blur(27px) saturate(160%)!important;
+}
+.glass:before,.home-start-button:before,.command-card:after,.home-stage-mini:after,.stage:before,.choice:before,.subject:before,.blog-tile:before,.class-subject-card:before,.subject-resource:before{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(125deg,rgba(255,255,255,.19),transparent 23%,transparent 70%,rgba(210,173,255,.08));opacity:.8;
+}
+.glass:hover,.home-start-button:hover,.home-bot-link:hover,.command-card:hover,.home-stage-mini:hover,.stage:hover,.choice:hover,.subject:hover,.blog-tile:hover,.class-subject-card:hover,.subject-resource:hover{
+ transform:translateY(-5px) perspective(1000px) rotateX(1.4deg)!important;border-color:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 #fff9, inset 0 -1px 0 #fff2,0 25px 50px rgba(0,0,0,.36),0 0 25px rgba(176,128,234,.19)!important;
+}
+.glass:active,.home-start-button:active,.command-card:active,.home-stage-mini:active,.stage:active,.choice:active,.subject:active,.class-subject-card:active{transform:translateY(1px) scale(.985)!important;box-shadow:inset 0 3px 9px #03020855,0 5px 12px #0005!important}
+.glass.primary{background:linear-gradient(145deg,#fff,#e6d9f8 46%,#bba7d7)!important;color:#20172c!important;border-color:#fff!important;box-shadow:inset 2px 2px 5px #fff,inset -5px -6px 11px #5a486b35,0 17px 34px #0006!important}
+.glass.small{border-radius:14px!important}.header-actions .glass{min-height:40px}
+/* coherent subject gallery */
+.class-subjects-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:20px 0 14px}.class-subjects-heading h3{font-size:22px;margin:5px 0}.class-subjects-heading p{color:#c9bfd8;font-size:11px;margin:0}.class-subjects-count{font:700 10px ui-monospace,monospace;letter-spacing:2px;color:#bba9d4}
+.class-subjects-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 25px}
+.class-subject-card{min-height:150px;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:right;color:#fff;padding:16px;border-radius:20px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 80% 12%,color-mix(in srgb,var(--subject-accent) 27%,transparent),transparent 45%),linear-gradient(145deg,rgba(255,255,255,.14),rgba(19,14,32,.7))!important}
+.class-subject-card:after{content:"";position:absolute;width:90px;height:90px;border:1px solid color-mix(in srgb,var(--subject-accent) 48%,transparent);border-radius:28px;left:-32px;top:-38px;transform:rotate(35deg);box-shadow:0 0 0 13px rgba(255,255,255,.025),0 0 0 28px rgba(255,255,255,.02)}
+.class-subject-card b{font-size:14px;position:relative;z-index:1}.class-subject-card small{font-size:9px;color:#c9c0d6;margin-top:4px;position:relative;z-index:1}.class-subject-card i{position:absolute;left:13px;bottom:13px;width:28px;height:28px;border:1px solid rgba(255,255,255,.26);border-radius:9px;display:grid;place-items:center;font-style:normal;color:var(--subject-accent);background:rgba(255,255,255,.08)}
+.class-subject-icon{position:absolute;top:14px;right:15px;width:42px;height:42px;display:grid;place-items:center;color:var(--subject-accent);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--subject-accent) 45%,transparent));z-index:1}.class-subject-icon svg{width:100%;height:100%;overflow:visible}
+/* Subject detail portal */
+.subject-world-shell{width:min(1120px,calc(100% - 34px))}.subject-world{--subject:#9d7bd2;--subject-soft:rgba(157,123,210,.18);--subject-bg:#15101f;position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.17);border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 77% 12%,var(--subject-soft),transparent 42%),linear-gradient(145deg,rgba(32,25,47,.9),rgba(13,11,21,.96));box-shadow:inset 0 1px #fff2,0 35px 90px #0007;padding:22px}
+.subject-world:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.2;background-image:linear-gradient(90deg,transparent 49%,rgba(255,255,255,.08) 50%,transparent 51%),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(130deg,black,transparent 72%)}
+.subject-world:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;background:url('./assets/shid-haylak-academic-world.webp') center/cover;mix-blend-mode:screen}
+.subject-world[data-subject="math"]{--subject:#70d8f5;--subject-soft:rgba(61,173,216,.22)}
+.subject-world[data-subject="physics"]{--subject:#6ab9ff;--subject-soft:rgba(47,125,222,.24)}
+.subject-world[data-subject="chemistry"]{--subject:#d59aff;--subject-soft:rgba(177,82,219,.24)}
+.subject-world[data-subject="biology"]{--subject:#82dfb4;--subject-soft:rgba(54,170,126,.22)}
+.subject-world[data-subject="arabic"]{--subject:#e9c08b;--subject-soft:rgba(183,126,66,.2)}
+.subject-world[data-subject="english"]{--subject:#9db7ff;--subject-soft:rgba(83,115,217,.22)}
+.subject-world[data-subject="islamic"]{--subject:#ccb0f3;--subject-soft:rgba(133,93,193,.22)}
+.subject-world[data-subject="history"]{--subject:#e5b78d;--subject-soft:rgba(167,109,58,.22)}
+.subject-world[data-subject="geography"]{--subject:#7fd7d2;--subject-soft:rgba(55,159,155,.22)}
+.subject-world[data-subject="computer"]{--subject:#aaa0ff;--subject-soft:rgba(91,78,193,.25)}
+.subject-world-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.subject-back{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:13px;color:#fff;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.2);font:600 11px inherit;cursor:pointer}.subject-path{font:700 9px ui-monospace,monospace;letter-spacing:1.8px;color:#bdb1d0}
+.subject-world-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.9fr);align-items:center;gap:25px;min-height:360px;padding:20px 3% 35px}.subject-world-copy{max-width:600px}.subject-world-kicker{display:flex;align-items:center;gap:9px;color:var(--subject);font:700 9px ui-monospace,monospace;letter-spacing:2px}.subject-world-kicker:before{content:"";width:24px;height:1px;background:var(--subject);box-shadow:0 0 12px var(--subject)}.subject-world-copy h2{font-size:clamp(38px,5vw,60px);line-height:1.2;margin:17px 0 12px;letter-spacing:-1px}.subject-world-copy p{color:#d1c8dc;font-size:13px;line-height:2;max-width:490px;margin:0}.subject-world-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.subject-world-tags span{border:1px solid color-mix(in srgb,var(--subject) 50%,transparent);background:color-mix(in srgb,var(--subject) 12%,transparent);color:#eee7f6;padding:7px 11px;border-radius:30px;font-size:9px}
+.subject-visual-stage{min-height:300px;position:relative;display:grid;place-items:center;perspective:1000px}.subject-visual-aura{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--subject) 26%,transparent),transparent 68%);filter:blur(10px)}.subject-visual-ring{position:absolute;width:270px;height:135px;border:1px solid color-mix(in srgb,var(--subject) 75%,transparent);border-radius:50%;transform:rotate(-27deg);box-shadow:0 0 26px color-mix(in srgb,var(--subject) 22%,transparent),inset 0 0 20px color-mix(in srgb,var(--subject) 10%,transparent);animation:subjectOrbit 18s linear infinite}.subject-visual-ring.r2{width:225px;height:190px;transform:rotate(58deg);animation-direction:reverse;opacity:.7}.subject-visual-core{position:relative;width:min(265px,78vw);aspect-ratio:1;display:grid;place-items:center;border-radius:34px;border:1px solid rgba(255,255,255,.32);background:linear-gradient(145deg,rgba(255,255,255,.21),rgba(255,255,255,.035) 45%,rgba(0,0,0,.2));box-shadow:inset 0 1px #fff8,inset -15px -20px 35px #0005,0 30px 55px #0007;backdrop-filter:blur(17px);transform:rotateY(-10deg) rotateX(5deg);animation:subjectFloat 7s ease-in-out infinite}.subject-visual-core svg{width:78%;height:78%;overflow:visible;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--subject) 30%,transparent))}.subject-visual-badge{position:absolute;right:2%;bottom:12%;padding:11px 14px;border:1px solid rgba(255,255,255,.25);border-radius:13px;background:rgba(255,255,255,.12);backdrop-filter:blur(16px);color:#fff;box-shadow:inset 0 1px #fff4,0 12px 25px #0005;font-size:10px}.subject-visual-code{position:absolute;left:2%;top:12%;font:700 9px ui-monospace;color:var(--subject);letter-spacing:2px;opacity:.85}
+@keyframes subjectOrbit{to{transform:rotate(333deg)}}@keyframes subjectFloat{50%{transform:translateY(-9px) rotateY(4deg) rotateX(1deg)}}
+.subject-world-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),transparent);margin:0 2% 25px}.subject-world-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2% 14px}.subject-world-section-title h3{margin:0;font-size:19px}.subject-world-section-title p{margin:5px 0 0;color:#c4bbd0;font-size:10px}.subject-world-section-title span{font:700 9px ui-monospace;color:var(--subject);letter-spacing:1.5px}
+.subject-resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0 2% 22px}.subject-resource{min-height:120px;border-radius:18px;padding:16px;text-align:right;color:#fff;cursor:pointer;overflow:hidden}.subject-resource-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;color:var(--subject);border:1px solid color-mix(in srgb,var(--subject) 50%,transparent);background:color-mix(in srgb,var(--subject) 12%,transparent);margin-bottom:13px}.subject-resource-icon svg{width:22px;height:22px}.subject-resource b{display:block;font-size:12px}.subject-resource small{display:block;color:#c8bfd2;font-size:9px;margin-top:4px}
+.subject-world-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2% 2px;border-top:1px solid rgba(255,255,255,.13)}.subject-world-bottom p{color:#aaa1b9;font-size:9px;line-height:1.8;margin:0;max-width:510px}.subject-world-actions{display:flex;gap:9px;flex-wrap:wrap}.subject-world-actions .glass{font-size:11px}
+.screen-leaving{animation:pageFoldOut .23s cubic-bezier(.45,0,.85,.4) both!important;pointer-events:none!important}@keyframes pageFoldOut{to{opacity:0;filter:blur(5px);transform:perspective(1400px) rotateY(5deg) translateY(-10px) scale(.99)}}
+.screen.active{animation:pageFoldIn .68s cubic-bezier(.16,1,.3,1) both!important;transform-origin:50% 40%}
+#experienceCanvas.camera-shift{animation:sceneCameraShift .52s cubic-bezier(.2,.8,.2,1) both}@keyframes sceneCameraShift{0%{filter:blur(0);transform:scale(1)}35%{filter:blur(5px);transform:scale(1.035)}100%{filter:blur(0);transform:scale(1)}}
+@media(max-width:850px){.class-subjects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-world-hero{grid-template-columns:1fr;gap:4px;padding:10px 2% 25px}.subject-world-copy{text-align:right}.subject-visual-stage{min-height:240px;grid-row:1}.subject-visual-core{width:210px}.subject-visual-ring{width:220px;height:110px}.subject-resource-grid{grid-template-columns:repeat(2,1fr)}.subject-world-bottom{align-items:flex-start;flex-direction:column}.home-hero-grid{background-position:42% center!important}}
+@media(max-width:520px){.home-hero-grid{padding:14px 12px 20px!important;border-radius:22px}.home-hero-grid:before{background-position:29% center}.home-copy{border-radius:17px;padding:16px 9px 14px;background:linear-gradient(90deg,rgba(13,10,22,.58),rgba(13,10,22,.84));backdrop-filter:blur(5px)}.home-art-stage{min-height:210px}.class-subjects-heading{align-items:flex-start}.class-subjects-heading h3{font-size:18px}.class-subject-card{min-height:132px;padding:13px}.class-subject-card b{font-size:12px}.class-subject-card small{font-size:8px}.subject-world{padding:12px;border-radius:23px}.subject-world-toolbar{margin-bottom:6px}.subject-world-copy h2{font-size:38px;margin:12px 0}.subject-world-copy p{font-size:11px}.subject-visual-stage{min-height:205px}.subject-visual-core{width:175px;border-radius:25px}.subject-resource-grid{gap:8px}.subject-resource{min-height:107px;padding:12px}.subject-resource b{font-size:11px}.subject-world-section-title h3{font-size:16px}.subject-world-actions{width:100%}.subject-world-actions .glass{flex:1}.subject-path{font-size:7px}.subject-back{font-size:9px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.subject-visual-ring,.subject-visual-core{animation:none!important}.screen.active,.screen-leaving{animation:none!important}}
 
 </style>
 
@@ -972,10 +1048,13 @@ main{position:relative;z-index:2;perspective:1200px}
    <button class="subject" onclick="startMiniQuiz('اللغة الإنجليزية')"><div class="icon">A</div><b>اللغة الإنجليزية</b><small>ابدأ الاختبار ↗</small></button>
    <button class="subject" onclick="startMiniQuiz('الأحياء')"><div class="icon">◉</div><b>الأحياء</b><small>ابدأ الاختبار ↗</small></button>
   </div>
-  <div class="panel quiz-panel" id="miniQuizPanel" hidden><div class="quiz-meta"><span id="quizSubjectName">اختبار</span><b id="quizCounter">السؤال 1 من 5</b></div><div class="quiz-progress"><i id="quizProgressBar"></i></div><h3 id="quizQuestion">اختر إجابة للبدء</h3><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p><button id="quizNext" class="glass primary" onclick="nextMiniQuestion()" disabled>السؤال التالي ←</button></div>
+  <div class="panel quiz-panel" id="miniQuizPanel" hidden><div class="quiz-meta"><span id="quizSubjectName">اختبار</span><b id="quizCounter">السؤال 1 من 5</b></div><div class="quiz-demo-label">معاينة تقنية تجريبية · ليست أسئلة منهجية معتمدة بعد</div><div class="quiz-progress"><i id="quizProgressBar"></i></div><h3 id="quizQuestion">اختر إجابة للبدء</h3><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p><button id="quizNext" class="glass primary" onclick="nextMiniQuestion()" disabled>السؤال التالي ←</button></div>
   <div class="panel quiz-gate" id="quizGate" hidden><div class="gate-symbol">✓</div><span class="eyebrow">FREE PREVIEW COMPLETED</span><h3>أكملت الأسئلة الخمسة المجانية</h3><p>لإكمال الاختبارات والتدرب على المزيد من الأسئلة، انتقل إلى بوت شد حيلك على تيليجرام.</p><a class="glass primary" href="https://t.me/dodeksks" target="_blank" rel="noopener">أكمل الاختبارات عبر البوت ↗</a></div>
   <div class="bottom"><button class="glass" onclick="go('grade-blog')">مكتبة الصف</button><button class="glass" onclick="go('home')">الرئيسية</button></div>
  </div>
+</section>
+<section class="screen" id="subject-world">
+ <div class="wrap subject-world-shell"><div id="subjectWorldRoot"></div></div>
 </section>
 <section class="screen" id="admissions">
  <div class="wrap selector"><div class="screen-title"><div class="eyebrow">IRAQ · UNIVERSITY GUIDE</div><h2>دليل القبولات الجامعية</h2><p>استكشف الجامعات والكليات والمعاهد حسب المحافظة، واعتمد على الدليل الرسمي للسنة الدراسية المختارة.</p></div>
@@ -986,6 +1065,19 @@ main{position:relative;z-index:2;perspective:1200px}
 </section>
 <section class="screen" id="grade-blog">
  <div class="wrap selector"><div class="screen-title"><div class="eyebrow">YOUR CLASS LIBRARY</div><h2 id="blogGradeTitle">مدونة الصف</h2><p>مكتبة مستقلة لهذا الصف، منظمة حسب نوع المحتوى والمادة.</p></div>
+  <div class="class-subjects-heading"><div><span class="section-kicker">SUBJECT WORLDS · 10 DISCIPLINES</span><h3>ادخل إلى عالم مادتك</h3><p>لكل مادة واجهتها ومخططها وأدواتها البصرية الخاصة.</p></div><span class="class-subjects-count">01 — 10</span></div>
+  <div class="class-subjects-grid" id="classSubjectsGrid">
+   <button class="class-subject-card" style="--subject-accent:#71d7f5" onclick="openSubjectWorld('math')"><span class="class-subject-icon" data-icon="math"></span><b>الرياضيات</b><small>معادلات · دوال · هندسة</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#64c6ff" onclick="openSubjectWorld('physics')"><span class="class-subject-icon" data-icon="physics"></span><b>الفيزياء</b><small>حركة · طاقة · موجات</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#dd9cff" onclick="openSubjectWorld('chemistry')"><span class="class-subject-icon" data-icon="chemistry"></span><b>الكيمياء</b><small>عناصر · تفاعلات · مركبات</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#83dfb4" onclick="openSubjectWorld('biology')"><span class="class-subject-icon" data-icon="biology"></span><b>الأحياء</b><small>خلية · وراثة · أنظمة حيوية</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#efc58a" onclick="openSubjectWorld('arabic')"><span class="class-subject-icon" data-icon="arabic"></span><b>اللغة العربية</b><small>نحو · أدب · بلاغة</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#9bb9ff" onclick="openSubjectWorld('english')"><span class="class-subject-icon" data-icon="english"></span><b>اللغة الإنجليزية</b><small>Grammar · Reading · Vocabulary</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#c6a8ef" onclick="openSubjectWorld('islamic')"><span class="class-subject-icon" data-icon="islamic"></span><b>التربية الإسلامية</b><small>موضوعات · مفاهيم · مراجعة</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#e9b886" onclick="openSubjectWorld('history')"><span class="class-subject-icon" data-icon="history"></span><b>التاريخ</b><small>أحداث · عصور · تسلسل زمني</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#83d8d1" onclick="openSubjectWorld('geography')"><span class="class-subject-icon" data-icon="geography"></span><b>الجغرافية</b><small>خرائط · تضاريس · مناخ</small><i>↗</i></button>
+   <button class="class-subject-card" style="--subject-accent:#b5a9ff" onclick="openSubjectWorld('computer')"><span class="class-subject-icon" data-icon="computer"></span><b>الحاسوب</b><small>منطق · بيانات · برمجة</small><i>↗</i></button>
+  </div>
   <div class="blog-grid">
    <button class="blog-tile" onclick="openBlogCategory('الكتب المنهجية')"><span>01</span><b>الكتب المنهجية</b><small>كتب ومناهج الصف</small></button>
    <button class="blog-tile" onclick="openBlogCategory('الملازم')"><span>02</span><b>الملازم</b><small>ملفات تعليمية مرتبة</small></button>
@@ -1166,8 +1258,6 @@ main{position:relative;z-index:2;perspective:1200px}
 </section>
 
 </main>
-<footer><div class="wrap"><div class="footbrand">شد حيلك</div>منصة تعليمية للطالب العراقي · © 2026</div></footer>
-
 <nav class="motion-nav" id="motionNav" aria-label="مسار التنقل التفاعلي">
   <div class="motion-nav-hint"><span class="motion-nav-hint-dot"></span><span>اسحب الكرة البنفسجية للتنقل بين العوالم</span><span class="motion-nav-hint-line"></span></div>
   <div class="motion-track" id="motionTrack">
@@ -1183,16 +1273,19 @@ main{position:relative;z-index:2;perspective:1200px}
       <path id="chainProgress" d="M42 45 C180 45 180 45 205 45 S350 45 365 45 S520 45 535 45 S690 45 705 45 S850 45 865 45 S958 45 970 45" fill="none" stroke="#F0CCFF" stroke-width="6" stroke-linecap="round" opacity=".8" filter="url(#chainGlow)"/>
       <path d="M42 45 C180 45 180 45 205 45 S350 45 365 45 S520 45 535 45 S690 45 705 45 S850 45 865 45 S958 45 970 45" fill="none" stroke="#E8C1FF" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="3 14" opacity=".78"/>
     </svg>
-    <button class="motion-node is-active" data-index="0" style="--node-x:7%" type="button" aria-label="الرئيسية"><span class="motion-node-core">⌂</span><span class="motion-node-label">الرئيسية</span></button>
-    <button class="motion-node" data-index="1" style="--node-x:24.2%" type="button" aria-label="المراحل"><span class="motion-node-core">✧</span><span class="motion-node-label">المراحل</span></button>
-    <button class="motion-node" data-index="2" style="--node-x:41.4%" type="button" aria-label="المواد"><span class="motion-node-core">◈</span><span class="motion-node-label">المواد</span></button>
-    <button class="motion-node" data-index="3" style="--node-x:58.6%" type="button" aria-label="النتائج"><span class="motion-node-core">٣</span><span class="motion-node-label">النتائج</span></button>
-    <button class="motion-node" data-index="4" style="--node-x:75.8%" type="button" aria-label="آخر الأخبار"><span class="motion-node-core">✦</span><span class="motion-node-label">الأخبار</span></button>
-    <button class="motion-node" data-index="5" style="--node-x:93%" type="button" aria-label="المشاركة"><span class="motion-node-core">↗</span><span class="motion-node-label">المشاركة</span></button>
+    <button class="motion-node is-active" data-index="0" style="--node-x:7%" type="button" aria-label="الرئيسية"><span class="motion-node-core"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></span><span class="motion-node-label">الرئيسية</span></button>
+    <button class="motion-node" data-index="1" style="--node-x:24.2%" type="button" aria-label="المراحل"><span class="motion-node-core"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></span><span class="motion-node-label">المراحل</span></button>
+    <button class="motion-node" data-index="2" style="--node-x:41.4%" type="button" aria-label="المواد"><span class="motion-node-core"><svg viewBox="0 0 24 24"><path d="m12 2 9 10-9 10L3 12 12 2Z M12 7v10M7 12h10"/></svg></span><span class="motion-node-label">المواد</span></button>
+    <button class="motion-node" data-index="3" style="--node-x:58.6%" type="button" aria-label="النتائج"><span class="motion-node-core"><svg viewBox="0 0 24 24"><path d="M7 5h10v14H7zM10 9h4M10 13h4M10 17h4"/></svg></span><span class="motion-node-label">النتائج</span></button>
+    <button class="motion-node" data-index="4" style="--node-x:75.8%" type="button" aria-label="آخر الأخبار"><span class="motion-node-core"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg></span><span class="motion-node-label">الأخبار</span></button>
+    <button class="motion-node" data-index="5" style="--node-x:93%" type="button" aria-label="المشاركة"><span class="motion-node-core"><svg viewBox="0 0 24 24"><path d="M7 17 18 6M8 6h10v10"/></svg></span><span class="motion-node-label">المشاركة</span></button>
     <div class="motion-drag-orb" id="motionDragOrb" role="slider" aria-label="اسحب للتنقل بين أقسام الموقع" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" tabindex="0"><span class="motion-orb-core"></span><span class="motion-orb-sheen"></span></div>
   </div>
   <div class="motion-nav-current"><span class="motion-current-index" id="motionCurrentIndex">01</span><span id="motionCurrentLabel">الرئيسية</span><span class="motion-current-divider"></span><span class="motion-current-caption">SHID HAYLAK EXPERIENCE</span></div>
 </nav>
+<footer><div class="wrap"><div class="footbrand">شد حيلك</div>منصة تعليمية للطالب العراقي · © 2026</div></footer>
+
+
 
 <script>
 let chosenStage='',chosenGrade='';
@@ -1395,16 +1488,28 @@ function toggleInterfaceSound(){
   }
   if(interfaceSoundEnabled)playInterfaceChime();
 }
+let shidNavigationToken=0;
 function go(id){
-  if(typeof goOriginal==="function")goOriginal(id);
-  if(window.setMotionScene)window.setMotionScene(id);
-  document.body.dataset.scene=id;
-  if(typeof setMotionNav==="function")setMotionNav(navIndexForScreen(id));
-  document.querySelectorAll(".brandmark-motion").forEach(mark=>{
-    mark.classList.remove("brandmark-pulse");void mark.offsetWidth;mark.classList.add("brandmark-pulse");
-  });
-  playInterfaceChime();
-  if(id==="news"&&typeof loadMinistryNews==="function")loadMinistryNews(false);
+  const target=document.getElementById(id);if(!target)return;
+  const token=++shidNavigationToken;
+  const current=document.querySelector('.screen.active');
+  const finish=()=>{
+    if(token!==shidNavigationToken)return;
+    if(typeof goOriginal==="function")goOriginal(id);
+    const motionScene=id==='subject-world'?'subjects':id;
+    if(window.setMotionScene)window.setMotionScene(motionScene);
+    const canvas=document.getElementById('experienceCanvas');
+    if(canvas){canvas.classList.remove('camera-shift');void canvas.offsetWidth;canvas.classList.add('camera-shift');}
+    document.body.dataset.scene=id;
+    if(typeof setMotionNav==="function")setMotionNav(navIndexForScreen(id));
+    document.querySelectorAll('.brandmark-motion').forEach(mark=>{mark.classList.remove('brandmark-pulse');void mark.offsetWidth;mark.classList.add('brandmark-pulse');});
+    playInterfaceChime();
+    if(id==='news'&&typeof loadMinistryNews==='function')loadMinistryNews(false);
+  };
+  if(current&&current.id!==id&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    current.classList.remove('screen-leaving');void current.offsetWidth;current.classList.add('screen-leaving');
+    window.setTimeout(()=>{current.classList.remove('screen-leaving');finish();},190);
+  }else finish();
 }
 
 const MOTION_NAV_PAGES=[
@@ -1420,6 +1525,7 @@ let motionNavDragging=false;
 const motionNodePositions=[7,24.2,41.4,58.6,75.8,93];
 function navIndexForScreen(id){
   if(id==="grades")return 1;
+  if(id==="subject-world")return 2;
   if(id==="results-grade")return 3;
   const i=MOTION_NAV_PAGES.findIndex(p=>p.id===id);
   return Math.max(0,i);
@@ -2039,14 +2145,71 @@ const demoQuestions=[
  {q:'أي علامة تُستخدم لإنهاء الجملة الخبرية؟',a:['الفاصلة','النقطتان','النقطة','علامة الاستفهام'],c:2},
  {q:'أي كوكب يُعرف بالكوكب الأحمر؟',a:['الزهرة','المريخ','المشتري','عطارد'],c:1}
 ];
-function startMiniQuiz(subject){miniQuiz={subject,index:0,score:0,chosen:false};document.getElementById('quizSubjects').hidden=true;document.getElementById('miniQuizPanel').hidden=false;document.getElementById('quizGate').hidden=true;renderMiniQuestion();}
+function startMiniQuiz(subject){miniQuiz={subject,index:0,score:0,chosen:false};const q=document.getElementById('quizSubjects');if(q)q.hidden=true;document.getElementById('miniQuizPanel').hidden=false;document.getElementById('quizGate').hidden=true;renderMiniQuestion();}
 function renderMiniQuestion(){const q=demoQuestions[miniQuiz.index];document.getElementById('quizSubjectName').textContent=miniQuiz.subject;document.getElementById('quizCounter').textContent=`السؤال ${miniQuiz.index+1} من 5`;document.getElementById('quizProgressBar').style.width=((miniQuiz.index+1)*20)+'%';document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';const box=document.getElementById('quizAnswers');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='quiz-answer';b.textContent=a;b.onclick=()=>chooseMiniAnswer(i);box.append(b)});miniQuiz.chosen=false;const n=document.getElementById('quizNext');n.disabled=true;n.textContent=miniQuiz.index===4?'إنهاء المعاينة':'السؤال التالي ←';}
 function chooseMiniAnswer(i){if(miniQuiz.chosen)return;miniQuiz.chosen=true;const q=demoQuestions[miniQuiz.index];const buttons=[...document.querySelectorAll('.quiz-answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');if(j===i&&i!==q.c)b.classList.add('selected')});if(i===q.c){miniQuiz.score++;document.getElementById('quizFeedback').textContent='إجابة صحيحة.'}else document.getElementById('quizFeedback').textContent='ليست الإجابة الصحيحة. راجع الاختيار المميز.';document.getElementById('quizNext').disabled=false;}
 function nextMiniQuestion(){if(!miniQuiz.chosen)return;if(miniQuiz.index<4){miniQuiz.index++;renderMiniQuestion();return}document.getElementById('miniQuizPanel').hidden=true;document.getElementById('quizGate').hidden=false;document.getElementById('quizGate').querySelector('p').textContent=`أنهيت معاينة ${miniQuiz.subject} وسجلت ${miniQuiz.score} من 5. لإكمال الاختبارات والتدرب على أسئلة إضافية، انتقل إلى بوت شد حيلك.`;}
-function openBlogCategory(category){const box=document.getElementById('blogContent');box.innerHTML=`<div class="panelhead"><div><h3>${category} · ${chosenGrade||'الصف'}</h3><p>محتوى هذه الفئة ضمن مكتبة الصف.</p></div><span class="eyebrow">CLASS ARCHIVE</span></div><p class="source-note">لا توجد ملفات منشورة لهذه الفئة حالياً. ستظهر هنا الملفات بعد إضافتها والتحقق من مصدرها وسنتها الدراسية عبر لوحة الإدارة.</p><button class="glass" onclick="go('grade-blog')">العودة إلى تصنيفات الصف</button>`;}
+function openBlogCategory(category){const box=document.getElementById('blogContent');box.innerHTML=`<div class="panelhead"><div><h3>${category} · ${chosenGrade||'الصف'}</h3><p>محتوى هذه الفئة ضمن مكتبة الصف.</p></div><span class="eyebrow">CLASS ARCHIVE</span></div><p class="source-note">لا توجد ملفات منشورة لهذه الفئة حالياً. ستظهر هنا الملفات بعد إضافتها والتحقق من مصدرها وسنتها الدراسية عبر لوحة الإدارة.</p><button class="glass" onclick="go('grade-blog')">العودة إلى تصنيفات الصف</button>`;go('grade-blog');}
 // Keep the existing stage/grade selection flow, then open a dedicated class blog.
 const originalSelectGrade=window.selectGrade;
-window.selectGrade=function(g){chosenGrade=g;const t=document.getElementById('blogGradeTitle');if(t)t.textContent='مدونة '+g;const c=document.getElementById('subjectCaption');if(c)c.textContent=g+' — اختر مادة لبدء تجربة الاختبار المجانية.';go('grade-blog');};
+window.selectGrade=function(g){chosenGrade=g;const t=document.getElementById('blogGradeTitle');if(t)t.textContent='مدونة '+g;const c=document.getElementById('subjectCaption');if(c)c.textContent=g+' — اختر مادة لبدء تجربة الاختبار المجانية.';const box=document.getElementById('blogContent');if(box)box.innerHTML='<div class="panelhead"><div><h3>محتوى الصف</h3><p>اختر تصنيفاً لعرض مواده.</p></div><span class="eyebrow">CLASS ARCHIVE</span></div><p class="source-note">المكتبة جاهزة لاستقبال الملفات من لوحة الإدارة. لم تتم إضافة ملفات أو نسبتها إلى مصادر قبل التحقق منها.</p>';go('grade-blog');};
+</script>
+
+
+<script>
+// Subject-specific worlds: each subject owns a palette, diagram, metadata and study path.
+const SUBJECT_WORLDS={
+ math:{name:'الرياضيات',en:'MATHEMATICS',accent:'#70d8f5',desc:'عالم من الأنماط والعلاقات؛ من المعادلة الأولى إلى التفكير الهندسي والتحليل المنطقي.',tags:['المعادلات','الدوال','الهندسة'],badge:'f(x) · ∑ · π',code:'FORM / 01',visual:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 175H222M36 202V28" opacity=".45"/><path d="M37 157 C62 155 70 38 118 45 S175 165 218 72"/><path d="M38 125L75 96 112 112 151 58 211 86" stroke-dasharray="5 7" opacity=".6"/><path d="M72 179V166M118 179V166M164 179V166M28 140H42M28 95H42M28 50H42" opacity=".55"/><circle cx="118" cy="45" r="5" fill="currentColor"/><circle cx="151" cy="58" r="4" fill="currentColor"/></g><g fill="currentColor" opacity=".92"><text x="150" y="35" font-size="19" font-family="serif">f(x)</text><text x="45" y="30" font-size="15" font-family="serif">∑</text><text x="188" y="190" font-size="17" font-family="serif">π</text></g>`},
+ physics:{name:'الفيزياء',en:'PHYSICS',accent:'#6ab9ff',desc:'افهم القوانين التي تصف الحركة والطاقة والضوء والموجات، وشاهد العلاقات العلمية في صورة مرئية.',tags:['الحركة','الطاقة','الموجات'],badge:'E = mc² · λ · F',code:'FORCE / 02',visual:`<g fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="120" cy="108" rx="88" ry="33"/><ellipse cx="120" cy="108" rx="88" ry="33" transform="rotate(60 120 108)"/><ellipse cx="120" cy="108" rx="88" ry="33" transform="rotate(-60 120 108)"/><circle cx="120" cy="108" r="10" fill="currentColor"/><path d="M15 180 C36 180 38 135 60 135 S83 225 106 225 S130 135 152 135 S176 180 204 180" opacity=".8"/></g><circle cx="207" cy="77" r="5" fill="currentColor"/><circle cx="43" cy="78" r="4" fill="currentColor"/>`},
+ chemistry:{name:'الكيمياء',en:'CHEMISTRY',accent:'#d59aff',desc:'مساحة لاستكشاف العناصر والروابط والتفاعلات، مع مخططات جزيئية تجعل البنية أوضح.',tags:['العناصر','الروابط','التفاعلات'],badge:'H₂O · NaCl · pH',code:'MOLECULE / 03',visual:`<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M48 63L105 91 157 52 197 104 153 160 91 157 48 63Z"/><path d="M105 91L91 157M157 52L153 160" opacity=".35"/><path d="M91 157L45 190M153 160L205 191" opacity=".6"/></g><g fill="currentColor"><circle cx="48" cy="63" r="12"/><circle cx="105" cy="91" r="16"/><circle cx="157" cy="52" r="10"/><circle cx="197" cy="104" r="13"/><circle cx="153" cy="160" r="17"/><circle cx="91" cy="157" r="11"/><circle cx="45" cy="190" r="7"/><circle cx="205" cy="191" r="7"/></g>`},
+ biology:{name:'الأحياء',en:'BIOLOGY',accent:'#82dfb4',desc:'تعرّف على الخلية والوراثة وأجهزة الكائنات الحية عبر أشكال حيوية ومخططات مترابطة.',tags:['الخلية','الوراثة','الأجهزة الحيوية'],badge:'DNA · CELL · LIFE',code:'LIFE / 04',visual:`<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M75 22C190 55 48 165 165 204"/><path d="M165 22C48 55 190 165 75 204"/><path d="M91 37L149 37M80 61L160 61M74 87L166 87M74 113L166 113M80 139L160 139M91 165L149 165M105 190L135 190" opacity=".7"/></g><circle cx="120" cy="112" r="82" fill="none" stroke="currentColor" stroke-opacity=".18"/>`},
+ arabic:{name:'اللغة العربية',en:'ARABIC LANGUAGE',accent:'#e9c08b',desc:'من جمال النص إلى دقة القاعدة؛ مساحة أدبية هادئة تجمع النحو والبلاغة والقراءة.',tags:['النحو','الأدب','البلاغة'],badge:'نص · معنى · بيان',code:'LANGUAGE / 05',visual:`<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M28 70C56 45 65 111 91 82S130 47 145 78 180 103 212 62"/><path d="M31 119C60 92 83 149 111 119S155 97 175 124 195 140 214 116"/><path d="M44 163H196M60 178H180" opacity=".45"/><path d="M120 30L138 48 120 66 102 48Z" opacity=".75"/></g><g fill="currentColor"><circle cx="58" cy="51" r="3"/><circle cx="180" cy="92" r="3"/><circle cx="86" cy="102" r="3"/></g>`},
+ english:{name:'اللغة الإنجليزية',en:'ENGLISH LANGUAGE',accent:'#9db7ff',desc:'رحلة بين المفردات والقواعد والقراءة والتواصل، ضمن مساحة بصرية مستوحاة من الحروف والمعرفة.',tags:['Grammar','Reading','Vocabulary'],badge:'Aa · WORDS · IDEAS',code:'LANGUAGE / 06',visual:`<g fill="currentColor" font-family="Georgia,serif" text-anchor="middle"><text x="120" y="134" font-size="116" font-weight="700">Aa</text><text x="120" y="170" font-size="13" letter-spacing="5">LANGUAGE</text></g><g fill="none" stroke="currentColor" stroke-width="1" opacity=".45"><path d="M30 45H210M30 190H210M44 35V205M196 35V205"/></g>`},
+ islamic:{name:'التربية الإسلامية',en:'ISLAMIC EDUCATION',accent:'#ccb0f3',desc:'مساحة منظمة للمفاهيم والموضوعات والنصوص والمراجعة، مع زخرفة هندسية هادئة.',tags:['المفاهيم','النصوص','المراجعة'],badge:'فهم · قيم · معرفة',code:'STUDY / 07',visual:`<g fill="none" stroke="currentColor" stroke-width="2"><path d="M120 18L143 58 188 52 168 96 202 126 155 138 151 185 120 157 89 185 85 138 38 126 72 96 52 52 97 58Z"/><circle cx="120" cy="108" r="62"/><circle cx="120" cy="108" r="35"/><path d="M120 46V170M58 108H182M76 64L164 152M164 64L76 152" opacity=".6"/></g>`},
+ history:{name:'التاريخ',en:'HISTORY',accent:'#e5b78d',desc:'اقرأ الماضي من خلال التسلسل الزمني والحقب والشخصيات والأحداث الموثقة.',tags:['الحقب','الأحداث','التسلسل الزمني'],badge:'TIME · RECORD · ERA',code:'TIMELINE / 08',visual:`<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M30 115H210"/><path d="M48 99V131M88 99V131M128 99V131M168 99V131M208 99V131"/><path d="M48 115V63H88V115M128 115V45H168V115" opacity=".5"/></g><g fill="currentColor"><circle cx="48" cy="115" r="7"/><circle cx="88" cy="115" r="7"/><circle cx="128" cy="115" r="7"/><circle cx="168" cy="115" r="7"/><circle cx="208" cy="115" r="7"/></g>`},
+ geography:{name:'الجغرافية',en:'GEOGRAPHY',accent:'#7fd7d2',desc:'استكشف سطح الأرض والمناخ والسكان والخرائط عبر صور مكانية وطبقات معلوماتية.',tags:['الخرائط','التضاريس','المناخ'],badge:'EARTH · MAP · CLIMATE',code:'ATLAS / 09',visual:`<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="120" cy="108" r="82"/><ellipse cx="120" cy="108" rx="38" ry="82"/><ellipse cx="120" cy="108" rx="82" ry="31"/><path d="M41 82H199M38 108H202M41 135H199" opacity=".55"/><path d="M76 68L96 58 108 77 98 90 80 87ZM136 115L160 102 174 126 158 150 139 142Z" fill="currentColor" fill-opacity=".18"/></g>`},
+ computer:{name:'الحاسوب',en:'COMPUTER SCIENCE',accent:'#aaa0ff',desc:'منطق رقمي وبيانات وبرمجة؛ مساحة بصرية مستوحاة من الدوائر الإلكترونية وبنية الأنظمة.',tags:['المنطق','البيانات','البرمجة'],badge:'01 · 10 · CODE',code:'SYSTEM / 10',visual:`<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="56" y="46" width="128" height="128" rx="18"/><rect x="83" y="73" width="74" height="74" rx="9"/><path d="M95 110L112 94 129 110 146 93M120 147V173M40 75H56M40 110H56M40 145H56M184 75H200M184 110H200M184 145H200M82 30V46M120 30V46M158 30V46M82 174V190M120 174V190M158 174V190"/><circle cx="120" cy="110" r="7" fill="currentColor"/></g>`}
+};
+const SUBJECT_RESOURCE_TYPES=[['الكتاب المنهجي','مرجع المادة وفصولها','book'],['الملازم','ملازم المادة وملفاتها','files'],['الملخصات','مراجعة مركزة','summary'],['الدروس','شرح وتقسيم الموضوعات','lessons']];
+function subjectIcon(key){
+ const common='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+ const paths={
+ math:'<path d="M4 18 9 6l5 12M6 14h7M17 7h5M19.5 4.5v5M17 17h5M17 20h5"/>',
+ physics:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-60 12 12)"/>',
+ chemistry:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/><circle cx="10" cy="17" r=".7"/><circle cx="15" cy="16" r=".7"/>',
+ biology:'<path d="M7 3c10 4 0 14 10 18M17 3C7 7 17 17 7 21M9 6h6M8 10h8M8 14h8M9 18h6"/>',
+ arabic:'<path d="M3 14c3-5 5 3 8-1s4-4 6 0 3 2 4-2M4 18h16M8 7l2-2 2 2"/>',
+ english:'<path d="M4 19 10 5l6 14M6 15h8M17 7h4M19 5v14M17 19h4"/>',
+ islamic:'<path d="m12 2 3 5 6 1-4 5 1 6-6-2-6 2 1-6-4-5 6-1 3-5Z"/>',
+ history:'<path d="M4 12h16M6 8v8M10 5v7M14 12v7M18 8v8"/><circle cx="6" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>',
+ geography:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18M5 7h14M5 17h14"/>',
+ computer:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'
+ };
+ return `<svg viewBox="0 0 24 24" aria-hidden="true" ${common}>${paths[key]||paths.book||paths.math}</svg>`;
+}
+function resourceIcon(type){const map={book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16M8 7h8M8 11h8"/>',files:'<path d="M8 4h10l3 3v13H8zM18 4v4h3M4 8H3v13h13v-1M11 12h6M11 16h6"/>',summary:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',lessons:'<path d="M4 5h16v12H4zM9 21h6M12 17v4M9 9l6 2-6 2z"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${map[type]}</svg>`;}
+function renderSubjectDirectory(){document.querySelectorAll('.class-subject-icon[data-icon]').forEach(el=>el.innerHTML=subjectIcon(el.dataset.icon));}
+function openSubjectWorld(key){
+ const cfg=SUBJECT_WORLDS[key];if(!cfg)return;
+ window.currentSubjectKey=key;window.currentSubjectName=cfg.name;
+ const root=document.getElementById('subjectWorldRoot');
+ const tags=cfg.tags.map(t=>`<span>${t}</span>`).join('');
+ const resources=SUBJECT_RESOURCE_TYPES.map(([title,sub,type])=>`<button class="subject-resource" onclick="openBlogCategory('${cfg.name} — ${title}')"><span class="subject-resource-icon">${resourceIcon(type)}</span><b>${title}</b><small>${sub}</small></button>`).join('');
+ root.innerHTML=`<article class="subject-world" data-subject="${key}">
+  <div class="subject-world-toolbar"><button class="subject-back" onclick="go('grade-blog')">← العودة إلى مكتبة الصف</button><span class="subject-path">SH / ${String(Object.keys(SUBJECT_WORLDS).indexOf(key)+1).padStart(2,'0')} · ${cfg.en}</span></div>
+  <div class="subject-world-hero"><div class="subject-world-copy"><span class="subject-world-kicker">${cfg.code} · ${escapeResultText(chosenGrade||'المكتبة التعليمية')}</span><h2>${cfg.name}</h2><p>${cfg.desc}</p><div class="subject-world-tags">${tags}</div></div>
+   <div class="subject-visual-stage"><div class="subject-visual-aura"></div><div class="subject-visual-ring"></div><div class="subject-visual-ring r2"></div><div class="subject-visual-core"><svg viewBox="0 0 240 220" role="img" aria-label="مخطط بصري لمادة ${cfg.name}" style="color:${cfg.accent}">${cfg.visual}</svg></div><span class="subject-visual-code">${cfg.badge}</span><span class="subject-visual-badge">${cfg.name} · ${chosenGrade||'اختر الصف'}</span></div>
+  </div>
+  <div class="subject-world-divider"></div>
+  <div class="subject-world-section-title"><div><h3>مكتبة المادة</h3><p>مصادر المادة مرتبة في مسارات واضحة.</p></div><span>LEARNING LIBRARY</span></div>
+  <div class="subject-resource-grid">${resources}</div>
+  <div class="subject-world-bottom"><p>المحتوى الفعلي للكتب والملازم والملخصات سيظهر بعد رفع الملفات والتحقق من الصف والطبعة. لا نعرض مواد منسوبة إلى المنهج دون مصدر مؤكد.</p><div class="subject-world-actions"><button class="glass" onclick="go('grade-blog')">كل المواد</button><button class="glass primary" onclick="launchSubjectQuiz('${key}')">ابدأ اختبار المادة ←</button></div></div>
+ </article>`;
+ go('subject-world');
+}
+function launchSubjectQuiz(key){const cfg=SUBJECT_WORLDS[key];if(!cfg)return;go('subjects');startMiniQuiz(cfg.name);}
+function initializeSubjectWorlds(){renderSubjectDirectory();}
+document.addEventListener('DOMContentLoaded',initializeSubjectWorlds);
 </script>
 
 </body></html>

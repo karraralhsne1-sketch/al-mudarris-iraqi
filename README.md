@@ -74,3 +74,11 @@ Useful references:
 - Added a class-specific blog/library shell for textbooks, notes, summaries, and tests. Content remains marked as unpublished until administrators add verified files.
 - Added a five-question website preview flow. After five answers, the page directs students to the existing Telegram bot (@dodeksks). The included sample questions are demonstration content, not curriculum-certified question-bank material.
 - Refined the visual layer toward restrained architectural glass, deeper neutral-violet surfaces, and page-turn camera-like transitions.
+
+
+## Academic Worlds UI update (December 2026)
+- Added a locally bundled cinematic academic environment image featuring learners and discipline-related visual references.
+- Added 10 dedicated subject portals with subject-specific palettes, vector diagrams, motion treatments, and library entry points.
+- Added improved beveled glass controls and a sequenced page transition with a Three.js scene crossfade cue.
+- The current 5-question quiz remains a UI/flow demonstration and must be replaced with grade- and curriculum-specific verified question banks before it is presented as an academic quiz.
+- Admissions filters still require an authoritative structured Ministry dataset/API before showing actual institutions or cutoffs. Class libraries still need source-verified uploads and an admin/content backend.

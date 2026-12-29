@@ -67,3 +67,10 @@ Useful references:
 - NN/g visual hierarchy and homepage usability: https://www.nngroup.com/articles/principles-visual-design/ and https://www.nngroup.com/articles/113-design-guidelines-homepage-usability/
 - Rive state machine transitions: https://rive.app/docs/editor/state-machine/state-machine
 - Immersive WebGL case examples: https://www.cosmos.studio/projects/cosmos-studio-3d-agency-website
+
+
+## 2026-12 admissions + class library update
+- Added a dedicated Iraq university-admissions entry with governorate, institution-type, and academic-year selectors. It intentionally does not fabricate university rows or cutoffs; connect a verified Ministry of Higher Education dataset/API before publishing results.
+- Added a class-specific blog/library shell for textbooks, notes, summaries, and tests. Content remains marked as unpublished until administrators add verified files.
+- Added a five-question website preview flow. After five answers, the page directs students to the existing Telegram bot (@dodeksks). The included sample questions are demonstration content, not curriculum-certified question-bank material.
+- Refined the visual layer toward restrained architectural glass, deeper neutral-violet surfaces, and page-turn camera-like transitions.

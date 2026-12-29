@@ -143,18 +143,104 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
 .share-footnote span{color:#F0CBFF;margin-left:6px}
 @media(max-width:820px){.share-layout{grid-template-columns:1fr}.share-copy{padding:22px}.qr-panel{padding:20px}.share-copy h3{font-size:22px}.share-url-row input{font-size:10px}.share-footnote{margin-inline:5px}}
 
+
+/* ===== SHID HAYLAK / MINISTRY RESULTS ARCHIVE ===== */
+.results-wrap{width:min(1080px,calc(100% - 38px))}
+.results-hero{text-align:center;max-width:790px;margin:0 auto 36px}
+.results-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #E8B9FF8c;background:linear-gradient(135deg,#B442FF45,#42006E66);border-radius:30px;padding:8px 14px;color:#F4DFFF;font-size:11px;font-weight:700;box-shadow:inset 0 1px #fff7,0 0 20px #AB38FF33}
+.results-badge-icon{width:23px;height:23px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#F2D6FF,#AD49F2 55%,#5B0B9A);color:#4B087E;box-shadow:inset 1px 1px 4px #fff,0 4px 10px #13002699;font-size:13px}
+.results-hero h2{font-size:clamp(33px,5vw,52px);line-height:1.3;margin:16px 0 9px;text-shadow:0 8px 35px #10001f99}
+.results-hero h2 span{color:#E5B6FF;text-shadow:0 0 24px #D66BFFaa}
+.results-hero p{color:#E9D7FF;font-size:14px;line-height:1.9;margin:0}
+.results-rule{display:flex;align-items:center;gap:13px;max-width:360px;margin:23px auto 0;color:#E7BDFF;font-size:10px;letter-spacing:2px}
+.results-rule i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#E5B4FF);box-shadow:0 0 12px #B74AFF}
+.results-rule i:last-child{transform:scaleX(-1)}
+.result-grade-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.result-grade-card{min-height:250px;border:1px solid #E4B2FF99;border-radius:26px;padding:23px;text-align:right;color:#fff;position:relative;overflow:hidden;background:linear-gradient(140deg,rgba(199,99,255,.37),rgba(88,0,140,.58) 55%,rgba(29,0,55,.85));box-shadow:inset 0 1px 2px #fff9,inset 0 -18px 30px #1e003d77,0 25px 60px #090018aa,0 0 30px #A72BFF3b;backdrop-filter:blur(18px);transition:.25s}
+.result-grade-card:before{content:"";position:absolute;top:0;right:10%;left:10%;height:2px;background:linear-gradient(90deg,transparent,#fff,#AF45FF,transparent);box-shadow:0 0 20px #CA74FF}
+.result-grade-card:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #fff4;border-radius:50%;left:-105px;bottom:-155px;box-shadow:0 0 0 25px #fff1,0 0 0 58px #fff1}
+.result-grade-card:hover{transform:translateY(-7px);border-color:#fff;box-shadow:inset 0 1px 2px #fff,0 32px 70px #050010cc,0 0 38px #B348FF77}
+.result-card-index{position:relative;z-index:1;font:700 10px ui-sans-serif,sans-serif;letter-spacing:2px;color:#E4C4FF}
+.result-card-3d{position:absolute;left:28px;top:35px;font-size:104px;font-weight:700;line-height:1;color:#DAB8FF;text-shadow:5px 8px 0 #6B22B5,10px 15px 0 #30005D,0 0 36px #E1A6FF;transform:rotate(-9deg);opacity:.95}
+.result-card-content{position:absolute;right:25px;bottom:25px;left:22px;z-index:1}
+.result-card-content b{display:block;font-size:27px;margin-bottom:7px}
+.result-card-content small{font-size:12px;color:#E8D8FF}
+.result-card-arrow{position:absolute;left:23px;bottom:22px;z-index:1;width:38px;height:38px;border:1px solid #fff8;border-radius:13px;display:grid;place-items:center;background:#fff2;box-shadow:inset 0 1px #fff8;font-size:20px}
+.results-info-strip{margin-top:22px;padding:15px 18px;border:1px solid #E8B8FF66;border-radius:17px;background:linear-gradient(100deg,#9E35E52e,#27004f88);display:flex;align-items:flex-start;gap:11px;color:#EBD9FF;font-size:12px;line-height:1.8;box-shadow:inset 0 1px #fff4}
+.results-info-icon{width:25px;height:25px;flex-shrink:0;border-radius:9px;background:#EED9FF;color:#4C0B83;display:grid;place-items:center;font-weight:700}
+.results-top-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.results-grade-heading{display:flex;align-items:center;gap:20px;padding:10px 0 25px;border-bottom:1px solid #E4B6FF66;margin-bottom:22px}
+.results-grade-mark{width:76px;height:76px;flex-shrink:0;border-radius:23px;background:linear-gradient(145deg,#F5DCFF,#B74DFF 48%,#55109B);display:grid;place-items:center;font-size:43px;font-weight:700;color:#4D0A83;text-shadow:0 1px 0 #fff;box-shadow:inset 3px 3px 8px #fff,inset -8px -10px 15px #32004eaa,0 13px 30px #0a001f99,0 0 26px #B342FF77}
+.results-eyebrow{font:700 10px ui-sans-serif,sans-serif;letter-spacing:1.8px;color:#E2B5FF}
+.results-grade-heading h2{font-size:clamp(25px,4vw,36px);margin:5px 0 4px}
+.results-grade-heading p{font-size:12px;color:#E4D3FF;margin:0;line-height:1.8}
+.results-filter-panel{display:grid;grid-template-columns:.8fr 1.2fr 1.2fr;gap:13px;align-items:end;padding:18px;border:1px solid #E9B9FF77;border-radius:21px;background:linear-gradient(135deg,#A73DF044,#320056bb);box-shadow:inset 0 1px #fff7,0 18px 40px #08001677;backdrop-filter:blur(18px)}
+.results-filter-block label,.results-filter-label{display:block;color:#F0DFFF;font-size:11px;font-weight:700;margin-bottom:8px}
+.results-filter-block select,.results-filter-block input{height:44px;width:100%;min-width:0;border:1px solid #E5B6FF88;border-radius:12px;background:rgba(34,0,67,.7);color:white;padding:0 12px;outline:none;font-family:inherit;font-size:12px}
+.results-filter-block select option{background:#2D0752;color:#fff}
+.results-filter-block input::placeholder{color:#BDA4D8}
+.round-switch{display:flex;gap:6px}
+.round-option{flex:1;min-width:0;border:1px solid #E4B7FF66;border-radius:11px;background:#fff1;color:#EEDFFF;padding:11px 8px;font-size:11px;font-family:inherit;white-space:nowrap}
+.round-option.active{background:linear-gradient(135deg,#F4DCFF,#B65BFF 50%,#6C19BB);border-color:#fff;color:#461079;font-weight:700;box-shadow:inset 0 1px #fff,0 5px 14px #0a001f66}
+.results-active-meta{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 14px}
+.results-active-meta h3{font-size:19px;margin:5px 0 0}
+.results-ministry-link{color:#E8C7FF;font-size:11px;border-bottom:1px solid #C66EFF;padding-bottom:4px}
+.results-source-note{padding:12px 15px;border-right:3px solid #D58BFF;border-radius:9px;background:#ffffff12;color:#E8D8FF;font-size:11px;line-height:1.8;margin-bottom:17px}
+.results-locations-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.results-locations-heading span,.baghdad-title span{font-size:15px;font-weight:700}
+.results-locations-heading small,.baghdad-title small{color:#D9C4F0;font-size:10px}
+.results-location-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.result-location{min-height:70px;display:flex;align-items:center;gap:10px;text-align:right;text-decoration:none;color:#fff;padding:12px;border:1px solid #E8B6FF66;border-radius:15px;background:linear-gradient(135deg,#ffffff20,#30005485);box-shadow:inset 0 1px #fff5,0 11px 25px #08001555;transition:.2s;position:relative;overflow:hidden}
+.result-location:before{content:"";position:absolute;top:0;right:14px;left:14px;height:1px;background:linear-gradient(90deg,transparent,#F4DFFF,transparent)}
+.result-location:hover{transform:translateY(-3px);border-color:#fff;background:linear-gradient(135deg,#ffffff30,#56008d99);box-shadow:0 15px 32px #08001588,0 0 20px #A639FF55}
+.result-location.disabled{opacity:.52;cursor:not-allowed;filter:saturate(.5)}
+.result-location-icon{width:34px;height:34px;flex-shrink:0;border-radius:11px;background:linear-gradient(145deg,#F3DBFF,#AF55F0 52%,#6413A7);color:#4b087b;display:grid;place-items:center;font-size:16px;font-weight:700;box-shadow:inset 2px 2px 5px #fff,0 6px 13px #07001499}
+.result-location-text{min-width:0;flex:1}
+.result-location-text b{display:block;font-size:11px;line-height:1.5}
+.result-location-text small{display:block;color:#D8C3F0;font-size:9px;margin-top:3px;line-height:1.5}
+.result-location-arrow{font-size:15px;color:#E9C8FF;flex-shrink:0}
+.baghdad-directory-block{margin-top:22px;padding:17px;border:1px solid #E6B5FF66;border-radius:20px;background:linear-gradient(145deg,#ffffff0d,#2b004f88);box-shadow:inset 0 1px #fff4}
+.baghdad-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.baghdad-directory-block .results-location-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.results-footnote{margin-top:22px;padding:16px 18px;border-top:1px solid #E7B6FF66;border-bottom:1px solid #E7B6FF66}
+.results-footnote b{font-size:12px;color:#F2DFFF}
+.results-footnote p{font-size:11px;line-height:1.9;color:#DCC9F3;margin:6px 0 0}
+@media(max-width:820px){
+ .result-grade-grid{grid-template-columns:1fr}
+ .result-grade-card{min-height:205px}
+ .results-filter-panel{grid-template-columns:1fr 1fr}
+ .results-search-block{grid-column:1/-1}
+ .results-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .baghdad-directory-block .results-location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .results-active-meta{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .results-wrap{width:calc(100% - 28px)}
+ .results-grade-heading{gap:13px}
+ .results-grade-mark{width:62px;height:62px;border-radius:19px;font-size:35px}
+ .results-filter-panel{grid-template-columns:1fr;padding:14px}
+ .results-search-block{grid-column:auto}
+ .round-option{font-size:10px}
+ .results-location-grid,.baghdad-directory-block .results-location-grid{gap:8px}
+ .result-location{padding:9px;gap:7px;min-height:65px}
+ .result-location-icon{width:29px;height:29px;border-radius:9px;font-size:13px}
+ .result-location-text b{font-size:10px}
+ .result-location-text small{font-size:8px}
+ .results-top-actions{align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#" onclick="go('home');return false"><span class="brandmark">ش</span> شد حيلك</a>
-<nav class="navlinks"><a href="#" onclick="go('home');return false">الرئيسية</a><a href="#" onclick="go('stages');return false">المراحل</a><a href="#" onclick="go('subjects');return false">المواد</a><a href="#" onclick="go('share');return false">مشاركة المنصة</a></nav>
+<nav class="navlinks"><a href="#" onclick="go('home');return false">الرئيسية</a><a href="#" onclick="go('stages');return false">المراحل</a><a href="#" onclick="go('subjects');return false">المواد</a><a href="#" onclick="go('results');return false">النتائج الوزارية</a><a href="#" onclick="go('share');return false">مشاركة المنصة</a></nav>
 <a class="glass primary small" href="https://t.me/dodeksks" target="_blank" rel="noopener">افتح البوت ↗</a><button class="menu" onclick="toggleMenu()">☰</button>
-</div><div id="menu" hidden style="padding:13px 20px;background:#351568"><a href="#" onclick="go('home');return false">الرئيسية　</a><a href="#" onclick="go('stages');return false">المراحل　</a><a href="#" onclick="go('subjects');return false">المواد</a></div></header>
+</div><div id="menu" hidden style="padding:13px 20px;background:#351568"><a href="#" onclick="go('home');return false">الرئيسية　</a><a href="#" onclick="go('stages');return false">المراحل　</a><a href="#" onclick="go('subjects');return false">المواد　</a><a href="#" onclick="go('results');return false">النتائج الوزارية　</a><a href="#" onclick="go('share');return false">مشاركة</a></div></header>
 <main>
 <section class="screen active" id="home"><div class="wrap hero">
-<div><div class="kicker"><i class="dot"></i> المنصة التعليمية للطالب العراقي</div><h1>مستقبلك يبدأ<br><span>من هنا.</span></h1><p class="lead">اختر مرحلتك، تعرّف على موادك، وابدأ اختبارك مباشرة عبر بوت شد حيلك على تيليجرام.</p><div class="actions"><button class="glass primary" onclick="go('stages')">اكتشف المراحل <b>←</b></button><a class="glass" href="https://t.me/dodeksks" target="_blank" rel="noopener">ابدأ الاختبار ↗</a><button class="glass" onclick="go('share')">شارك المنصة <b>↗</b></button></div></div>
+<div><div class="kicker"><i class="dot"></i> المنصة التعليمية للطالب العراقي</div><h1>مستقبلك يبدأ<br><span>من هنا.</span></h1><p class="lead">اختر مرحلتك، تعرّف على موادك، وابدأ اختبارك مباشرة عبر بوت شد حيلك على تيليجرام.</p><div class="actions"><button class="glass primary" onclick="go('stages')">اكتشف المراحل <b>←</b></button><a class="glass" href="https://t.me/dodeksks" target="_blank" rel="noopener">ابدأ الاختبار ↗</a><button class="glass" onclick="go('share')">شارك المنصة <b>↗</b></button><button class="glass" onclick="go('results')">النتائج الوزارية <b>✦</b></button></div></div>
 <div class="art"><div class="disc"></div><div class="orbit"></div><div class="orbit o2"></div><div class="book"><div class="bookface"><strong>شد<br>حيلك</strong><small>LEARN • PRACTICE • WIN</small></div></div><div class="float f1"><span class="ico">✦</span><div><b>كل المراحل</b><small>من الابتدائية إلى الإعدادية</small></div></div><div class="float f2"><span class="ico">✓</span><div><b>اختبارات تفاعلية</b><small>داخل بوت تيليجرام</small></div></div><div class="float f3"><span class="ico">◈</span><div><b>رحلتك الدراسية</b><small>تبدأ بخطوة واحدة</small></div></div></div>
 </div></section>
 <section class="screen" id="stages"><div class="wrap selector"><div class="screen-title"><div class="eyebrow">01 — YOUR STAGE</div><h2>اختر مرحلتك الدراسية</h2><p>حدد المرحلة لننتقل بك إلى الصفوف المتاحة.</p></div><div class="stage-grid">
@@ -214,12 +300,100 @@ footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,trans
   </div>
 </section>
 
+
+<section class="screen" id="results">
+  <div class="wrap results-wrap">
+    <div class="results-hero">
+      <div class="results-badge"><span class="results-badge-icon">✦</span> الأرشيف الوزاري العراقي</div>
+      <h2>نتائجك الدراسية، <span>في مكان واحد.</span></h2>
+      <p>اختر الصف، ثم السنة والدور والمحافظة للوصول إلى رابط النتائج أو الأرشيف الرسمي.</p>
+      <div class="results-rule"><i></i><b>RESULTS ARCHIVE</b><i></i></div>
+    </div>
+    <div class="result-grade-grid">
+      <button class="result-grade-card" onclick="openResultsGrade('third')">
+        <span class="result-card-index">01 / INTERMEDIATE</span>
+        <span class="result-card-3d">٣</span>
+        <span class="result-card-content"><b>الثالث المتوسط</b><small>نتائج الامتحانات الوزارية</small></span>
+        <span class="result-card-arrow">↗</span>
+      </button>
+      <button class="result-grade-card" onclick="openResultsGrade('sixth')">
+        <span class="result-card-index">02 / PREPARATORY</span>
+        <span class="result-card-3d">٦</span>
+        <span class="result-card-content"><b>السادس الإعدادي</b><small>العلمي والأدبي وبقية الفروع حسب إعلان الوزارة</small></span>
+        <span class="result-card-arrow">↗</span>
+      </button>
+    </div>
+    <div class="results-info-strip">
+      <span class="results-info-icon">ⓘ</span>
+      <span>المنصة تجمع روابط الأرشيف والإعلانات الرسمية. لا تعرض درجات الطلاب داخل «شد حيلك»؛ الاستعلام يتم في المصدر الخارجي.</span>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="results-grade">
+  <div class="wrap results-wrap">
+    <div class="results-top-actions">
+      <button class="glass small" onclick="go('results')">← الرجوع لاختيار الصف</button>
+      <span class="results-badge"><span class="results-badge-icon">✦</span> أرشيف النتائج</span>
+    </div>
+    <div class="results-grade-heading">
+      <div class="results-grade-mark" id="resultsGradeMark">٣</div>
+      <div>
+        <div class="results-eyebrow">MINISTRY EXAM RESULTS</div>
+        <h2 id="resultsGradeTitle">نتائج الثالث المتوسط</h2>
+        <p>حدد العام الدراسي والدور، ثم اختر المحافظة أو المديرية.</p>
+      </div>
+    </div>
+    <div class="results-filter-panel">
+      <div class="results-filter-block">
+        <label for="resultYear">العام الدراسي</label>
+        <select id="resultYear" onchange="renderResultLocations()">
+          <option value="2026-2027">2026–2027</option>
+          <option value="2025-2026" selected>2025–2026</option>
+          <option value="2024-2025">2024–2025</option>
+          <option value="2023-2024">2023–2024</option>
+          <option value="2022-2023">2022–2023</option>
+          <option value="2021-2022">2021–2022</option>
+        </select>
+      </div>
+      <div class="results-filter-block">
+        <span class="results-filter-label">الدور الامتحاني</span>
+        <div class="round-switch" role="group" aria-label="اختر الدور">
+          <button class="round-option active" data-round="1" onclick="chooseResultRound('1',this)">الدور الأول</button>
+          <button class="round-option" data-round="2" onclick="chooseResultRound('2',this)">الدور الثاني</button>
+          <button class="round-option" data-round="3" onclick="chooseResultRound('3',this)">الدور الثالث</button>
+        </div>
+      </div>
+      <div class="results-filter-block results-search-block">
+        <label for="resultSearch">ابحث عن محافظة أو مديرية</label>
+        <input id="resultSearch" type="search" placeholder="مثال: البصرة، الكرخ الأولى..." oninput="filterResultLocations()">
+      </div>
+    </div>
+    <div class="results-active-meta">
+      <div><span class="results-eyebrow">AVAILABLE ARCHIVES</span><h3 id="resultsSelectionTitle">نتائج 2025–2026 — الدور الأول</h3></div>
+      <a class="results-ministry-link" href="https://t.me/Educationiq" target="_blank" rel="noopener">قناة وزارة التربية الرسمية ↗</a>
+    </div>
+    <div class="results-source-note" id="resultsSourceNote"></div>
+    <div class="results-locations-heading"><span>المحافظات</span><small>اختر محافظتك لفتح المصدر</small></div>
+    <div class="results-location-grid" id="resultsLocationGrid"></div>
+    <div class="baghdad-directory-block" id="baghdadBlock">
+      <div class="baghdad-title"><span>بغداد</span><small>المديريات الست</small></div>
+      <div class="results-location-grid" id="baghdadDirectoryGrid"></div>
+    </div>
+    <div class="results-footnote">
+      <b>تنويه حول الروابط</b>
+      <p>قد تستخدم بعض السنوات بوابة موحدة لجميع المحافظات، بينما تستخدم سنوات أخرى مجلدات منفصلة لكل مديرية. الروابط المؤرشفة قد تتطلب تسجيل الدخول إلى Google أو فتح Telegram.</p>
+    </div>
+    <div class="bottom"><button class="glass" onclick="go('results')">تغيير الصف ←</button><button class="glass" onclick="go('home')">الرئيسية</button></div>
+  </div>
+</section>
+
 </main>
 <footer><div class="wrap"><div class="footbrand">شد حيلك</div>منصة تعليمية للطالب العراقي · © 2026</div></footer>
-<nav class="mobilebar"><button class="active" onclick="go('home')"><span>⌂</span>الرئيسية</button><button onclick="go('stages')"><span>▦</span>المراحل</button><button onclick="go('subjects')"><span>◇</span>المواد</button><button onclick="go('share')"><span>↗</span>مشاركة</button><a href="https://t.me/dodeksks" target="_blank" rel="noopener" style="color:white;display:flex;flex-direction:column;align-items:center;font-size:10px;padding:4px 10px"><span style="font-size:18px">➤</span>البوت</a></nav>
+<nav class="mobilebar"><button class="active" onclick="go('home')"><span>⌂</span>الرئيسية</button><button onclick="go('stages')"><span>▦</span>المراحل</button><button onclick="go('subjects')"><span>◇</span>المواد</button><button onclick="go('results')"><span>✦</span>النتائج</button><button onclick="go('share')"><span>↗</span>مشاركة</button><a href="https://t.me/dodeksks" target="_blank" rel="noopener" style="color:white;display:flex;flex-direction:column;align-items:center;font-size:10px;padding:4px 10px"><span style="font-size:18px">➤</span>البوت</a></nav>
 <script>
 let chosenStage='',chosenGrade='';
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').hidden=true;window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.mobilebar button').forEach(b=>b.classList.remove('active'));let idx={home:0,stages:1,grades:1,subjects:2,share:3}[id];let btn=document.querySelectorAll('.mobilebar button')[idx];if(btn)btn.classList.add('active')}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').hidden=true;window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.mobilebar button').forEach(b=>b.classList.remove('active'));let idx={home:0,stages:1,grades:1,subjects:2,results:3,'results-grade':3,share:4}[id];let btn=document.querySelectorAll('.mobilebar button')[idx];if(btn)btn.classList.add('active')}
 function selectStage(key,title,grades){chosenStage=key;document.getElementById('gradeTitle').textContent=title+' — اختر صفك';document.getElementById('gradeGrid').innerHTML=grades.map((g,i)=>`<button class="choice" onclick="selectGrade('${g.replace(/'/g,"\\'")}')">${String(i+1).padStart(2,'0')}　${g}　↗</button>`).join('');go('grades')}
 function selectGrade(g){chosenGrade=g;document.getElementById('subjectCaption').textContent='الصف المحدد: '+g+' — اختر المادة لفتح بوت شد حيلك.';go('subjects')}
 function toggleMenu(){document.getElementById('menu').hidden=!document.getElementById('menu').hidden}
@@ -283,6 +457,98 @@ async function shareSite(){
   await copySiteLink();
 }
 updateShareLinks();
+
+
+/* ===== VERIFIED IRAQI MINISTRY RESULTS ARCHIVE ===== */
+const RESULT_ARCHIVE = {"third":{"2026-2027":{"status":"pending","message":"لم تُنشر روابط نتائج هذا العام في المصادر التي تم توثيقها حتى الآن."},"2025-2026":{"1":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq","note":"نتائج الثالث المتوسط للدور الأول للعام 2025–2026 أُعلنت عبر منصة نجاح التابعة لوزارة التربية."},"2":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq","note":"نتائج الثالث المتوسط للدور الثاني للعام 2025–2026 أُعلنت عبر منصة نجاح التابعة لوزارة التربية."}},"2024-2025":{"1":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq/28544","note":"أعلنت وزارة التربية نتائج الثالث المتوسط للدور الأول للعام 2024–2025 عبر منصة نجاح."},"2":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq","note":"رابط النتائج للدور الثاني للعام 2024–2025 وُجه إلى منصة نجاح."}},"2023-2024":{"1":{"type":"districts","links":{"rusafa1":"https://t.me/Educationiq/24444","rusafa3":"https://t.me/Educationiq/24445","rusafa2":"https://t.me/Educationiq/24446","karkh1":"https://t.me/Educationiq/24447","karkh3":"https://t.me/Educationiq/24448","karkh2":"https://t.me/Educationiq/24449","nineveh":"https://t.me/Educationiq/24450"},"source":"https://t.me/Educationiq/24443","note":"أرشيف الدور الأول المنشور على قناة وزارة التربية. الروابط المباشرة أُضيفت للملفات التي أمكن تحديدها من منشورات القناة؛ المحافظات أو المديريات الأخرى تظهر غير متاحة في هذا الأرشيف الموثق."},"2":{"type":"districts","links":{"karkh1":"https://t.me/Educationiq/25672","karkh2":"https://t.me/Educationiq/25673","karkh3":"https://t.me/Educationiq/25674","rusafa1":"https://t.me/Educationiq/25675","rusafa2":"https://t.me/Educationiq/25676","rusafa3":"https://t.me/Educationiq/25677","basra":"https://t.me/Educationiq/25678","nineveh":"https://t.me/Educationiq/25679","salahdin":"https://t.me/Educationiq/25680","anbar":"https://t.me/Educationiq/25681","kirkuk":"https://t.me/Educationiq/25682","diyala":"https://t.me/Educationiq/25683","dhiqar":"https://t.me/Educationiq/25684","babylon":"https://t.me/Educationiq/25685","qadisiyah":"https://t.me/Educationiq/25686","najaf":"https://t.me/Educationiq/25687","wasit":"https://t.me/Educationiq/25688","karbala":"https://t.me/Educationiq/25689","maysan":"https://t.me/Educationiq/25690"},"source":"https://t.me/Educationiq/25680","note":"ملفات الدور الثاني المنشورة على قناة وزارة التربية. أُضيفت الروابط المباشرة للمديريات التي أمكن توثيق منشورها؛ بقية المديريات غير متاحة في الأرشيف الذي تمت مراجعته."}},"2022-2023":{"1":{"type":"districts","links":{"rusafa3":"https://t.me/moedu3dresults/13","basra":"https://t.me/moedu3dresults/32","nineveh":"https://t.me/moedu3dresults/33","salahdin":"https://t.me/moedu3dresults/34","anbar":"https://t.me/moedu3dresults/35","kirkuk":"https://t.me/moedu3dresults/36","diyala":"https://t.me/moedu3dresults/37","dhiqar":"https://t.me/moedu3dresults/38","babylon":"https://t.me/moedu3dresults/39","qadisiyah":"https://t.me/moedu3dresults/40","najaf":"https://t.me/moedu3dresults/41","wasit":"https://t.me/moedu3dresults/42","karbala":"https://t.me/moedu3dresults/43","maysan":"https://t.me/moedu3dresults/44","muthanna":"https://t.me/moedu3dresults/45","erbil":"https://t.me/moedu3dresults/46","sulaymaniyah":"https://t.me/moedu3dresults/47","duhok":"https://t.me/moedu3dresults/48"},"source":"https://t.me/moedu3dresults","note":"أرشيف الدور الأول المنشور كملفات منفصلة في قناة نتائج الثالث المتوسط لعام 2023. تم ربط المديريات التي ظهر لها ملف مباشر؛ المديريات غير المدرجة لم نعثر لها على ملف مباشر في صفحة الأرشيف التي راجعناها."},"2":{"type":"telegram","url":"https://t.me/+3qUII3pEWLplOWM6","source":"https://t.me/Educationiq","note":"أرشيف ملفات الدور الثاني الذي أحالت إليه وزارة التربية. بعد فتح الأرشيف ابحث عن ملف محافظتك أو مديريتك."}},"2021-2022":{"1":{"type":"districts","links":{"karkh1":"https://drive.google.com/drive/folders/1zWwTTKol3Tlb8Yi4c3HRrAinlMkBCKSS?usp=sharing","karkh2":"https://drive.google.com/drive/folders/13XmpFziHvzvrO55UgD9sIUYsb9vHHwUd?usp=sharing","karkh3":"https://drive.google.com/drive/folders/1QAG4zcJfpXZAGX0jtIo6QQNEerfIO-Fe?usp=sharing","rusafa1":"https://drive.google.com/drive/folders/1C36pSRXEwQeP5fqTGFnJTZ1Lxboq2_nI?usp=sharing","rusafa2":"https://drive.google.com/drive/folders/1vbK-raCY23qQLA07oVkhM2fjeUhOEMer?usp=sharing","rusafa3":"https://drive.google.com/drive/folders/10bbqtP9aW9QcWV5hPOKd8DzyFLaGsBGf?usp=sharing","salahdin":"https://drive.google.com/drive/folders/1qeeUmcYPfWYDfkGPAFaLgd9wYwf_BWd5?usp=sharing","kirkuk":"https://drive.google.com/drive/folders/1BmvKfQ3LTuO-qAmpUdH-rpuxlGDOaGPA?usp=sharing","basra":"https://drive.google.com/drive/folders/1gDqKnxSolSnyXSUwGcQ7QSkUdA2OuoWU?usp=sharing","qadisiyah":"https://drive.google.com/drive/folders/1jVfMG-qIC3_l3u_65Ug3EivhGk8TDj3C?usp=sharing","muthanna":"https://drive.google.com/drive/folders/1UF0vD_oS-9jWZbs7mK2DlcngB_2o1Vhr?usp=sharing","najaf":"https://drive.google.com/drive/folders/1nD3y6FRTBevNLLHLvHBUhjHVpIV9MTTR?usp=sharing","wasit":"https://drive.google.com/drive/folders/1WxPkRn_n42eMgM8P-QvGlSNWYAkkRTss?usp=sharing","nineveh":"https://drive.google.com/drive/folders/1zALGq_v2SKBWmw4pnFZVkiJz-tv4M5w1?usp=sharing","maysan":"https://drive.google.com/drive/folders/1SeFsqZJ-bljc39oLYaK5MVV7lu9IPY4v?usp=sharing","babylon":"https://drive.google.com/drive/folders/1C9ZDdVucHmi7qR5tZlSiMvA3mBeYrqUs?usp=sharing","diyala":"https://drive.google.com/drive/folders/1jUa6b-hduIqv78bmDesylzRsCkRrgnoM?usp=sharing","dhiqar":"https://drive.google.com/drive/folders/1ZiygV9lNgA7go7-G5q0pnHk7_LC5Tc5j?usp=sharing","karbala":"https://drive.google.com/drive/folders/1j0cY_snBuMFhuePbLPza9Lkefe_lcBfi?usp=sharing","anbar":"https://drive.google.com/drive/folders/1sNIG5Te08UaxDsptxrRszFk-ruc-EDux?usp=sharing","duhok":"https://drive.google.com/drive/folders/1KMqVTL3jzLWzRt0qJ0epKfjd0hbLB50W?usp=sharing","erbil":"https://drive.google.com/drive/folders/1fYmTFG6qGf7xwdQGJanUpiFKk7H7Ej4BB?usp=sharing","sulaymaniyah":"https://drive.google.com/drive/folders/1DN9-MY9u_mlV3DG2MhdhFrjNGomMerKl?usp=sharing"},"source":"https://t.me/Educationiq/15423","note":"أرشيف نتائج الدور الأول المنشور في قناة وزارة التربية، بروابط منفصلة للمديريات والمحافظات."},"2":{"type":"districts","links":{"karkh1":"https://drive.google.com/drive/folders/1HjzjshDePkCdCI3dmNJd-wLjgGsP-y6B?usp=sharing","karkh2":"https://drive.google.com/drive/folders/16_zETG1D3o53f_6bGvL33DeWRoJ4mzCr?usp=sharing","karkh3":"https://drive.google.com/drive/folders/1L1oqdBWsFIRhx_a9F9itlM3y2uea3btg?usp=sharing","rusafa1":"https://drive.google.com/drive/folders/1FntR50EU7g1yYM0UDGjlAkBHWLdocDaj?usp=sharing","rusafa2":"https://drive.google.com/drive/folders/1KsgesN_1wZvHbS6I3vEbjf2kpYh-509w?usp=sharing","rusafa3":"https://drive.google.com/drive/folders/1kun9Ci3BuMY-IVnNXqUiWvny-yAW1ihU?usp=sharing","salahdin":"https://drive.google.com/drive/folders/1ENOA5Hn1219AC-b2JbkovogJVkRq-JKy?usp=sharing","kirkuk":"https://drive.google.com/drive/folders/1wz_wHCDPcVWIodmKfcNHkbJcFP0x9LeG?usp=sharing","basra":"https://drive.google.com/drive/folders/10sQPdhXh6CPpbcKrOKOStbEUMezjO3yM?usp=sharing","qadisiyah":"https://drive.google.com/drive/folders/1QbtRyt8d4FafJ8E5zASq870BDd0ZOZ5j?usp=sharing","muthanna":"https://drive.google.com/drive/folders/1INvtRIAiFqOt2kIQqk8z0pS1rcD2bu0g?usp=sharing","najaf":"https://drive.google.com/drive/folders/1nc6rqXjbRXG2Vz7kJyvnWZD0f6favwN4?usp=sharing","wasit":"https://drive.google.com/drive/folders/138uBrMI-ohuSiZ6PRHtKCHGSaTxLhq01?usp=sharing","nineveh":"https://drive.google.com/drive/folders/1JmIfFQhJxhApA4oPYlK_ABx7uY9HlM2e?usp=sharing","maysan":"https://drive.google.com/drive/folders/1TUmCq2_cXf0d1LY-gfaZE6Rhs7bl4ZOb?usp=sharing","babylon":"https://drive.google.com/drive/folders/16rj0ifRIaPs447X-pMJ8ds_cSy4pDFaS?usp=sharing","diyala":"https://drive.google.com/drive/folders/1rWuBC4iv8It2ClzwcG24EKiH9VV5CNXj?usp=sharing","dhiqar":"https://drive.google.com/drive/folders/19SoSeDVKGGGWCq7S_9A9RYkJCZ6XNVxc?usp=sharing","karbala":"https://drive.google.com/drive/folders/1G9SPTt2oPu3UmhkYNDprKWQ0wOYxHFIp?usp=sharing","anbar":"https://drive.google.com/drive/folders/1bYCDg7odAYqfNhRpg9KAMY3GSspF9-HB?usp=sharing","duhok":"https://drive.google.com/drive/folders/1NoBH7E9d9smX6_XHx89XfluW45mFq8aO?usp=sharing","erbil":"https://drive.google.com/drive/folders/1vtZfG4PkQtFcsS95CI840P7iW9pnkZXE?usp=sharing","sulaymaniyah":"https://drive.google.com/drive/folders/1CMX8fOMpAL-qgGUprrHRLodV5qkRWKLh?usp=sharing"},"source":"https://t.me/Educationiq/15423","note":"أرشيف نتائج الدور الثاني المنشور في قناة وزارة التربية، بروابط منفصلة للمديريات والمحافظات."}}},"sixth":{"2026-2027":{"status":"pending","message":"لم تُنشر روابط نتائج هذا العام في المصادر التي تم توثيقها حتى الآن."},"2025-2026":{"1":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq/32685","note":"وزارة التربية أعلنت نتائج السادس الإعدادي للدور الأول عبر منصة نجاح. كما نشرت ملفات المديريات في قناتها الرسمية."},"2":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq","note":"نتائج السادس الإعدادي للدور الثاني للعام 2025–2026 متاحة عبر منصة نجاح."}},"2024-2025":{"1":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Educationiq/28771","note":"نتائج السادس الإعدادي للدور الأول للعام 2024–2025 عبر منصة نجاح."},"2":{"type":"central","url":"https://najah.iq/","source":"https://t.me/Bsraedumedia","note":"نتائج السادس الإعدادي للدور الثاني للعام 2024–2025 عبر منصة نجاح."}},"2023-2024":{"1":{"type":"districts","links":{"anbar":"https://t.me/Educationiq/24743","basra":"https://t.me/Educationiq/24744","qadisiyah":"https://t.me/Educationiq/24745","rusafa1":"https://t.me/Educationiq/24746","rusafa3":"https://t.me/Educationiq/24747","rusafa2":"https://t.me/Educationiq/24748","karkh1":"https://t.me/Educationiq/24749","karkh3":"https://t.me/Educationiq/24750","karkh2":"https://t.me/Educationiq/24751","muthanna":"https://t.me/Educationiq/24752","najaf":"https://t.me/Educationiq/24753","babylon":"https://t.me/Educationiq/24754","diyala":"https://t.me/Educationiq/24755","dhiqar":"https://t.me/Educationiq/24756","salahdin":"https://t.me/Educationiq/24757","karbala":"https://t.me/Educationiq/24758","kirkuk":"https://t.me/Educationiq/24759"},"source":"https://t.me/s/Educationiq?before=24760","note":"ملفات الدور الأول نُشرت كمرفقات منفصلة في قناة وزارة التربية. بعض المديريات لا يظهر لها رابط ملف مستقل في المنشور الذي تم توثيقه."},"2":{"status":"pending","message":"لم يتم توثيق رابط رسمي مباشر للدور الثاني لهذه السنة في سجل الروابط الحالي."}},"2022-2023":{"1":{"type":"districts","links":{"karkh1":"https://drive.google.com/drive/folders/18ZGU38Zx4czOuWg2-O-MjHVAn99SIR1d?usp=sharing","karkh2":"https://drive.google.com/drive/folders/19Qxb88dbRg9-J0EnF2uBbNwNtJ2RQ2Pc?usp=sharing","karkh3":"https://drive.google.com/drive/folders/10nG_la5lqW1i_H5fRyAoIdt_6GoxtRZH?usp=sharing","rusafa1":"https://drive.google.com/drive/folders/19eg6bTCZ1-YLX4iNE3eb2iDZWRY8WsGu?usp=sharing","rusafa2":"https://drive.google.com/drive/folders/1Nn4vtOWjSZCCP1fqinyjbpvOJdvXrpuu?usp=sharing","rusafa3":"https://drive.google.com/drive/folders/1X2dZ1RURHoc_rAVe5YCIDeWiL9SOCjNi?usp=sharing","salahdin":"https://drive.google.com/drive/folders/1YC1Ed0HGZlZFa-b5I42BKSTVx2ZekBeU?usp=sharing","kirkuk":"https://drive.google.com/drive/folders/1hFe6X6PRkMXSKF8-M3fARj9PmN4AJQib?usp=sharing","basra":"https://drive.google.com/drive/folders/1t7Bgkd9py4uO2df8FZibNKcD7JtmcAXo?usp=sharing","qadisiyah":"https://drive.google.com/drive/folders/13T6OB8b30BUxUZIq3LlMjCP6ILwpyBo0?usp=sharing","muthanna":"https://drive.google.com/drive/folders/15adfFc7Hwwx0gebp2zn9kaFSh_wESs8I?usp=sharing","najaf":"https://drive.google.com/drive/folders/1mF3a7R6mU1PaKqxCCDxz0QihwAh9mlEt?usp=sharing","wasit":"https://drive.google.com/drive/folders/1C3G2gKgg5mSRBrWdO0eDr6AgnKJIsCZL?usp=sharing","nineveh":"https://drive.google.com/drive/folders/1fXZQZu1EfuChWPzAMd60D0spebmxvZYx?usp=sharing","maysan":"https://drive.google.com/drive/folders/1Rr1-cN212MbkB2LIbfC8CF4IpxvP6Etr?usp=sharing","babylon":"https://drive.google.com/drive/folders/1CFSD3mWM11JOnJ6JFHFjDRd2sCdfJAPQ?usp=sharing","diyala":"https://drive.google.com/drive/folders/1VbgV4Y1lhyMIluI7SJb3srxKdCIOW1uY?usp=sharing","dhiqar":"https://drive.google.com/drive/folders/1BCVe5KHuDBLbJJhCIKkBT5-qhoAsYWwg?usp=sharing","karbala":"https://drive.google.com/drive/folders/1w-rTPpSUfAxhrjpINEHjUio38oUoHudz?usp=sharing","anbar":"https://drive.google.com/drive/folders/1g_zHgjq7bXZtlnHPR8b6uESSS8uCE45R?usp=sharing","duhok":"https://drive.google.com/drive/folders/1HSqxLTkdOQjt0tAfbWYaEgE0NN_IZ-yX?usp=sharing","erbil":"https://drive.google.com/drive/folders/15ybI0XVJHYL417jOCnj2pdmzssBnEcJm?usp=sharing","sulaymaniyah":"https://drive.google.com/drive/folders/14iIMHdDEevHxsz-NHoXwNm_KJTIjZF-i?usp=sharing"},"source":"https://afaq.iq/contents/view/details?id=179371","note":"روابط مجلدات نتائج الدور الأول كما وردت في إعلان نتائج السادس الإعدادي للعام 2022–2023. بعض روابط Google Drive قد تُعاد الاستفادة منها كمجلدات أرشيفية؛ تحقق من سنة الملفات داخل المجلد."},"2":{"type":"districts","links":{"karkh1":"https://t.me/Educationiq/20647","karkh2":"https://t.me/Educationiq/20648","karkh3":"https://t.me/Educationiq/20649","rusafa1":"https://t.me/Educationiq/20644","rusafa2":"https://t.me/Educationiq/20645","rusafa3":"https://t.me/Educationiq/20646","diyala":"https://t.me/Educationiq/20650","anbar":"https://t.me/Educationiq/20651","wasit":"https://t.me/Educationiq/20652","babylon":"https://t.me/Educationiq/20653","karbala":"https://t.me/Educationiq/20654","najaf":"https://t.me/Educationiq/20655","dhiqar":"https://t.me/Educationiq/20656","qadisiyah":"https://t.me/Educationiq/20657","maysan":"https://t.me/Educationiq/20658","muthanna":"https://t.me/Educationiq/20659","basra":"https://t.me/Educationiq/20660","kirkuk":"https://t.me/Educationiq/20661","nineveh":"https://t.me/Educationiq/20662","salahdin":"https://t.me/Educationiq/20663","erbil":"https://t.me/Educationiq/20664","sulaymaniyah":"https://t.me/Educationiq/20665","duhok":"https://t.me/Educationiq/20666"},"source":"https://www.alnaeem-news.iq/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%86-%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D8%B1-%D8%A7/","note":"روابط ملفات الدور الثاني من قناة وزارة التربية لكل المحافظات والمديريات التي ظهرت في إعلان النتائج. تُفتح الملفات عبر تيليجرام."}},"2021-2022":{"1":{"type":"districts","links":{"karkh1":"https://drive.google.com/drive/folders/18ZGU38Zx4czOuWg2-O-MjHVAn99SIR1d?usp=sharing","karkh2":"https://drive.google.com/drive/folders/19Qxb88dbRg9-J0EnF2uBbNwNtJ2RQ2Pc?usp=sharing","karkh3":"https://drive.google.com/drive/folders/10nG_la5lqW1i_H5fRyAoIdt_6GoxtRZH?usp=sharing","rusafa1":"https://drive.google.com/drive/folders/19eg6bTCZ1-YLX4iNE3eb2iDZWRY8WsGu?usp=sharing","rusafa2":"https://drive.google.com/drive/folders/1Nn4vtOWjSZCCP1fqinyjbpvOJdvXrpuu?usp=sharing","rusafa3":"https://drive.google.com/drive/folders/1X2dZ1RURHoc_rAVe5YCIDeWiL9SOCjNi?usp=sharing","salahdin":"https://drive.google.com/drive/folders/1YC1Ed0HGZlZFa-b5I42BKSTVx2ZekBeU?usp=sharing","kirkuk":"https://drive.google.com/drive/folders/1hFe6X6PRkMXSKF8-M3fARj9PmN4AJQib?usp=sharing","basra":"https://drive.google.com/drive/folders/1t7Bgkd9py4uO2df8FZibNKcD7JtmcAXo?usp=sharing","qadisiyah":"https://drive.google.com/drive/folders/13T6OB8b30BUxUZIq3LlMjCP6ILwpyBo0?usp=sharing","muthanna":"https://drive.google.com/drive/folders/15adfFc7Hwwx0gebp2zn9kaFSh_wESs8I?usp=sharing","najaf":"https://drive.google.com/drive/folders/1mF3a7R6mU1PaKqxCCDxz0QihwAh9mlEt?usp=sharing","wasit":"https://drive.google.com/drive/folders/1C3G2gKgg5mSRBrWdO0eDr6AgnKJIsCZL?usp=sharing","nineveh":"https://drive.google.com/drive/folders/1fXZQZu1EfuChWPzAMd60D0spebmxvZYx?usp=sharing","maysan":"https://drive.google.com/drive/folders/1Rr1-cN212MbkB2LIbfC8CF4IpxvP6Etr?usp=sharing","babylon":"https://drive.google.com/drive/folders/1CFSD3mWM11JOnJ6JFHFjDRd2sCdfJAPQ?usp=sharing","diyala":"https://drive.google.com/drive/folders/1VbgV4Y1lhyMIluI7SJb3srxKdCIOW1uY?usp=sharing","dhiqar":"https://drive.google.com/drive/folders/1BCVe5KHuDBLbJJhCIKkBT5-qhoAsYWwg?usp=sharing","karbala":"https://drive.google.com/drive/folders/1w-rTPpSUfAxhrjpINEHjUio38oUoHudz?usp=sharing","anbar":"https://drive.google.com/drive/folders/1g_zHgjq7bXZtlnHPR8b6uESSS8uCE45R?usp=sharing","duhok":"https://drive.google.com/drive/folders/1HSqxLTkdOQjt0tAfbWYaEgE0NN_IZ-yX?usp=sharing","erbil":"https://drive.google.com/drive/folders/15ybI0XVJHYL417jOCnj2pdmzssBnEcJm?usp=sharing","sulaymaniyah":"https://drive.google.com/drive/folders/14iIMHdDEevHxsz-NHoXwNm_KJTIjZF-i?usp=sharing"},"source":"https://t.me/Educationiq/15423","note":"أرشيف نتائج السادس الإعدادي للدور الأول المنشور عبر قناة وزارة التربية."},"2":{"type":"districts","links":{"karkh1":"https://drive.google.com/drive/folders/1tOfDU9i8NRzAWKS9-1EnEp1UMGwaV9rZ?usp=sharing","karkh2":"https://drive.google.com/drive/folders/1VgbmKgzy1MOl1qfs9pjAS_P4_y9dQpIh?usp=sharing","karkh3":"https://drive.google.com/drive/folders/1BirQWoi1evJdX4bt4XIXL-lmzlLtlcf0?usp=sharing","rusafa1":"https://drive.google.com/drive/folders/1C-ppNN960srfu4CliVL7dvw_YlGUQORJ?usp=sharing","rusafa2":"https://drive.google.com/drive/folders/1EKhlxwBQ68jj9aD2thWaeaUJSxE1HoHL?usp=sharing","rusafa3":"https://drive.google.com/drive/folders/1D6wT0Agh2f0cdtNhaAHaWi9mKO1l373q?usp=sharing","salahdin":"https://drive.google.com/drive/folders/1d9lrwLmvDSQUa2nCp2wK2nmpivMIB3Qg?usp=sharing","kirkuk":"https://drive.google.com/drive/folders/1VPAyqc9KeMLsT1QC0NEraZdQA7Dw5bED?usp=sharing","basra":"https://drive.google.com/drive/folders/1YBa7TfdXmtU6AD6d3_zxJjH8ei1vWcFE?usp=sharing","qadisiyah":"https://drive.google.com/drive/folders/1cf5On7oq8ks37wPB5q_umh_PdcwqNt_c?usp=sharing","muthanna":"https://drive.google.com/drive/folders/1yfDaoVzwLgsMl11O0hk2HH_jE2D-eF9q?usp=sharing","najaf":"https://drive.google.com/drive/folders/1wsmA91ycwN62Eee6CznDY58cCst5bPRN?usp=sharing","wasit":"https://drive.google.com/drive/folders/1LZBtO2lvAMk5J5ISTh2ByTtA80PiT3_J?usp=sharing","nineveh":"https://drive.google.com/drive/folders/1OgrIzc2nkSRkpa5zhtO_u5AGQs1vigqv?usp=sharing","maysan":"https://drive.google.com/drive/folders/1Q-dRI-JQLaOJJKTAqAhS1rq6FqKEhxvE?usp=sharing","babylon":"https://drive.google.com/drive/folders/1r2Om6hR4ZcR3_UyWAlMPL5jSfpKhL-EN?usp=sharing","diyala":"https://drive.google.com/drive/folders/1aAoGNUaAjpivrEzTYR8jOyQMBHb3Uo_v?usp=sharing","dhiqar":"https://drive.google.com/drive/folders/1Mf7_Nui3JqrdNtghbhEVjcQGSJVYtB4_?usp=sharing","karbala":"https://drive.google.com/drive/folders/1w62gcIkYKcUX4-KtP4QqslbkkMJo5apV?usp=sharing","anbar":"https://drive.google.com/drive/folders/1YR6mpYgAcQ1_sNzU0o8NZtH0nnrTecPj?usp=sharing","duhok":"https://drive.google.com/drive/folders/1K4UxyKJ0B-_UM9Ctzuhs9xe7I140ygxk?usp=sharing","erbil":"https://drive.google.com/drive/folders/1BTfxI_6EgL9SRE7J_frBebNOVXXNCR4B?usp=sharing","sulaymaniyah":"https://drive.google.com/drive/folders/1OmWgE_UETFBlpfKdK6-y2-a6rIIyutRa?usp=sharing"},"source":"https://t.me/Educationiq/15423","note":"أرشيف نتائج السادس الإعدادي للدور الثاني المنشور عبر قناة وزارة التربية."}}}};
+const RESULT_LOCATIONS = [{"id":"anbar","name":"الأنبار"},{"id":"babylon","name":"بابل"},{"id":"basra","name":"البصرة"},{"id":"dhiqar","name":"ذي قار"},{"id":"qadisiyah","name":"القادسية"},{"id":"diyala","name":"ديالى"},{"id":"duhok","name":"دهوك"},{"id":"erbil","name":"أربيل"},{"id":"karbala","name":"كربلاء المقدسة"},{"id":"kirkuk","name":"كركوك"},{"id":"maysan","name":"ميسان"},{"id":"muthanna","name":"المثنى"},{"id":"najaf","name":"النجف الأشرف"},{"id":"nineveh","name":"نينوى"},{"id":"salahdin","name":"صلاح الدين"},{"id":"sulaymaniyah","name":"السليمانية"},{"id":"wasit","name":"واسط"}];
+const BAGHDAD_DIRECTORATES = [{"id":"karkh1","name":"الكرخ الأولى"},{"id":"karkh2","name":"الكرخ الثانية"},{"id":"karkh3","name":"الكرخ الثالثة"},{"id":"rusafa1","name":"الرصافة الأولى"},{"id":"rusafa2","name":"الرصافة الثانية"},{"id":"rusafa3","name":"الرصافة الثالثة"}];
+let activeResultGrade = "third";
+let activeResultRound = "1";
+
+function openResultsGrade(grade){
+  activeResultGrade = grade;
+  activeResultRound = "1";
+  const isThird = grade === "third";
+  document.getElementById("resultsGradeTitle").textContent = isThird ? "نتائج الثالث المتوسط" : "نتائج السادس الإعدادي";
+  document.getElementById("resultsGradeMark").textContent = isThird ? "٣" : "٦";
+  document.getElementById("resultYear").value = "2025-2026";
+  document.getElementById("resultSearch").value = "";
+  document.querySelectorAll(".round-option").forEach(b=>b.classList.toggle("active",b.dataset.round==="1"));
+  go("results-grade");
+  renderResultLocations();
+}
+function chooseResultRound(round,btn){
+  activeResultRound = String(round);
+  document.querySelectorAll(".round-option").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  renderResultLocations();
+}
+function escapeResultText(value){
+  return String(value).replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function makeResultCard(location, link, type, isUnavailable=false){
+  const label = escapeResultText(location.name);
+  let sub = "فتح رابط النتائج";
+  if(isUnavailable) sub = "لا يوجد رابط موثق حالياً";
+  else if(type==="central") sub = "بوابة نجاح — حدد محافظتك";
+  else if(type==="telegram") sub = "ملفات النتائج على تيليجرام";
+  else if(type==="districts") sub = "أرشيف المديرية";
+  if(isUnavailable){
+    return `<div class="result-location disabled" aria-disabled="true" data-search="${label}"><span class="result-location-icon">—</span><span class="result-location-text"><b>${label}</b><small>${sub}</small></span></div>`;
+  }
+  return `<a class="result-location" href="${link}" target="_blank" rel="noopener noreferrer" data-search="${label}" aria-label="فتح نتائج ${label}"><span class="result-location-icon">✦</span><span class="result-location-text"><b>${label}</b><small>${sub}</small></span><span class="result-location-arrow">↗</span></a>`;
+}
+function renderResultLocations(){
+  const year = document.getElementById("resultYear").value;
+  const data = RESULT_ARCHIVE[activeResultGrade]?.[year]?.[activeResultRound];
+  const roundLabel = {"1":"الدور الأول","2":"الدور الثاني","3":"الدور الثالث"}[activeResultRound] || "الدور المحدد";
+  document.getElementById("resultsSelectionTitle").textContent = `نتائج ${year.replace("-","–")} — ${roundLabel}`;
+  const note = document.getElementById("resultsSourceNote");
+  const grid = document.getElementById("resultsLocationGrid");
+  const baghdad = document.getElementById("baghdadBlock");
+  const baghdadGrid = document.getElementById("baghdadDirectoryGrid");
+  grid.innerHTML = "";
+  baghdadGrid.innerHTML = "";
+  baghdad.style.display = "none";
+
+  if(!data || data.status==="pending"){
+    const message = data?.message || "لا تتوفر حالياً روابط موثقة لهذا الدور. سنُظهر الروابط عند توفر إعلان رسمي.";
+    note.innerHTML = `<b>الأرشيف غير متاح حالياً لهذا الاختيار.</b> ${escapeResultText(message)}`;
+    RESULT_LOCATIONS.forEach(loc=>grid.insertAdjacentHTML("beforeend",makeResultCard(loc,null,null,true)));
+    baghdad.style.display = "block";
+    BAGHDAD_DIRECTORATES.forEach(loc=>baghdadGrid.insertAdjacentHTML("beforeend",makeResultCard(loc,null,null,true)));
+  }else if(data.type==="central"){
+    note.innerHTML = `${escapeResultText(data.note)} <a href="${data.source}" target="_blank" rel="noopener noreferrer" class="results-source-inline">مصدر الإعلان ↗</a>`;
+    RESULT_LOCATIONS.forEach(loc=>grid.insertAdjacentHTML("beforeend",makeResultCard(loc,data.url,"central")));
+    grid.insertAdjacentHTML("beforeend",makeResultCard({id:"baghdad",name:"بغداد"},data.url,"central"));
+  }else if(data.type==="telegram"){
+    note.innerHTML = `${escapeResultText(data.note)} <a href="${data.source}" target="_blank" rel="noopener noreferrer" class="results-source-inline">مصدر الإعلان ↗</a>`;
+    RESULT_LOCATIONS.forEach(loc=>grid.insertAdjacentHTML("beforeend",makeResultCard(loc,data.url,"telegram")));
+    grid.insertAdjacentHTML("beforeend",makeResultCard({id:"baghdad",name:"بغداد"},data.url,"telegram"));
+  }else if(data.type==="districts"){
+    note.innerHTML = `${escapeResultText(data.note)} <a href="${data.source}" target="_blank" rel="noopener noreferrer" class="results-source-inline">منشور الوزارة الأصلي ↗</a>`;
+    RESULT_LOCATIONS.forEach(loc=>{
+      const link = data.links[loc.id];
+      grid.insertAdjacentHTML("beforeend",makeResultCard(loc,link,"districts",!link));
+    });
+    baghdad.style.display = "block";
+    BAGHDAD_DIRECTORATES.forEach(loc=>{
+      const link = data.links[loc.id];
+      baghdadGrid.insertAdjacentHTML("beforeend",makeResultCard(loc,link,"districts",!link));
+    });
+  }
+  filterResultLocations();
+}
+function filterResultLocations(){
+  const input = document.getElementById("resultSearch");
+  if(!input)return;
+  const query = input.value.trim().toLocaleLowerCase("ar");
+  document.querySelectorAll("#resultsLocationGrid .result-location,#baghdadDirectoryGrid .result-location").forEach(card=>{
+    const text = (card.dataset.search || card.textContent).toLocaleLowerCase("ar");
+    card.style.display = !query || text.includes(query) ? "" : "none";
+  });
+}
 
 </script>
 </body></html>

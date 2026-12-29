@@ -1,34 +1,48 @@
-# شد حيلك — Motion Universe / Immersive 3D
+# منصة شد حيلك — Motion Path + Ministry News
 
-This release transforms the platform into an immersive 3D educational experience inspired by the user's 13-second reference video.
+## ما الجديد؟
+- استبدال شريط التنقل السفلي التقليدي بمسار متصل ثلاثي الأبعاد.
+- كرة بنفسجية مجسمة قابلة للسحب؛ عند انتقالها بين المحطات تتغير شاشة الموقع ويُحرك مشهد Three.js الكاميرا.
+- يمكن اختيار المحطات بالضغط، السحب بالإصبع/الماوس، سحب الصفحة أفقياً على الهاتف، أو الأسهم على لوحة المفاتيح.
+- إضافة شاشة "آخر الأخبار" مع منشورات موثقة من قناة وزارة التربية الرسمية.
+- الأخبار تُعرض مع العنوان والملخص والتاريخ والرابط إلى المنشور الأصلي.
+- زر إعادة تحميل القائمة، ورابط مباشر للقناة الرسمية، ورابط إلى قناة الوزارة على يوتيوب.
+- الحفاظ على صفحات المراحل والمواد والنتائج والمشاركة ورمز QR.
 
-## Identity and Motion
-- Custom Arabic «ش» brand emblem with a coordinated animated intro.
-- Three.js WebGL scene: beveled emblem, orbit rings, interlinked 3D chain, procedural book, atom, graduation cap, crystal fragments, and atmospheric particles.
-- Smooth scene/camera shifts for Home, Stages, Grades, Subjects, Results, and Share.
-- Pointer/touch parallax, animated section entrances, and motion-aware reduced-motion behavior.
-- Deep vivid purple-only material palette, cinematic lighting, glass controls, and illuminated section rules.
+## مصدر الأخبار والمزامنة
+المصدر هو القناة الرسمية الموثقة لوزارة التربية العراقية:
+https://t.me/Educationiq
 
-## Retained functions
-- Official Telegram test destination remains https://t.me/dodeksks.
-- Results archive for third intermediate and sixth preparatory remains.
-- Share page and QR Code remain.
+لا توفر Telegram أداة رسمية مضمنة تعرض كامل موجز القناة الحي؛ الأداة الرسمية تسمح بتضمين منشورات فردية فقط. لذلك يستخدم المشروع GitHub Actions لجلب صفحة Telegram العامة كل 30 دقيقة تقريباً، ويحفظ `news.json` في المستودع عندما تظهر منشورات جديدة، ثم ينشر الموقع مباشرة إلى GitHub Pages من نفس التشغيل. لا يعتمد على أن `GITHUB_TOKEN` يطلق عملية نشر ثانية.
 
-## Technology
-- Three.js is pinned at 0.188.0 using jsDelivr's ES module CDN.
-- 3D elements are procedurally generated; no external model downloads are needed.
-- Pixel ratio is capped and mobile animation is throttled to reduce GPU load.
-- If WebGL is unavailable, the visual interface retains a CSS fallback.
+## ملفات المشروع
+- `index.html` — واجهة الموقع.
+- `news.json` — ملف موجز الأخبار المنشور.
+- `scripts/fetch_ministry_news.py` — جامع منشورات القناة العامة.
+- `.github/workflows/sync-ministry-news.yml` — مهمة المزامنة والنشر المجدولة.
+- `share-qr.png` — رمز المشاركة.
+- `shid-haylak-logo.svg` — رمز الهوية.
+- `shid-haylak-wordmark.svg` — الشعار الأفقي.
 
-## Deploy
-Upload these files together to the root of the existing GitHub Pages repository:
-1. `index.html` — replace the current site file
-2. `share-qr.png` — retain the sharing QR asset
-3. `shid-haylak-logo.svg` — add as browser icon / vertical logo
-4. `shid-haylak-wordmark.svg` — horizontal logo lockup
-5. `README.md` — project notes
+## إعداد GitHub Pages لمرة واحدة
+هذه النسخة تستخدم GitHub Actions للنشر، وليس النشر القديم من `main / root`.
 
-Do not upload the ZIP archive itself.
+1. افتح المستودع ثم **Settings**.
+2. اختر **Pages**.
+3. في **Build and deployment → Source** اختر **GitHub Actions**.
+4. احفظ الإعداد.
+5. ارفع ملفات هذه الحزمة إلى المستودع مع الحفاظ على المسارات.
+6. افتح تبويب **Actions** وشغّل `Deploy Shid Haylak + Sync Ministry News` يدوياً أول مرة إذا لم يبدأ تلقائياً.
+7. بعد نجاح التشغيل، ينشر الموقع نفسه ويتحدث موجز الأخبار آلياً.
 
-## Current limitation
-This is a static frontend release. The full secure admin CMS, database, file manager, and server-side content editing are separate backend work and are not represented as complete here.
+## أمان ومصداقية
+- لا يحتاج سير العمل إلى Telegram token أو كلمة مرور؛ يقرأ الصفحة العامة فقط.
+- محتوى الأخبار يُعرض باستخدام `textContent` ولا يُنفذ كـ HTML.
+- كل خبر يرتبط بالمنشور الأصلي على قناة الوزارة.
+- إذا فشل الجلب أو تغير شكل صفحة Telegram، يحافظ السكربت على ملف الأخبار السابق ولا ينشئ موجزاً فارغاً.
+- الجدولة كل 30 دقيقة تقريبية وقد تتأخر حسب ضغط GitHub Actions.
+
+## التقنيات
+- GitHub Pages للنشر.
+- GitHub Actions للمزامنة والنشر المجدولين.
+- Three.js 0.188.0 للمشهد الثلاثي الأبعاد.

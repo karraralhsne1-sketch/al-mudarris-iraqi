@@ -29,6 +29,7 @@ export class TransitionEngine {
       this.setState('idle'); const q = this.queued; this.queued = null; if (q !== null && q !== undefined) this.go(q);
     }
   }
+  reload() { if (!this.busy) return this.go(location.hash, { first: true }); return null; }
   async mount(screen, route, dir = 1) {
     const v = this.view; v.innerHTML = screen.html; document.title = screen.title.includes('شد حيلك') ? screen.title : `${screen.title} | شد حيلك`;
     this.onArrive?.(route); const ready = Promise.resolve(screen.mount?.(v)).catch((e) => console.error(e));

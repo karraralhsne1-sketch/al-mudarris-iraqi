@@ -13,7 +13,7 @@ import { resolveView, ROOM } from '../scenes/views.js';
 
 const gsap = window.gsap;
 const COLORS = ['fog', 'top', 'key', 'sky', 'ground', 'rim', 'floor', 'chain'];
-const NUMS = ['keyI', 'hemiI', 'env', 'rimI', 'gold', 'win', 'topK'];
+const NUMS = ['keyI', 'hemiI', 'env', 'rimI', 'fill', 'win', 'topK'];
 
 // Scene Manager: يملك المشهد والإضاءة والمحطات، ويقدّم travel() لمحرك الانتقالات.
 export class Experience {
@@ -48,7 +48,7 @@ export class Experience {
       this.key.castShadow = true; this.key.shadow.mapSize.setScalar(this.tier.shadows); this.key.shadow.bias = -0.0004; this.key.shadow.normalBias = 0.035; this.key.shadow.radius = 4;
       Object.assign(this.key.shadow.camera, { left: -15, right: 15, top: 15, bottom: -12, near: 1, far: 50 });
     }
-    this.rim = new THREE.PointLight(0xffffff, 60, 30, 1.8); this.gold = new THREE.PointLight(0xffc67a, 60, 26, 1.8); s.add(this.rim, this.gold);
+    this.rim = new THREE.PointLight(0xffffff, 60, 30, 1.8); this.fill = new THREE.PointLight(0xe9d2ff, 60, 26, 1.8); s.add(this.rim, this.fill);
   }
   setupSky() {
     this.skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new THREE.Color() }, b: { value: new THREE.Color() } },
@@ -57,7 +57,7 @@ export class Experience {
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(120, 24, 16), this.skyMat); this.sky.renderOrder = -10; this.sky.frustumCulled = false; this.scene.add(this.sky);
   }
   setupChains() {
-    const pts = [V(9, 0.2, 7), V(6.2, 2.6, 4.2), V(4.3, 4.9, 1.9), V(2.6, 4.75, 1.5), V(0.4, 3.85, 1.9), V(-1.9, 4.2, 1.8), V(-3.6, 5.9, 1.3), V(-6.5, 7.9, 0.2), V(-10.5, 6.6, 3.5)];
+    const pts = [V(13, 3.2, 5), V(10.5, 8.2, 0.5), V(6, 10.3, -4), V(0, 9.5, -5), V(-6, 10.2, -4), V(-10.5, 7.4, 2.5)];
     for (let i = 0; i < STATIONS.length - 1; i++) {
       const g = stationX(i) - SPACING / 2; pts.push(V(g, 5.6, 7.6));
       const x = stationX(i + 1); pts.push(V(x + 9.5, 7.6, 3.6), V(x + 3, 8.1, -1.5), V(x - 4, 7.1, -1.5), V(x - 9.5, 5.4, 3));
@@ -94,7 +94,7 @@ export class Experience {
     const L = this.hemi; this.mood = m;
     this.scene.fog.color.copy(m.fog); this.skyMat.uniforms.a.value.copy(m.fog); this.skyMat.uniforms.b.value.copy(m.top).multiplyScalar(m.topK ?? 1);
     L.color.copy(m.sky); L.groundColor.copy(m.ground); L.intensity = m.hemiI; this.key.color.copy(m.key); this.key.intensity = m.keyI;
-    this.rim.color.copy(m.rim); this.rim.intensity = m.rimI; this.gold.intensity = m.gold; this.scene.environmentIntensity = m.env; this.chainMat.color.copy(m.chain); this.hall.winMat.uniforms.uK.value = m.win;
+    this.rim.color.copy(m.rim); this.rim.intensity = m.rimI; this.fill.intensity = m.fill; this.scene.environmentIntensity = m.env; this.chainMat.color.copy(m.chain); this.hall.winMat.uniforms.uK.value = m.win;
     const u = this.hall.floor.material.uniforms; if (u?.uFog) { u.uFog.value.copy(m.fog); u.uBase.value.copy(m.floor); u.uDensity.value = this.scene.fog.density; u.uStrength.value = 0.52; } else this.hall.floor.material.color.copy(m.floor).multiplyScalar(1.3);
   }
   parseMood(raw) { const o = {}; COLORS.forEach((k) => { o[k] = new THREE.Color(raw[k]); }); NUMS.forEach((k) => { o[k] = raw[k] ?? 1; }); return o; }
@@ -103,7 +103,7 @@ export class Experience {
   loadRoom(key) {
     if (this.room?.key === key) return;
     if (this.room) disposeGroup(this.room.group);
-    this.room = key ? { key, ...buildSubjectRoom(key) } : null;
+    this.spin = this.spinV = 0; this.room = key ? { key, ...buildSubjectRoom(key) } : null;
     if (this.room) { this.room.group.position.set(ROOM.x, 0, ROOM.z); this.scene.add(this.room.group); }
   }
 
@@ -142,28 +142,38 @@ export class Experience {
     });
   }
 
-  // الافتتاح: تجمع ← مكعب ← حلقة تكشف العلامة ← الاسم ← السلسلة.
-  intro(quick, onText) {
+  // الافتتاح: المكعبات تدور وتكتب «شد حيلك» من اليمين ← تصير حروفاً صلبة ← الشخصيتان تشدّان الحبل فترتفع.
+  intro(quick, { onText, onCue } = {}) {
     const s = this.emblem.state; if (this.reduced) { onText?.(); return Promise.resolve(); }
-    Object.assign(s, { gather: 0, open: 0, mark: 0, word: 0, turn: -0.9 }); this.chain.head = 0;
-    const k = quick ? 0.55 : 1, headHome = 36 / this.chain.total, rig = this.rig, z = rig.pos.z; rig.pos.z = z + 5;
+    Object.assign(s, { gather: 0, melt: 0, lift: 0, cast: 0 }); this.chain.head = 0; const k = quick ? 0.62 : 1, rig = this.rig, z = rig.pos.z, y = rig.pos.y, G = 3.35, home = 36 / this.chain.total; rig.pos.z = z - 3.4; rig.pos.y = y + 0.5;
     return new Promise((done) => {
       this.introTl = gsap.timeline({ onComplete: () => { this.chain.head = 1; done(); } })
-        .to(rig.pos, { z, duration: 2.9 * k, ease: 'power2.out' }, 0)
-        .to(s, { gather: 1, duration: 1.35 * k, ease: 'power2.inOut' }, 0.1)
-        .to(s, { turn: 0, duration: 2.6 * k, ease: 'power3.out' }, 0)
-        .to(s, { word: 1, duration: 0.95 * k, ease: 'expo.out' }, 1.3 * k)
-        .add(() => onText?.(), 1.4 * k)
-        .to(s, { open: 1, duration: 1.2 * k, ease: 'power2.inOut' }, 1.5 * k)
-        .to(s, { mark: 1, duration: 1.0 * k, ease: 'back.out(1.5)' }, 1.95 * k)
-        .to(this.chain, { head: headHome, duration: 1.5 * k, ease: 'power2.inOut' }, 1.65 * k);
+        .to(s, { gather: 1, duration: G * k, ease: 'sine.inOut' }, 0.1).add(() => onCue?.('gather'), 0.15)
+        .to(rig.pos, { z, y, duration: 2.6 * k, ease: 'power3.inOut' }, 1.9 * k)
+        .to(s, { melt: 1, duration: 0.5 * k, ease: 'power2.out' }, (G - 0.05) * k).add(() => onCue?.('form'), (G - 0.05) * k)
+        .to(s, { cast: 1, duration: 0.6 * k, ease: 'none' }, (G + 0.05) * k)
+        .to(s, { lift: 1, duration: 1.15 * k, ease: 'elastic.out(1,0.62)' }, (G + 0.7) * k).add(() => onCue?.('lift'), (G + 0.7) * k)
+        .add(() => onText?.(), (G + 0.75) * k)
+        .to(this.chain, { head: home, duration: 1.3 * k, ease: 'power2.inOut' }, (G + 0.3) * k);
     });
   }
   skipIntro() { this.introTl?.progress(1); }
 
+  // ——— تفاعل: لمس قطعة في المشهد، أو سحب عالم المادة لتدويره
+  pickAt(cx, cy) {
+    if (this.busy || this.lost) return null; const R = this.ray ||= new THREE.Raycaster(), list = this.room ? this.room.pickers || [] : this.view?.station === 'home' ? this.emblem.pickers : this.stations[this.view?.station]?.pickers || [];
+    R.setFromCamera((this._n ||= new THREE.Vector2()).set((cx / innerWidth) * 2 - 1, 1 - (cy / innerHeight) * 2), this.rig.camera); let best = null, bd = 1e9;
+    for (const p of list) { if (!p.object.visible) continue; const h = R.intersectObject(p.object, true)[0]; if (h && h.distance < bd) { bd = h.distance; best = p; } } return best;
+  }
+  tap(cx, cy) {
+    const p = this.pickAt(cx, cy); if (!p) { if (!this.room || this.busy) return null; this.spinV = 0.11; return { sound: 'gather' }; } const r = p.tap() || {}; if (this.reduced) this.renderStill();
+    if (r.at) { const v = V(0, 2.5, 0); r.at.localToWorld(v); v.project(this.rig.camera); r.x = (v.x + 1) / 2 * innerWidth; r.y = (1 - v.y) / 2 * innerHeight; } return r;
+  }
+  spinBy(dx) { if (this.room) { this.spinV = Math.max(-0.09, Math.min(0.09, dx * 0.006)); this.spin = (this.spin || 0) + this.spinV; if (this.reduced) { this.room.group.rotation.y = this.spin; this.renderStill(); } } }
+
   placeLights() {
     const f = this.rig.look, x = this.rig.pos.x * 0.35 + f.x * 0.65, z = this.rig.pos.z < -30 || f.z < -30 ? f.z : Math.max(-2, Math.min(3, f.z));
-    this.key.position.set(x + 7, 17, z + 12); this.key.target.position.set(x, 2, z); this.rim.position.set(x - 6.5, 6.5, z - 3.5); this.gold.position.set(x + 6, 3.2, z + 3.5);
+    this.key.position.set(x + 7, 17, z + 12); this.key.target.position.set(x, 2, z); this.rim.position.set(x - 6.5, 6.5, z - 3.5); this.fill.position.set(x + 6, 3.2, z + 3.5);
     this.sky.position.copy(this.rig.pos);
   }
   resize() {
@@ -178,7 +188,8 @@ export class Experience {
       old.removeFromParent(); old.dispose?.(); this.hall.floor = f; this.hall.group.add(f); this.applyMood(this.mood);
     } else document.documentElement.dataset.quality = 'low';
   }
-  start() { if (this.lost) return; if (this.reduced) { this.renderStill(); return; } this.last = performance.now(); this.renderer.setAnimationLoop((now) => this.frame(now)); }
+  setPaused(v) { if (this.paused === v) return; this.paused = v; if (v) this.renderer.setAnimationLoop(null); else this.start(); }
+  start() { if (this.lost || this.paused) return; if (this.reduced) { this.renderStill(); return; } this.last = performance.now(); this.renderer.setAnimationLoop((now) => this.frame(now)); }
   frame(now) {
     const ms = now - this.last; this.last = now; const dt = Math.max(0, Math.min(0.05, ms / 1000)); this.time += dt; this.governor.sample(ms); this.step(dt);
     this.renderer.render(this.scene, this.rig.camera); this.frames = (this.frames || 0) + 1;
@@ -190,7 +201,7 @@ export class Experience {
     if (this.hall.group.visible) this.hall.update(t);
     this.emblem.group.visible = this.hall.group.visible && cx > -24; if (this.emblem.group.visible) this.emblem.update(t, dt, p);
     for (const [id, s] of Object.entries(this.stations)) { const near = this.hall.group.visible && Math.abs(s.group.position.x - cx) < 34; s.group.visible = near; if (near) s.update(t, dt); }
-    this.room?.update(t);
+    if (this.room) { this.room.update(t, dt); if (!this.dragging) { this.spinV = (this.spinV || 0) * Math.exp(-dt * 3); this.spin = ((this.spin || 0) + this.spinV) * Math.exp(-dt * 0.5); } this.room.group.rotation.y = this.spin || 0; }
     if (this.chain.mesh.visible) this.chain.update(this._c = (this._c || V()).set(cx, 5, 3), t);
     if (this.roomChain.mesh.visible) this.roomChain.update((this._d = this._d || V()).set(this.rig.pos.x, 6, this.rig.pos.z - 10), t);
     this.placeLights(); this.rig.apply(t, p, this.reduced);

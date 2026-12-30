@@ -1,3 +1,5 @@
+import { BOT } from '../config.js';
+
 // تحميل البيانات عند الحاجة مع ذاكرة مؤقتة، وحفظ محلي آمن.
 const cache = new Map();
 export function loadJSON(path) {
@@ -23,11 +25,21 @@ export function loadContent(name) {
   if (!extra.has(name)) extra.set(name, fetch(`./content/${name}?v=${Math.floor(Date.now() / 60000)}`).then((r) => (r.ok ? r.json() : null)).catch(() => { extra.delete(name); return null; }));
   return extra.get(name);
 }
-export async function getLibrary() { const [b, x] = await Promise.all([loadJSON('library.json'), loadContent('library.json')]); return { ...b, items: [...b.items, ...(Array.isArray(x?.items) ? x.items : [])] }; }
+export async function getLibrary() {
+  const [b, x] = await Promise.all([loadJSON('library.json'), loadContent('library.json')]), own = (Array.isArray(x?.items) ? x.items : []).filter((i) => i && i.id && i.title && !i.draft);
+  return { ...b, items: [...b.items, ...own].sort((p, q) => !!q.pin - !!p.pin || (q.addedAt || '').localeCompare(p.addedAt || '')) };
+}
+// إعدادات المالك من اللوحة: نصوص الواجهة والأقسام والبوت. الناقص يأخذ القيمة الأصلية.
+export const getBot = async () => { const n = String((await getSettings()).bot || '').replace(/^@|^https?:\/\/t\.me\//g, ''); return /^\w{5,32}$/.test(n) ? { username: n, kind: /bot$/i.test(n) ? 'bot' : 'user', url: `https://t.me/${n}` } : BOT; };
+export const getSettings = async () => (await loadContent('settings.json')) || {};
 
 let catalog;
+// تعديلات اللوحة على الصفوف والمواد: اسم، وصف، إضافة مادة إلى صف أو إخفاؤها
 export async function getCatalog() {
-  catalog ||= await loadJSON('catalog.json');
-  return catalog;
+  if (catalog) return catalog; const [b, set] = await Promise.all([loadJSON('catalog.json'), getSettings()]), o = set.catalog || {};
+  const subjects = Object.fromEntries(Object.entries(b.subjects).map(([k, s]) => [k, { ...s, ...clean(o.subjects?.[k], ['name', 'topics', 'desc']) }]));
+  const grades = b.grades.map((g) => { const x = o.grades?.[g.id]; return { ...g, ...clean(x, ['name']), subjects: Array.isArray(x?.subjects) && x.subjects.some((k) => subjects[k]) ? x.subjects.filter((k) => subjects[k]) : g.subjects }; });
+  catalog = { ...b, subjects, grades }; return catalog;
 }
+const clean = (o, keys) => Object.fromEntries(keys.filter((k) => typeof o?.[k] === 'string' && o[k].trim()).map((k) => [k, o[k].trim()]));
 export const gradeName = (g) => (g.track ? `${g.name} — ${g.track}` : g.name);

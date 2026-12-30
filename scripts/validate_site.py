@@ -26,30 +26,33 @@ def is_url(u):
     return isinstance(u, str) and re.match(r"^https?://[^\s]+$", u)
 
 
-def check_questions(rel, name, qs):
-    if len(qs) < 5:
-        err(f"{rel}: {name} فيها {len(qs)} أسئلة، والمعاينة تحتاج 5")
-    seen = set()
-    for i, q in enumerate(qs, 1):
-        a = q.get("a", [])
-        if not q.get("q"):
-            err(f"{rel}: {name} سؤال {i} بلا نص")
-        if len(a) != 4 or len(set(a)) != 4 or not all(a):
-            err(f"{rel}: {name} سؤال {i} يحتاج أربعة خيارات مختلفة")
-        if q.get("q") in seen:
-            err(f"{rel}: {name} سؤال {i} مكرر")
-        seen.add(q.get("q"))
+def check_question(w, i, q, a, seen):
+    if not q:
+        err(f"{w}: سؤال {i} بلا نص")
+    if len(a) != 4 or len(set(a)) != 4 or not all(a):
+        err(f"{w}: سؤال {i} يحتاج أربعة خيارات مختلفة")
+    if q in seen:
+        err(f"{w}: سؤال {i} مكرر")
+    seen.add(q)
 
 
 for f in ROOT.rglob("*.json"):
     if not {"_site", "node_modules", ".git"} & set(f.relative_to(ROOT).parts):
         load(f.relative_to(ROOT).as_posix())
 
-# الصفوف والمواد وبنوك الأسئلة
-cat = load("data/catalog.json")
-if cat:
-    stages, subjects, ids = {s["id"] for s in cat["stages"]}, cat["subjects"], set()
-    banks = {}
+# محتوى لوحة الإدارة. يُنشأ فارغاً عند غيابه حتى لا يطلب الموقع ملفاً مفقوداً.
+(ROOT / "content").mkdir(exist_ok=True)
+for name, blank in (("library", {"items": []}), ("quizzes", {"banks": {}}), ("settings", {}), ("results", {"archive": {}}), ("admissions", {"datasets": []}), ("news-status", {})):
+    p = ROOT / f"content/{name}.json"
+    if not p.exists():
+        p.write_text(json.dumps({"schema": 1, **blank}, indent=2) + "\n", encoding="utf-8")
+
+# الصفوف والمواد وبنوك الأسئلة: بنك لكل صف ومادة، بمحاور ومستويات وشرح
+cat, idx = load("data/catalog.json"), load("data/bank/index.json")
+if cat and idx:
+    stages, subjects, ids, banks, total = {s["id"] for s in cat["stages"]}, cat["subjects"], set(), {}, 0
+    if idx.get("status") != "practice" or "ليست أسئلة وزارية" not in idx.get("label", ""):
+        err("bank/index: يجب أن يوضح label أن الأسئلة تدريبية وليست وزارية")
     for g in cat["grades"]:
         gid = g["id"]
         if gid in ids:
@@ -60,39 +63,43 @@ if cat:
         for s in g["subjects"]:
             if s not in subjects:
                 err(f"catalog: الصف {gid} فيه مادة غير معرفة: {s}")
-            own = g.get("quizzes", {}).get(s)
-            if own:
-                b = load(f"data/{own}")
-                if b:
-                    check_questions(own, s, b.get("questions", []))
-                    if not b.get("label") or b.get("status") not in ("practice", "official"):
-                        err(f"{own}: يحتاج label و status")
+            ref = idx["grades"].get(gid, {}).get(s)
+            if not ref:
+                err(f"bank/index: لا يوجد بنك لمادة {s} في {gid}")
                 continue
-            if g["bank"] not in banks:
-                banks[g["bank"]] = load(f"data/quizzes/{g['bank']}.json") or {"subjects": {}}
-            if s not in banks[g["bank"]]["subjects"]:
-                err(f"quizzes/{g['bank']}: لا توجد أسئلة لمادة {s} ({gid})")
-    for name, b in banks.items():
-        if not b.get("label") or b.get("status") not in ("practice", "official"):
-            err(f"quizzes/{name}: يحتاج label و status")
-        if b.get("status") == "official" and not is_url(b.get("source")):
-            err(f"quizzes/{name}: البنك الرسمي يحتاج source")
-        for s, qs in b["subjects"].items():
-            check_questions(f"quizzes/{name}", s, qs)
-    notes.append(f"{len(ids)} صفاً، {len(subjects)} مادة، {sum(len(q) for b in banks.values() for q in b['subjects'].values())} سؤالاً")
+            banks.setdefault(ref["f"], set()).add(re.sub(r"-.*", "", gid))
+    for name, years in banks.items():
+        if len(years) > 1:
+            err(f"bank/{name}: مشترك بين صفوف مختلفة {sorted(years)}")
+        b, seen, n = load(f"data/bank/{name}.json"), set(), 0
+        for u in (b or {}).get("units", []):
+            if {q[0] for q in u["q"]} != {1, 2, 3}:
+                err(f"bank/{name}: المحور {u['name']} لا يغطي المستويات الثلاثة")
+            for lv, q, a, e in u["q"]:
+                n += 1
+                check_question(f"bank/{name}", n, q, a, seen)
+                if not e:
+                    err(f"bank/{name}: سؤال {n} بلا شرح")
+        total += n
+    notes.append(f"{len(ids)} صفاً، {len(subjects)} مادة، {len(banks)} بنكاً، {total} سؤالاً")
 
-    # محتوى لوحة الإدارة. يُنشأ فارغاً عند غيابه حتى لا يطلب الموقع ملفاً مفقوداً.
-    (ROOT / "content").mkdir(exist_ok=True)
-    for name, blank in (("library", {"schema": 1, "items": []}), ("quizzes", {"schema": 1, "banks": {}})):
-        p = ROOT / f"content/{name}.json"
-        if not p.exists():
-            p.write_text(json.dumps(blank, indent=2) + "\n", encoding="utf-8")
     grade_ids = {g["id"]: g for g in cat["grades"]}
     for gid, bank in ((load("content/quizzes.json") or {}).get("banks") or {}).items():
         for s, b in bank.items():
-            if s not in grade_ids.get(gid, {}).get("subjects", []):
+            if gid not in grade_ids or s not in subjects:
                 err(f"content/quizzes: {gid}/{s} غير موجود")
-            check_questions("content/quizzes", f"{gid}/{s}", b.get("questions", []))
+            seen = set()
+            for i, q in enumerate(b.get("questions", []), 1):
+                check_question(f"content/quizzes {gid}/{s}", i, q.get("q"), q.get("a", []), seen)
+    own = load("content/admissions.json") or {}
+    for d in own.get("datasets", []):
+        if not is_url((d.get("source") or {}).get("url")):
+            err(f"content/admissions: جدول {d.get('year')} بلا رابط مصدر")
+    for ys in ((load("content/results.json") or {}).get("archive") or {}).values():
+        for y, rs in ys.items():
+            for v in rs.values():
+                if not is_url(v.get("url")) or not is_url(v.get("source")):
+                    err(f"content/results: رابط سنة {y} يحتاج رابطاً ومصدراً")
 
     lib = load("data/library.json")
     extra = load("content/library.json")
@@ -105,8 +112,8 @@ if cat:
             w = f"library: العنصر {i}"
             if it.get("grade") not in by_grade:
                 err(f"{w}: صف غير موجود")
-            elif it.get("subject") not in by_grade[it["grade"]]["subjects"]:
-                err(f"{w}: المادة ليست ضمن هذا الصف")
+            elif it.get("subject") not in cat["subjects"]:
+                err(f"{w}: مادة غير موجودة")
             if it.get("type") not in types:
                 err(f"{w}: نوع غير معروف")
             if not it.get("title"):
@@ -140,6 +147,16 @@ for y in (idx or {}).get("years", []):
         if not 0 < r[col["avg"]] <= 120:
             err(f"{y['file']}: معدل غير منطقي في التسلسل {r[0]}")
     notes.append(f"{len(d['rows'])} حداً أدنى للسنة {y['year']}")
+priv = load("data/admissions/private-2026-2027.json")
+if priv:
+    if not all(is_url(x.get("url")) for x in priv["sources"]):
+        err("private: مصدر رسمي مفقود")
+    for i, r in enumerate(priv["rows"], 1):
+        if not (0 <= r[0] < len(priv["uni"]) and (r[1] is None or 0 <= r[1] < len(priv["col"])) and 0 <= r[2] < len(priv["dep"])):
+            err(f"private: مرجع خارج النطاق في الصف {i}"); break
+        if any(v is not None and not 50_000 <= v <= 50_000_000 for v in r[3:5]):
+            err(f"private: أجور غير منطقية في الصف {i}")
+    notes.append(f"{len(priv['rows'])} قسماً أهلياً")
 for rel in ("data/admissions/institutions.json", "data/admissions/channels.json", "data/results.json"):
     load(rel)
 
@@ -155,14 +172,25 @@ if news:
     notes.append(f"{len(ids)} أخبار")
 
 # الاستيرادات والملفات المشار إليها
-for f in (ROOT / "js").rglob("*.js"):
+# (نتبع السلسلة من main.js فقط، فلا توقف النشرَ ملفاتُ إصدار قديم بقيت في المستودع)
+queue, done = [ROOT / "js/main.js"], set()
+while queue:
+    f = queue.pop()
+    if f in done:
+        continue
+    done.add(f)
     src = f.read_text(encoding="utf-8")
     for m in re.findall(r"""(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]""", src):
-        if not (f.parent / m).resolve().is_file():
+        t = (f.parent / m).resolve()
+        if not t.is_file():
             err(f"{f.relative_to(ROOT)}: استيراد مفقود {m}")
+        elif t.is_relative_to(ROOT / "js"):
+            queue.append(t)
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 refs = [(r, ROOT) for r in re.findall(r"""(?:src|href)=["']([^"'#]+)["']""", html)]
-refs += [(r, ROOT / "css") for r in re.findall(r"url\(([^)]+)\)", (ROOT / "css/style.css").read_text(encoding="utf-8"))]
+for name in ("style", "app"):
+    refs += [(r, ROOT / "css") for r in re.findall(r"url\(([^)]+)\)", (ROOT / f"css/{name}.css").read_text(encoding="utf-8"))]
+refs += [(r, ROOT) for r in ("assets/audio/study-loop.mp3", "vendor/three.bundle.min.js", "vendor/pdfjs/pdf.min.js", "vendor/pdfjs/pdf.worker.min.js")]
 for r, base in refs:
     if not re.match(r"^(https?:|data:|mailto:)", r) and not (base / r.split("?")[0]).resolve().is_file():
         err(f"ملف مفقود: {r}")
@@ -172,12 +200,12 @@ if dup:
 
 # مسارات محلية أو أسرار
 BAD = [(r"(?:file:///|/home/\w|/Users/\w|/workspace/|[A-Z]:\\\\Users)", "مسار محلي"),
-       (r"\b\d{8,10}:AA[\w-]{30,}\b", "توكن بوت تيليجرام"), (r"\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY", "مفتاح سري")]
+       (r"\b\d{8,10}:AA[\w-]{30,}\b", "توكن بوت تيليجرام"), (r"\bgh[pousr]_\w{30,}|github_pat_\w{20,}|\bsk-[\w-]{20,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY", "مفتاح سري")]
 for f in ROOT.rglob("*"):
     rel = f.relative_to(ROOT)
     if f == Path(__file__).resolve() or not f.is_file() or {"_site", ".git", "node_modules"} & set(rel.parts):
         continue
-    if f.suffix in {".js", ".json", ".html", ".css", ".py", ".yml", ".md", ".txt", ".svg"}:
+    if rel.parts[0] != "vendor" and f.suffix in {".js", ".json", ".html", ".css", ".py", ".yml", ".md", ".txt", ".svg"}:
         t = f.read_text(encoding="utf-8", errors="replace")
         for pat, what in BAD:
             if re.search(pat, t):

@@ -5,8 +5,8 @@ import { empty, failed, field, head, loading, options, segmented } from './parts
 export const GOVERNORATES = [['baghdad', 'بغداد'], ['basra', 'البصرة'], ['nineveh', 'نينوى'], ['erbil', 'أربيل'], ['sulaymaniyah', 'السليمانية'], ['duhok', 'دهوك'], ['halabja', 'حلبجة'], ['kirkuk', 'كركوك'], ['najaf', 'النجف'], ['karbala', 'كربلاء'], ['babylon', 'بابل'], ['wasit', 'واسط'], ['maysan', 'ميسان'], ['dhiqar', 'ذي قار'], ['muthanna', 'المثنى'], ['qadisiyah', 'القادسية'], ['diyala', 'ديالى'], ['anbar', 'الأنبار'], ['salahdin', 'صلاح الدين']];
 const GOV = Object.fromEntries(GOVERNORATES), KURD = ['erbil', 'sulaymaniyah', 'duhok', 'halabja'];
 const CHANNEL = { general: 'القناة العامة', gifted: 'قناة المتميزين' }, PAGE = 24;
-const TABS = [['cutoffs', 'الحدود الدنيا'], ['institutions', 'الجامعات والكليات'], ['channels', 'قنوات القبول']];
-const date = (d) => (d ? new Intl.DateTimeFormat('ar-IQ', { dateStyle: 'long' }).format(new Date(d)) : 'غير متاح');
+const TABS = [['advisor', 'مساعد القبول'], ['cutoffs', 'جدول الحدود'], ['institutions', 'الجامعات والكليات'], ['channels', 'قنوات القبول']];
+const date = (d) => (d ? new Intl.DateTimeFormat('ar-IQ-u-nu-latn', { dateStyle: 'long' }).format(new Date(d)) : 'غير متاح');
 
 export function expand(d) { return d.rows.map((r) => { const o = {}; d.columns.forEach((c, i) => { o[c] = d.lookup[c] ? d.lookup[c][r[i]] : r[i]; }); o.key = norm(`${o.uni} ${o.col} ${o.dep}`); return o; }); }
 export function filterCutoffs(rows, f) {
@@ -14,16 +14,16 @@ export function filterCutoffs(rows, f) {
   return rows.filter((r) => (!f.gov || r.gov === f.gov) && (!f.uni || r.uni === f.uni) && (!f.br || r.br === f.br) && (!f.ch || r.ch === f.ch) && (!f.kind || (f.kind === 'institute') === /^المعهد|^معهد/.test(r.col)) && (!(avg > 0) || r.avg <= avg) && words.every((w) => r.key.includes(w))).sort((a, b) => b.avg - a.avg);
 }
 
-export async function admissionsScreen({ tab = 'cutoffs' }) {
-  if (!TABS.some(([t]) => t === tab)) tab = 'cutoffs';
+export async function admissionsScreen({ tab = 'advisor', src = '', q = '' }) {
+  if (!TABS.some(([t]) => t === tab)) tab = 'advisor';
   return {
     title: 'القبولات الجامعية',
-    html: `<section class="col wide">${head('القبولات الجامعية', 'الحدود الدنيا والجامعات وقنوات القبول من ملفات وزارة التعليم العالي المنشورة.')}
-      ${segmented('أقسام القبولات', TABS, tab)}<div id="adm">${loading()}</div></section>`,
+    html: `<section class="col wide">${head('القبولات الجامعية', 'اكتب معدلك وقارن خياراتك من ملفات وزارة التعليم العالي المنشورة.')}
+      <div class="scroll-x">${segmented('أقسام القبولات', TABS, tab)}</div><div id="adm">${loading()}</div></section>`,
     async mount(el) {
       const box = el.querySelector('#adm'); let run = 0;
-      const open = async (t) => { const me = ++run; box.innerHTML = loading(); try { await ({ cutoffs, institutions, channels }[t])(box, () => me === run); } catch (e) { if (me !== run) return; console.warn(e); box.innerHTML = failed(); box.querySelector('[data-retry]').onclick = () => open(t); } };
-      el.querySelectorAll('[data-seg]').forEach((b) => { b.onclick = () => { el.querySelectorAll('[data-seg]').forEach((x) => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', `#/admissions/${b.dataset.seg}`); open(b.dataset.seg); }; });
+      const open = async (t) => { const me = ++run; box.innerHTML = loading(); try { await ({ advisor: async (b, a) => (await import('./advisor.js')).advisor(b, a, { src, q }), cutoffs, institutions, channels }[t])(box, () => me === run); } catch (e) { if (me !== run) return; console.warn(e); box.innerHTML = failed(); box.querySelector('[data-retry]').onclick = () => open(t); } };
+      const tabs = [...el.querySelectorAll('[data-seg]')]; tabs.forEach((b) => { b.onclick = () => { tabs.forEach((x) => x.setAttribute('aria-pressed', x === b)); history.replaceState(null, '', `#/admissions/${b.dataset.seg}`); open(b.dataset.seg); }; });
       await open(tab);
     },
   };
@@ -48,7 +48,7 @@ async function cutoffs(box, alive) {
   const $ = (s) => box.querySelector(s);
   const unis = () => { const list = [...new Set(rows.filter((r) => !f.gov || r.gov === f.gov).map((r) => r.uni))].sort((a, b) => a.localeCompare(b, 'ar')); if (!list.includes(f.uni)) f.uni = ''; $('#a-uni').innerHTML = options([['', 'كل الجامعات'], ...list.map((u) => [u, u])], f.uni); };
   const draw = () => {
-    const r = filterCutoffs(rows, f); $('.count').textContent = `${r.length.toLocaleString('ar-IQ')} نتيجة`;
+    const r = filterCutoffs(rows, f); $('.count').textContent = `${r.length.toLocaleString('en-US')} نتيجة`;
     $('.cut-list').innerHTML = r.length ? r.slice(0, shown).map((x) => `<article class="glass cut"><div class="cut-main"><b>${esc(x.col)}</b>${x.dep ? `<span>${esc(x.dep)}</span>` : ''}<small>${esc(x.uni)} · ${esc(GOV[x.gov])}</small><small class="tags"><i>${esc(x.br)}</i>${x.g !== 'مختلط' ? `<i>${esc(x.g)}</i>` : ''}<i>${esc(CHANNEL[x.ch])}</i></small></div><div class="cut-num"><strong>${x.avg.toFixed(2)}</strong><small>المعدل</small><span>${x.min.toFixed(2)} مجموع</span></div></article>`).join('')
       : empty('search', 'لا توجد نتائج', KURD.includes(f.gov) ? 'ملف الوزارة الاتحادية لا يشمل جامعات إقليم كردستان، ولم يُربط مصدر رسمي لها بعد.' : 'جرّب توسيع البحث أو اختيار قناة أخرى.');
     $('[data-more]').hidden = r.length <= shown;
@@ -64,7 +64,7 @@ async function institutions(box, alive) {
     <aside class="glass source">${icon('seal')}<div><b>${esc(d.publisher)}</b><p>دليل الجامعات في موقع الوزارة · أُخذت النسخة في ${date(d.fetchedAt)}</p><p>${d.sources.map((s, i) => `<a href="${safeUrl(s)}" target="_blank" rel="noopener">${i ? 'الجامعات الأهلية' : 'الجامعات الحكومية'}</a>`).join(' · ')}</p></div></aside>`;
   const $ = (s) => box.querySelector(s), draw = () => {
     const g = $('#i-gov').value, k = $('#i-kind').value, q = norm($('#i-q').value), r = d.items.filter((x) => (!g || x.gov === g) && (!k || x.kind === k) && norm(x.name).includes(q));
-    $('.count').textContent = `${r.length.toLocaleString('ar-IQ')} مؤسسة`;
+    $('.count').textContent = `${r.length.toLocaleString('en-US')} مؤسسة`;
     $('.grid2').innerHTML = r.length ? r.map((x) => { const body = `<span class="badge">${icon('university')}</span><span class="tile-text"><b>${esc(x.name)}</b><small>${x.kind === 'public' ? 'حكومية' : 'أهلية'} · ${esc(GOV[x.gov] || x.location)}</small></span>`; return x.url ? `<a class="glass tile" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${body}<span class="go">${icon('external')}</span></a>` : `<div class="glass tile flat">${body}</div>`; }).join('') : empty('search', 'لا توجد نتائج', KURD.includes(g) ? 'دليل الوزارة الاتحادية لا يتضمن جامعات إقليم كردستان.' : 'غيّر المحافظة أو النوع.');
   };
   ['#i-gov', '#i-kind'].forEach((s) => $(s).addEventListener('change', draw)); $('#i-q').addEventListener('input', draw); draw();

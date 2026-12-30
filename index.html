@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self'; media-src 'self' blob:; frame-src https://drive.google.com https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>شد حيلك — منصة التعليم العراقية</title>
 <meta name="description" content="منصة تعليمية عراقية: الصفوف والمواد والمكتبة والاختبارات، والحدود الدنيا الرسمية للقبول الجامعي.">
 <meta name="theme-color" content="#5a0fd6">
@@ -12,25 +12,31 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="./assets/shid-haylak-logo.svg">
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/plex-arabic-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/baloo-arabic-800.woff2" crossorigin>
 <link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/app.css">
 <link rel="modulepreload" href="./vendor/three.bundle.min.js">
 </head>
 <body>
 <a class="skip" href="#view">انتقل إلى المحتوى</a>
 <canvas id="world" aria-hidden="true"></canvas>
-<header class="top">
+<header class="top" id="top">
   <a id="brand" href="#/" aria-label="شد حيلك — الرئيسية"></a>
   <nav aria-label="أدوات">
     <a class="btn icon" id="admin" href="#/admin" aria-label="لوحة الإدارة"></a>
-    <button class="btn icon" id="sound" type="button" aria-pressed="false" aria-label="أصوات التنقل"></button>
+    <button class="btn icon" id="search" type="button" aria-haspopup="dialog" aria-label="بحث في كل الموقع"></button>
+    <button class="btn icon" id="sound" type="button" aria-haspopup="true" aria-expanded="false" aria-label="الموسيقى والأصوات"></button>
     <a class="btn icon" id="share" href="#/share" aria-label="مشاركة المنصة"></a>
     <a class="btn small" id="bot" href="https://t.me/uyebot" target="_blank" rel="noopener" aria-label="البوت على تيليجرام"></a>
+    <a class="btn small" id="me" href="#/me" aria-label="مساحة الطالب"></a>
   </nav>
+  <div id="sound-menu" class="glass" role="group" aria-label="إعدادات الصوت" hidden></div>
 </header>
 <main id="view"></main>
 <nav id="nav" aria-label="أقسام المنصة"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="boot" aria-label="جارٍ التحميل"><i></i></div>
+<div id="bubble" role="status" aria-live="polite"></div>
+<div id="boot" role="status" aria-label="جارٍ التحميل"><b>شد حيلك</b><span></span></div>
 <noscript><p style="position:relative;z-index:99;padding:120px 24px;text-align:center">يحتاج موقع شد حيلك إلى تفعيل JavaScript. يمكنك فتح <a href="https://t.me/uyebot">بوت المنصة على تيليجرام</a>.</p></noscript>
 <script src="./vendor/gsap.min.js"></script>
 <script type="module" src="./js/main.js"></script>

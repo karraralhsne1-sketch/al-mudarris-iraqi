@@ -15,10 +15,12 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "news.json"
+STATUS = ROOT / "content" / "news-status.json"  # يُنشر مع الموقع ولا يُحفظ في المستودع
 CHANNEL = "Educationiq"
 CHANNEL_URL = "https://t.me/Educationiq"
 PUBLIC_PREVIEW_URL = f"https://t.me/s/{CHANNEL}"
 MAX_ITEMS = 24
+STALE_DAYS = 7
 USER_AGENT = "ShidHaylakNewsSync/1.0"
 
 def clean_text(value: str) -> str:
@@ -121,12 +123,32 @@ def download(url: str) -> str:
             time.sleep(2 * (attempt + 1))
     raise RuntimeError("unreachable")
 
+def write_status(ok: bool, items: list[dict[str, Any]], error: str = "") -> None:
+    """يسجل وقت الفحص وتاريخ آخر منشور فعلي، كلٌّ على حدة، وينبّه عند توقف المنشورات."""
+    now = datetime.now(timezone.utc)
+    dates = [d for d in (i.get("published_at") for i in items) if d]
+    latest = max(dates, key=datetime.fromisoformat) if dates else None
+    age = (now - datetime.fromisoformat(latest)).days if latest else None
+    stale = age is None or age >= STALE_DAYS
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    STATUS.write_text(json.dumps({"schema": 1, "ok": ok, "checked_at": now.isoformat(timespec="seconds"), "latest_published_at": latest, "age_days": age, "stale": stale, "error": error[:200]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not ok:
+        print(f"::warning title=News sync failed::{error[:200]}")
+    if stale:
+        print(f"::warning title=No new Ministry posts::Latest post is {age} days old ({latest}). The official channel may have stopped publishing.")
+
+def saved_items() -> list[dict[str, Any]]:
+    try:
+        return json.loads(OUTPUT.read_text(encoding="utf-8")).get("items") or []
+    except (OSError, ValueError):
+        return []
+
 def main() -> int:
     old_data = None
     if OUTPUT.exists():
         try:
             old_data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, ValueError):
             print("news.json is unreadable; rebuilding it.", file=sys.stderr)
 
     fresh = parse_channel_page(download(PUBLIC_PREVIEW_URL))
@@ -140,6 +162,7 @@ def main() -> int:
     if not items:
         raise RuntimeError("Telegram returned no parseable public posts; preserving the existing news.json.")
 
+    write_status(True, items)
     data = {
         "channel": f"@{CHANNEL}",
         "channel_url": CHANNEL_URL,
@@ -170,4 +193,5 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except Exception as exc:
         print(f"News sync failed: {exc}", file=sys.stderr)
+        write_status(False, saved_items(), f"{type(exc).__name__}: {exc}")
         raise

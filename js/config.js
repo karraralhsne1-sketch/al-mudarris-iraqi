@@ -4,7 +4,7 @@ export const SITE_URL = 'https://karraralhsne1-sketch.github.io/al-mudarris-iraq
 // kind: 'bot' يستخدم رابط ?start= ، و'user' يستخدم ?text= لأن الحسابات العادية لا تدعم start.
 export const BOT = { username: 'uyebot', kind: 'bot', url: 'https://t.me/uyebot' };
 
-export const VERSION = '11';
+export const VERSION = '12';
 
 // محطات القاعة بالترتيب. الكاميرا تتحرك من اليمين إلى اليسار (اتجاه القراءة العربي).
 export const STATIONS = [

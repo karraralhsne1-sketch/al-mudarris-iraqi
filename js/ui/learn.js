@@ -1,16 +1,21 @@
 import { BOT, SITE_URL } from '../config.js';
-import { esc, fileUrl, getCatalog, getLibrary, gradeName, local, norm, safeUrl } from '../data/store.js';
+import { esc, getCatalog, getLibrary, getSettings, gradeName, local, norm, safeUrl } from '../data/store.js';
 import { icon } from './icons.js';
 import { backLink, copy, empty, field, head, options, segmented, tile, toast } from './parts.js';
-import { quizProgress } from './quiz.js';
+import { visit } from '../data/student.js';
+import { fileTile as item } from './files.js';
+import { resumeCard } from './me.js';
+import { noticesFor } from './notices.js';
+import { quizState } from './quiz.js';
 
 export async function homeScreen() {
+  const h = (await getSettings()).home || {}, lines = String(h.title || 'شدّ حيلك،\nوخلّ التميّز عادتك.').split('\n').map(esc).join('<br>');
   return {
     title: 'شد حيلك — منصة التعليم العراقية',
-    html: `<section class="home"><div class="home-copy"><h1 tabindex="-1">شدّ حيلك،<br>وخلّ التميّز عادتك.</h1><p class="lead">صفك وموادك واختباراتك وقبولك الجامعي في مكان واحد.</p>
-        <div class="row"><a class="btn primary" href="#/stages"><span>ابدأ من مرحلتك</span>${icon('arrow')}</a></div>
-        <nav class="quick" aria-label="روابط سريعة"><a href="#/results">${icon('chart')}النتائج الوزارية</a><a href="#/news">${icon('news')}أخبار الوزارة</a></nav></div>
-      <nav class="gates" aria-label="المداخل الرئيسية">${[['#/stages', 'layers', 'المراحل الدراسية', '15 صفاً وفرعاً'], ['#/library', 'book', 'المكتبة التعليمية', 'كتب وملازم حسب الصف'], ['#/tests', 'check', 'الاختبارات', 'خمسة أسئلة مجانية لكل مادة'], ['#/admissions', 'university', 'القبولات الجامعية', 'الحدود الدنيا الرسمية']].map(([h, i, t, s]) => `<a class="glass gate" href="${h}"><span class="badge">${icon(i)}</span><b>${t}</b><small>${s}</small></a>`).join('')}</nav></section>`,
+    html: `<section class="home"><div class="home-copy"><h1 tabindex="-1">${lines}</h1><p class="lead">${esc(h.lead || 'صفك وموادك واختباراتك وقبولك الجامعي في مكان واحد.')}</p>${await noticesFor('home')}${resumeCard()}
+        <div class="row"><a class="btn primary" href="#/stages"><span>ابدأ من مرحلتك</span>${icon('arrow')}</a><a class="btn" href="#/me">${icon('user')}<span>مساحتي</span></a></div>
+        <nav class="quick" aria-label="روابط سريعة"><a href="#/results">${icon('chart')}النتائج</a><a href="#/news">${icon('news')}أخبار الوزارة</a><a href="#/share">${icon('share')}شارك</a></nav></div>
+      <nav class="gates" aria-label="المداخل الرئيسية">${[['#/stages', 'layers', 'المراحل الدراسية', '15 صفاً وفرعاً'], ['#/library', 'book', 'المكتبة التعليمية', 'كتب وملازم حسب الصف'], ['#/tests', 'check', 'الاختبارات', 'بنك لكل صف ومادة مع الشرح'], ['#/admissions', 'university', 'مساعد القبول', 'شوف خيارات معدلك']].map(([h, i, t, s]) => `<a class="glass gate" href="${h}"><span class="badge">${icon(i)}</span><b>${t}</b><small>${s}</small></a>`).join('')}</nav></section>`,
   };
 }
 
@@ -24,7 +29,6 @@ export async function gradesScreen({ stage }) {
 }
 
 const official = (lib, stage) => { const o = lib.officialSources[stage]; return `<a class="glass tile official" href="${safeUrl(o.url)}" target="_blank" rel="noopener"><span class="badge">${icon('seal')}</span><span class="tile-text"><b>${esc(o.title)}</b><small>موقع المديرية العامة للمناهج — وزارة التربية</small></span><span class="go">${icon('external')}</span></a>`; };
-const item = (i, c) => `<a class="glass tile" href="${fileUrl(i.url)}" target="_blank" rel="noopener"><span class="badge">${icon('file')}</span><span class="tile-text"><b>${esc(i.title)}</b><small>${[c.subjects[i.subject]?.name, i.year, i.source].filter(Boolean).map(esc).join(' · ')}</small></span><span class="go">${icon('external')}</span></a>`;
 
 export async function libraryScreen() {
   const [c, lib] = await Promise.all([getCatalog(), getLibrary()]); const last = c.grades.find((g) => g.id === local.get('grade'));
@@ -38,8 +42,6 @@ export async function libraryScreen() {
     },
   };
 }
-
-const quizState = (g, s) => { const p = quizProgress(g, s); return !p?.answers?.length ? '5 أسئلة مجانية' : p.answers.length >= 5 ? `أكملتها · ${p.score} من 5` : `توقفت عند السؤال ${p.answers.length + 1}`; };
 
 export async function classScreen({ grade: id, tab = 'subjects' }) {
   const [c, lib] = await Promise.all([getCatalog(), getLibrary()]), g = c.grades.find((x) => x.id === id); local.set('grade', id);
@@ -63,7 +65,7 @@ export async function classScreen({ grade: id, tab = 'subjects' }) {
 }
 
 export async function subjectScreen({ grade: id, subject: k }) {
-  const [c, lib] = await Promise.all([getCatalog(), getLibrary()]), g = c.grades.find((x) => x.id === id), s = c.subjects[k]; local.set('grade', id);
+  const [c, lib] = await Promise.all([getCatalog(), getLibrary()]), g = c.grades.find((x) => x.id === id), s = c.subjects[k]; local.set('grade', id); visit({ path: `#/class/${id}/subject/${k}`, title: s.name, sub: gradeName(g), kind: 'subject' });
   const items = lib.items.filter((i) => i.grade === id && i.subject === k);
   return {
     title: `${s.name} — ${gradeName(g)}`,
@@ -83,7 +85,7 @@ export async function testsScreen({ grade }) {
   const c = await getCatalog(); let g = c.grades.find((x) => x.id === (grade || local.get('grade'))) || c.grades.find((x) => x.id === 'm3');
   return {
     title: 'الاختبارات',
-    html: `<section class="col">${head('الاختبارات', 'خمسة أسئلة تدريبية مجانية لكل مادة، ثم تكمل في تيليجرام.')}<div class="glass panel filters two">${field('المرحلة', 't-stage', `<select id="t-stage">${options(c.stages.map((s) => [s.id, s.name]), g.stage)}</select>`)}${field('الصف', 't-grade', '<select id="t-grade"></select>')}</div><div class="grid2" id="t-list"></div></section>`,
+    html: `<section class="col">${head('الاختبارات', 'بنك مستقل لكل صف ومادة: قصير وشامل وحسب المحور، مع شرح بعد كل إجابة.')}<div class="glass panel filters two">${field('المرحلة', 't-stage', `<select id="t-stage">${options(c.stages.map((s) => [s.id, s.name]), g.stage)}</select>`)}${field('الصف', 't-grade', '<select id="t-grade"></select>')}</div><div class="grid2" id="t-list"></div></section>`,
     mount(el) {
       const S = el.querySelector('#t-stage'), G = el.querySelector('#t-grade');
       const grades = () => { const l = c.grades.filter((x) => x.stage === S.value); if (g.stage !== S.value) g = l[0]; G.innerHTML = options(l.map((x) => [x.id, gradeName(x)]), g.id); };

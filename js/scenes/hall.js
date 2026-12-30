@@ -51,7 +51,7 @@ export function createHall(tier) {
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.ShadowMaterial({ color: 0x2a1458, opacity: 0.3 }));
     sh.rotation.x = -Math.PI / 2; sh.position.set(cx, 0.012, 12); sh.receiveShadow = true; group.add(sh);
   } else {
-    floor = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.MeshStandardMaterial({ color: 0xd9cdee, roughness: 0.22, metalness: 0.25 }));
+    floor = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.MeshStandardMaterial({ color: 0xd9cdee, roughness: 0.5, metalness: 0.15 }));
     floor.receiveShadow = true;
   }
   floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, 12); group.add(floor);
@@ -71,7 +71,7 @@ export function createHall(tier) {
   const bays = []; for (let b = -3; bayX(b) > xEnd; b++) bays.push(b);
   const isDoor = (b) => b === DOOR_BAY;
   inst(geo.extrude(archShape(6.6, 9.4, 0.62, 4.6), 1.1, 0.08), M.stone, bays.map((b) => [bayX(b), 0, WALL_Z]));
-  inst(geo.extrude(archShape(5.2, 8.45, 0.09, 4.5), 0.24, 0.02), M.gold, bays.map((b) => [bayX(b), 0, WALL_Z + 0.5]), false);
+  inst(geo.extrude(archShape(5.2, 8.45, 0.09, 4.5), 0.24, 0.02), M.trim, bays.map((b) => [bayX(b), 0, WALL_Z + 0.5]), false);
   // أعمدة مضلعة
   const flute = new THREE.Shape();
   for (let i = 0; i <= 96; i++) { const a = (i / 96) * Math.PI * 2, r = 0.44 - 0.045 * Math.abs(Math.sin(a * 8)); i ? flute.lineTo(Math.cos(a) * r, Math.sin(a) * r) : flute.moveTo(r, 0); }
@@ -81,13 +81,13 @@ export function createHall(tier) {
   const cap = new Kit();
   cap.add('stone', geo.cyl(0.62, 0.72, 0.3, 32), [0, 0.15, 0]).add('stone', geo.cyl(0.5, 0.6, 0.35, 32), [0, 0.5, 0]).add('stone', geo.cyl(0.78, 0.5, 0.55, 32), [0, 8.5, 0]).add('stone', geo.box(1.7, 0.3, 1.7), [0, 8.9, 0]);
   const capG = cap.build().children[0].geometry; inst(capG, M.stone, cols);
-  const ring = new Kit(); ring.add('gold', geo.torus(0.5, 0.045, 40, 8), [0, 0.72, 0], [Math.PI / 2, 0, 0]).add('gold', geo.torus(0.5, 0.045, 40, 8), [0, 8.2, 0], [Math.PI / 2, 0, 0]);
-  inst(ring.build().children[0].geometry, M.gold, cols, false);
+  const ring = new Kit(); ring.add('trim', geo.torus(0.5, 0.045, 40, 8), [0, 0.72, 0], [Math.PI / 2, 0, 0]).add('trim', geo.torus(0.5, 0.045, 40, 8), [0, 8.2, 0], [Math.PI / 2, 0, 0]);
+  inst(ring.build().children[0].geometry, M.trim, cols, false);
   // إفريز وجدار علوي
   const top = new Kit();
   top.add('stone', geo.slab(len + 40, 0.5, 2.6), [cx, 9.75, WALL_Z + 0.6]).add('stone', geo.slab(len + 40, 0.28, 3), [cx, 10.15, WALL_Z + 0.7]).add('stone', geo.slab(len + 40, 8, 0.6), [cx, 14.2, WALL_Z - 0.4]);
-  top.add('gold', geo.slab(len + 40, 0.06, 0.08), [cx, 9.52, WALL_Z + 1.92]);
-  top.add('glowGold', geo.slab(len + 40, 0.05, 0.06), [cx, 10.33, WALL_Z + 2.05]);
+  top.add('trim', geo.slab(len + 40, 0.06, 0.08), [cx, 9.52, WALL_Z + 1.92]);
+  top.add('glowWhite', geo.slab(len + 40, 0.05, 0.06), [cx, 10.33, WALL_Z + 2.05]);
   // حشوات بين الأقواس
   bays.forEach((b) => top.add('stone', geo.slab(1.4, 9.6, 0.7), [bayX(b) + BAY / 2, 4.8, WALL_Z - 0.2]));
   group.add(top.build());
@@ -96,16 +96,16 @@ export function createHall(tier) {
   const shelfBays = bays.filter((b) => !isDoor(b) && b % 3 !== 0), windowBays = bays.filter((b) => !isDoor(b) && b % 3 === 0);
   const winMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: new THREE.Color(0xe7b8ff) }, uB: { value: new THREE.Color(0x8a2bff) }, uK: { value: 1 } },
     vertexShader: 'varying vec2 v; void main(){ v = position.xy; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }',
-    fragmentShader: 'uniform vec3 uA,uB; uniform float uK; varying vec2 v; void main(){ float t = clamp(v.y/8.4,0.,1.); float bars = smoothstep(.03,.05,abs(fract(v.x/1.28+.5)-.5)*1.28)*smoothstep(.03,.05,abs(fract(v.y/1.55)-.5)*1.55); vec3 c = mix(uA,uB,t)*uK*mix(.35,1.,bars); gl_FragColor = vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+    fragmentShader: 'uniform vec3 uA,uB; uniform float uK; varying vec2 v; void main(){ float t = clamp(v.y/8.4,0.,1.); vec2 g = fract(v/1.06+vec2(.5,.25))-.5; vec2 a = abs(g); float sq = max(a.x,a.y), di = (a.x+a.y)*.7071; float star = min(sq,di); float w1 = smoothstep(.012,.03,abs(star-.27)); float w2 = smoothstep(.012,.03,abs(max(sq,di)-.2)); float w3 = max(smoothstep(.27,.29,star)*0.+1.-smoothstep(.012,.026,min(a.x,a.y))*0.,0.); float ray = mix(smoothstep(.008,.022,min(abs(g.x),abs(g.y))),1.,1.-smoothstep(.27,.28,star)); float bars = w1*w2*ray*w3; vec3 c = mix(uA,uB,t)*uK*mix(.22,1.,bars); gl_FragColor = vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
   inst(new THREE.ShapeGeometry(archPanel(5.3, 8.3, 4.5), 16), winMat, windowBays.map((b) => [bayX(b), 0, WALL_Z - 0.35]), false);
   inst(new THREE.ShapeGeometry(archPanel(5.4, 8.3, 4.5), 16), M.stoneDark, shelfBays.map((b) => [bayX(b), 0, WALL_Z - 0.5]), false);
   const shelfYs = [0.35, 1.65, 2.95, 4.25, 5.55];
   const shelf = new Kit(); shelfYs.forEach((y, i) => { const w = i === 4 ? 4.6 : 5.2; shelf.add('stoneDark', geo.slab(w, 0.1, 0.8), [0, y, 0]).add('stoneDark', geo.slab(w, 0.02, 0.7), [0, y - 0.06, 0]); });
   inst(shelf.build().children[0].geometry, M.stoneDark, shelfBays.map((b) => [bayX(b), 0, WALL_Z]), false);
-  const strip = new Kit(); shelfYs.slice(1).forEach((y, i) => strip.add('glowGold', geo.slab(i === 3 ? 4.4 : 5, 0.025, 0.03), [0, y - 0.075, 0.34]));
-  inst(strip.build().children[0].geometry, M.glowGold, shelfBays.map((b) => [bayX(b), 0, WALL_Z]), false);
+  const strip = new Kit(); shelfYs.slice(1).forEach((y, i) => strip.add('glowWhite', geo.slab(i === 3 ? 4.4 : 5, 0.025, 0.03), [0, y - 0.075, 0.34]));
+  inst(strip.build().children[0].geometry, M.glowWhite, shelfBays.map((b) => [bayX(b), 0, WALL_Z]), false);
   // الكتب
-  const rand = rng(77), books = [], colors = [], palette = [0x6a12d8, 0x9a3dff, 0xe6d2ff, 0x34087a, 0xffc04a, 0xb06bff, 0x7a1fe0, 0xc48bff];
+  const rand = rng(77), books = [], colors = [], palette = [0x6a12d8, 0x9a3dff, 0xe6d2ff, 0x34087a, 0xffffff, 0xb06bff, 0x7a1fe0, 0xc48bff];
   shelfBays.forEach((b) => shelfYs.forEach((y, row) => {
     const half = row === 4 ? 1.75 : 2.45; let x = -half;
     while (x < half - 0.1) {
@@ -122,7 +122,7 @@ export function createHall(tier) {
   // بوابات زجاجية تعبرها الكاميرا بين المحطات
   const gate = new Kit();
   gate.add('stone', geo.extrude(archShape(11.6, 11, 0.7, 5.6), 0.9, 0.08), [0, 0, 0]);
-  gate.add('gold', geo.extrude(archShape(10.2, 10.1, 0.1, 5.5), 1.06, 0.02), [0, 0, 0]);
+  gate.add('trim', geo.extrude(archShape(10.2, 10.1, 0.1, 5.5), 1.06, 0.02), [0, 0, 0]);
   gate.add('royal', geo.extrude(archShape(12.1, 11.35, 0.16, 5.7), 0.5, 0.03), [0, 0, 0]);
   gate.add('glass', geo.extrude(archShape(9.9, 9.95, 1.35, 5.4), 0.12, 0.02), [0, 0, 0]);
   gate.add('glowViolet', geo.extrude(archShape(9.96, 9.98, 0.035, 5.45), 1.0, 0), [0, 0, 0]);
@@ -132,15 +132,15 @@ export function createHall(tier) {
 
   // ممر من باب المكتبة إلى عوالم المواد
   const tun = new Kit(), dx = bayX(DOOR_BAY);
-  for (let i = 0; i < 4; i++) tun.add('stone', geo.extrude(archShape(6.4, 8.6, 0.5, 4.4), 0.8, 0.06), [dx, 0, -15.5 - i * 6]).add('gold', geo.extrude(archShape(5.3, 7.9, 0.07, 4.3), 0.95, 0.01), [dx, 0, -15.5 - i * 6]).add('glowViolet', geo.extrude(archShape(5.44, 7.98, 0.03, 4.32), 0.86, 0), [dx, 0, -15.5 - i * 6]);
-  tun.add('stoneDark', geo.slab(6, 0.1, 27), [dx, -0.05, -24.5]).add('gold', geo.slab(0.06, 0.02, 27), [dx - 1.2, 0.01, -24.5]).add('gold', geo.slab(0.06, 0.02, 27), [dx + 1.2, 0.01, -24.5]);
+  for (let i = 0; i < 4; i++) tun.add('stone', geo.extrude(archShape(6.4, 8.6, 0.5, 4.4), 0.8, 0.06), [dx, 0, -15.5 - i * 6]).add('trim', geo.extrude(archShape(5.3, 7.9, 0.07, 4.3), 0.95, 0.01), [dx, 0, -15.5 - i * 6]).add('glowViolet', geo.extrude(archShape(5.44, 7.98, 0.03, 4.32), 0.86, 0), [dx, 0, -15.5 - i * 6]);
+  tun.add('stoneDark', geo.slab(6, 0.1, 27), [dx, -0.05, -24.5]).add('trim', geo.slab(0.06, 0.02, 27), [dx - 1.2, 0.01, -24.5]).add('trim', geo.slab(0.06, 0.02, 27), [dx + 1.2, 0.01, -24.5]);
   group.add(tun.build());
 
   // غبار ضوئي هادئ
   const n = tier.dust, pos = new Float32Array(n * 3), rd = rng(5);
   for (let i = 0; i < n; i++) pos.set([xStart - rd() * len, 0.5 + rd() * 9, -7 + rd() * 18], i * 3);
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffe9c4, size: 0.035, transparent: true, opacity: 0.6, depthWrite: false })); group.add(dust);
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xf1e4ff, size: 0.035, transparent: true, opacity: 0.6, depthWrite: false })); group.add(dust);
 
   return { group, floor, winMat, update(t) { dust.position.y = Math.sin(t * 0.15) * 0.35; } };
 }

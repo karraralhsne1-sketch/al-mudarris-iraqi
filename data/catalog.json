@@ -22,20 +22,20 @@
     "computer": { "name": "الحاسوب", "topics": "منطق · بيانات · برمجة", "desc": "لوحة إلكترونية تتدفق فيها البيانات." }
   },
   "grades": [
-    { "id": "p1", "stage": "primary", "name": "الأول الابتدائي", "bank": "primary-lower", "subjects": ["arabic", "math", "science", "english", "islamic"] },
-    { "id": "p2", "stage": "primary", "name": "الثاني الابتدائي", "bank": "primary-lower", "subjects": ["arabic", "math", "science", "english", "islamic"] },
-    { "id": "p3", "stage": "primary", "name": "الثالث الابتدائي", "bank": "primary-lower", "subjects": ["arabic", "math", "science", "english", "islamic"] },
-    { "id": "p4", "stage": "primary", "name": "الرابع الابتدائي", "bank": "primary-upper", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
-    { "id": "p5", "stage": "primary", "name": "الخامس الابتدائي", "bank": "primary-upper", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
-    { "id": "p6", "stage": "primary", "name": "السادس الابتدائي", "bank": "primary-upper", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
-    { "id": "m1", "stage": "middle", "name": "الأول المتوسط", "bank": "middle", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social", "computer"] },
-    { "id": "m2", "stage": "middle", "name": "الثاني المتوسط", "bank": "middle", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social", "computer"] },
-    { "id": "m3", "stage": "middle", "name": "الثالث المتوسط", "bank": "middle", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social"] },
-    { "id": "s4-sci", "stage": "secondary", "name": "الرابع الإعدادي", "track": "العلمي", "bank": "secondary", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "computer"] },
-    { "id": "s4-lit", "stage": "secondary", "name": "الرابع الإعدادي", "track": "الأدبي", "bank": "secondary", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic", "computer"] },
-    { "id": "s5-sci", "stage": "secondary", "name": "الخامس الإعدادي", "track": "العلمي", "bank": "secondary", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "computer"] },
-    { "id": "s5-lit", "stage": "secondary", "name": "الخامس الإعدادي", "track": "الأدبي", "bank": "secondary", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic", "computer"] },
-    { "id": "s6-sci", "stage": "secondary", "name": "السادس الإعدادي", "track": "العلمي", "bank": "secondary", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic"] },
-    { "id": "s6-lit", "stage": "secondary", "name": "السادس الإعدادي", "track": "الأدبي", "bank": "secondary", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic"] }
+    { "id": "p1", "stage": "primary", "name": "الأول الابتدائي", "subjects": ["arabic", "math", "science", "english", "islamic"] },
+    { "id": "p2", "stage": "primary", "name": "الثاني الابتدائي", "subjects": ["arabic", "math", "science", "english", "islamic"] },
+    { "id": "p3", "stage": "primary", "name": "الثالث الابتدائي", "subjects": ["arabic", "math", "science", "english", "islamic"] },
+    { "id": "p4", "stage": "primary", "name": "الرابع الابتدائي", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
+    { "id": "p5", "stage": "primary", "name": "الخامس الابتدائي", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
+    { "id": "p6", "stage": "primary", "name": "السادس الابتدائي", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
+    { "id": "m1", "stage": "middle", "name": "الأول المتوسط", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social", "computer"] },
+    { "id": "m2", "stage": "middle", "name": "الثاني المتوسط", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social", "computer"] },
+    { "id": "m3", "stage": "middle", "name": "الثالث المتوسط", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social"] },
+    { "id": "s4-sci", "stage": "secondary", "name": "الرابع الإعدادي", "track": "العلمي", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "computer"] },
+    { "id": "s4-lit", "stage": "secondary", "name": "الرابع الإعدادي", "track": "الأدبي", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic", "computer"] },
+    { "id": "s5-sci", "stage": "secondary", "name": "الخامس الإعدادي", "track": "العلمي", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "computer"] },
+    { "id": "s5-lit", "stage": "secondary", "name": "الخامس الإعدادي", "track": "الأدبي", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic", "computer"] },
+    { "id": "s6-sci", "stage": "secondary", "name": "السادس الإعدادي", "track": "العلمي", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic"] },
+    { "id": "s6-lit", "stage": "secondary", "name": "السادس الإعدادي", "track": "الأدبي", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic"] }
   ]
 }

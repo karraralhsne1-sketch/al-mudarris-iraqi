@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "years": [
+    "2026-2027",
+    "2025-2026",
+    "2024-2025",
+    "2023-2024",
+    "2022-2023",
+    "2021-2022"
+  ],
+  "defaultYear": "2025-2026",
+  "locations": [
+    {
+      "id": "anbar",
+      "name": "الأنبار"
+    },
+    {
+      "id": "babylon",
+      "name": "بابل"
+    },
+    {
+      "id": "basra",
+      "name": "البصرة"
+    },
+    {
+      "id": "dhiqar",
+      "name": "ذي قار"
+    },
+    {
+      "id": "qadisiyah",
+      "name": "القادسية"
+    },
+    {
+      "id": "diyala",
+      "name": "ديالى"
+    },
+    {
+      "id": "duhok",
+      "name": "دهوك"
+    },
+    {
+      "id": "erbil",
+      "name": "أربيل"
+    },
+    {
+      "id": "karbala",
+      "name": "كربلاء المقدسة"
+    },
+    {
+      "id": "kirkuk",
+      "name": "كركوك"
+    },
+    {
+      "id": "maysan",
+      "name": "ميسان"
+    },
+    {
+      "id": "muthanna",
+      "name": "المثنى"
+    },
+    {
+      "id": "najaf",
+      "name": "النجف الأشرف"
+    },
+    {
+      "id": "nineveh",
+      "name": "نينوى"
+    },
+    {
+      "id": "salahdin",
+      "name": "صلاح الدين"
+    },
+    {
+      "id": "sulaymaniyah",
+      "name": "السليمانية"
+    },
+    {
+      "id": "wasit",
+      "name": "واسط"
+    }
+  ],
+  "baghdad": [
+    {
+      "id": "karkh1",
+      "name": "الكرخ الأولى"
+    },
+    {
+      "id": "karkh2",
+      "name": "الكرخ الثانية"
+    },
+    {
+      "id": "karkh3",
+      "name": "الكرخ الثالثة"
+    },
+    {
+      "id": "rusafa1",
+      "name": "الرصافة الأولى"
+    },
+    {
+      "id": "rusafa2",
+      "name": "الرصافة الثانية"
+    },
+    {
+      "id": "rusafa3",
+      "name": "الرصافة الثالثة"
+    }
+  ],
+  "archive": {
+    "third": {
+      "2026-2027": {
+        "status": "pending",
+        "message": "لم تُنشر روابط نتائج هذا العام في المصادر التي تم توثيقها حتى الآن."
+      },
+      "2025-2026": {
+        "1": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq",
+          "note": "نتائج الثالث المتوسط للدور الأول للعام 2025–2026 أُعلنت عبر منصة نجاح التابعة لوزارة التربية."
+        },
+        "2": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq",
+          "note": "نتائج الثالث المتوسط للدور الثاني للعام 2025–2026 أُعلنت عبر منصة نجاح التابعة لوزارة التربية."
+        }
+      },
+      "2024-2025": {
+        "1": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq/28544",
+          "note": "أعلنت وزارة التربية نتائج الثالث المتوسط للدور الأول للعام 2024–2025 عبر منصة نجاح."
+        },
+        "2": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq",
+          "note": "رابط النتائج للدور الثاني للعام 2024–2025 وُجه إلى منصة نجاح."
+        }
+      },
+      "2023-2024": {
+        "1": {
+          "type": "districts",
+          "links": {
+            "rusafa1": "https://t.me/Educationiq/24444",
+            "rusafa3": "https://t.me/Educationiq/24445",
+            "rusafa2": "https://t.me/Educationiq/24446",
+            "karkh1": "https://t.me/Educationiq/24447",
+            "karkh3": "https://t.me/Educationiq/24448",
+            "karkh2": "https://t.me/Educationiq/24449",
+            "nineveh": "https://t.me/Educationiq/24450"
+          },
+          "source": "https://t.me/Educationiq/24443",
+          "note": "أرشيف الدور الأول المنشور على قناة وزارة التربية. الروابط المباشرة أُضيفت للملفات التي أمكن تحديدها من منشورات القناة؛ المحافظات أو المديريات الأخرى تظهر غير متاحة في هذا الأرشيف الموثق."
+        },
+        "2": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://t.me/Educationiq/25672",
+            "karkh2": "https://t.me/Educationiq/25673",
+            "karkh3": "https://t.me/Educationiq/25674",
+            "rusafa1": "https://t.me/Educationiq/25675",
+            "rusafa2": "https://t.me/Educationiq/25676",
+            "rusafa3": "https://t.me/Educationiq/25677",
+            "basra": "https://t.me/Educationiq/25678",
+            "nineveh": "https://t.me/Educationiq/25679",
+            "salahdin": "https://t.me/Educationiq/25680",
+            "anbar": "https://t.me/Educationiq/25681",
+            "kirkuk": "https://t.me/Educationiq/25682",
+            "diyala": "https://t.me/Educationiq/25683",
+            "dhiqar": "https://t.me/Educationiq/25684",
+            "babylon": "https://t.me/Educationiq/25685",
+            "qadisiyah": "https://t.me/Educationiq/25686",
+            "najaf": "https://t.me/Educationiq/25687",
+            "wasit": "https://t.me/Educationiq/25688",
+            "karbala": "https://t.me/Educationiq/25689",
+            "maysan": "https://t.me/Educationiq/25690"
+          },
+          "source": "https://t.me/Educationiq/25680",
+          "note": "ملفات الدور الثاني المنشورة على قناة وزارة التربية. أُضيفت الروابط المباشرة للمديريات التي أمكن توثيق منشورها؛ بقية المديريات غير متاحة في الأرشيف الذي تمت مراجعته."
+        }
+      },
+      "2022-2023": {
+        "1": {
+          "type": "districts",
+          "links": {
+            "rusafa3": "https://t.me/moedu3dresults/13",
+            "basra": "https://t.me/moedu3dresults/32",
+            "nineveh": "https://t.me/moedu3dresults/33",
+            "salahdin": "https://t.me/moedu3dresults/34",
+            "anbar": "https://t.me/moedu3dresults/35",
+            "kirkuk": "https://t.me/moedu3dresults/36",
+            "diyala": "https://t.me/moedu3dresults/37",
+            "dhiqar": "https://t.me/moedu3dresults/38",
+            "babylon": "https://t.me/moedu3dresults/39",
+            "qadisiyah": "https://t.me/moedu3dresults/40",
+            "najaf": "https://t.me/moedu3dresults/41",
+            "wasit": "https://t.me/moedu3dresults/42",
+            "karbala": "https://t.me/moedu3dresults/43",
+            "maysan": "https://t.me/moedu3dresults/44",
+            "muthanna": "https://t.me/moedu3dresults/45",
+            "erbil": "https://t.me/moedu3dresults/46",
+            "sulaymaniyah": "https://t.me/moedu3dresults/47",
+            "duhok": "https://t.me/moedu3dresults/48"
+          },
+          "source": "https://t.me/moedu3dresults",
+          "note": "أرشيف الدور الأول المنشور كملفات منفصلة في قناة نتائج الثالث المتوسط لعام 2023. تم ربط المديريات التي ظهر لها ملف مباشر؛ المديريات غير المدرجة لم نعثر لها على ملف مباشر في صفحة الأرشيف التي راجعناها."
+        },
+        "2": {
+          "type": "telegram",
+          "url": "https://t.me/+3qUII3pEWLplOWM6",
+          "source": "https://t.me/Educationiq",
+          "note": "أرشيف ملفات الدور الثاني الذي أحالت إليه وزارة التربية. بعد فتح الأرشيف ابحث عن ملف محافظتك أو مديريتك."
+        }
+      },
+      "2021-2022": {
+        "1": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://drive.google.com/drive/folders/1zWwTTKol3Tlb8Yi4c3HRrAinlMkBCKSS?usp=sharing",
+            "karkh2": "https://drive.google.com/drive/folders/13XmpFziHvzvrO55UgD9sIUYsb9vHHwUd?usp=sharing",
+            "karkh3": "https://drive.google.com/drive/folders/1QAG4zcJfpXZAGX0jtIo6QQNEerfIO-Fe?usp=sharing",
+            "rusafa1": "https://drive.google.com/drive/folders/1C36pSRXEwQeP5fqTGFnJTZ1Lxboq2_nI?usp=sharing",
+            "rusafa2": "https://drive.google.com/drive/folders/1vbK-raCY23qQLA07oVkhM2fjeUhOEMer?usp=sharing",
+            "rusafa3": "https://drive.google.com/drive/folders/10bbqtP9aW9QcWV5hPOKd8DzyFLaGsBGf?usp=sharing",
+            "salahdin": "https://drive.google.com/drive/folders/1qeeUmcYPfWYDfkGPAFaLgd9wYwf_BWd5?usp=sharing",
+            "kirkuk": "https://drive.google.com/drive/folders/1BmvKfQ3LTuO-qAmpUdH-rpuxlGDOaGPA?usp=sharing",
+            "basra": "https://drive.google.com/drive/folders/1gDqKnxSolSnyXSUwGcQ7QSkUdA2OuoWU?usp=sharing",
+            "qadisiyah": "https://drive.google.com/drive/folders/1jVfMG-qIC3_l3u_65Ug3EivhGk8TDj3C?usp=sharing",
+            "muthanna": "https://drive.google.com/drive/folders/1UF0vD_oS-9jWZbs7mK2DlcngB_2o1Vhr?usp=sharing",
+            "najaf": "https://drive.google.com/drive/folders/1nD3y6FRTBevNLLHLvHBUhjHVpIV9MTTR?usp=sharing",
+            "wasit": "https://drive.google.com/drive/folders/1WxPkRn_n42eMgM8P-QvGlSNWYAkkRTss?usp=sharing",
+            "nineveh": "https://drive.google.com/drive/folders/1zALGq_v2SKBWmw4pnFZVkiJz-tv4M5w1?usp=sharing",
+            "maysan": "https://drive.google.com/drive/folders/1SeFsqZJ-bljc39oLYaK5MVV7lu9IPY4v?usp=sharing",
+            "babylon": "https://drive.google.com/drive/folders/1C9ZDdVucHmi7qR5tZlSiMvA3mBeYrqUs?usp=sharing",
+            "diyala": "https://drive.google.com/drive/folders/1jUa6b-hduIqv78bmDesylzRsCkRrgnoM?usp=sharing",
+            "dhiqar": "https://drive.google.com/drive/folders/1ZiygV9lNgA7go7-G5q0pnHk7_LC5Tc5j?usp=sharing",
+            "karbala": "https://drive.google.com/drive/folders/1j0cY_snBuMFhuePbLPza9Lkefe_lcBfi?usp=sharing",
+            "anbar": "https://drive.google.com/drive/folders/1sNIG5Te08UaxDsptxrRszFk-ruc-EDux?usp=sharing",
+            "duhok": "https://drive.google.com/drive/folders/1KMqVTL3jzLWzRt0qJ0epKfjd0hbLB50W?usp=sharing",
+            "erbil": "https://drive.google.com/drive/folders/1fYmTFG6qGf7xwdQGJanUpiFKk7H7Ej4BB?usp=sharing",
+            "sulaymaniyah": "https://drive.google.com/drive/folders/1DN9-MY9u_mlV3DG2MhdhFrjNGomMerKl?usp=sharing"
+          },
+          "source": "https://t.me/Educationiq/15423",
+          "note": "أرشيف نتائج الدور الأول المنشور في قناة وزارة التربية، بروابط منفصلة للمديريات والمحافظات.",
+          "expired": true,
+          "checkedAt": "2026-12-30"
+        },
+        "2": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://drive.google.com/drive/folders/1HjzjshDePkCdCI3dmNJd-wLjgGsP-y6B?usp=sharing",
+            "karkh2": "https://drive.google.com/drive/folders/16_zETG1D3o53f_6bGvL33DeWRoJ4mzCr?usp=sharing",
+            "karkh3": "https://drive.google.com/drive/folders/1L1oqdBWsFIRhx_a9F9itlM3y2uea3btg?usp=sharing",
+            "rusafa1": "https://drive.google.com/drive/folders/1FntR50EU7g1yYM0UDGjlAkBHWLdocDaj?usp=sharing",
+            "rusafa2": "https://drive.google.com/drive/folders/1KsgesN_1wZvHbS6I3vEbjf2kpYh-509w?usp=sharing",
+            "rusafa3": "https://drive.google.com/drive/folders/1kun9Ci3BuMY-IVnNXqUiWvny-yAW1ihU?usp=sharing",
+            "salahdin": "https://drive.google.com/drive/folders/1ENOA5Hn1219AC-b2JbkovogJVkRq-JKy?usp=sharing",
+            "kirkuk": "https://drive.google.com/drive/folders/1wz_wHCDPcVWIodmKfcNHkbJcFP0x9LeG?usp=sharing",
+            "basra": "https://drive.google.com/drive/folders/10sQPdhXh6CPpbcKrOKOStbEUMezjO3yM?usp=sharing",
+            "qadisiyah": "https://drive.google.com/drive/folders/1QbtRyt8d4FafJ8E5zASq870BDd0ZOZ5j?usp=sharing",
+            "muthanna": "https://drive.google.com/drive/folders/1INvtRIAiFqOt2kIQqk8z0pS1rcD2bu0g?usp=sharing",
+            "najaf": "https://drive.google.com/drive/folders/1nc6rqXjbRXG2Vz7kJyvnWZD0f6favwN4?usp=sharing",
+            "wasit": "https://drive.google.com/drive/folders/138uBrMI-ohuSiZ6PRHtKCHGSaTxLhq01?usp=sharing",
+            "nineveh": "https://drive.google.com/drive/folders/1JmIfFQhJxhApA4oPYlK_ABx7uY9HlM2e?usp=sharing",
+            "maysan": "https://drive.google.com/drive/folders/1TUmCq2_cXf0d1LY-gfaZE6Rhs7bl4ZOb?usp=sharing",
+            "babylon": "https://drive.google.com/drive/folders/16rj0ifRIaPs447X-pMJ8ds_cSy4pDFaS?usp=sharing",
+            "diyala": "https://drive.google.com/drive/folders/1rWuBC4iv8It2ClzwcG24EKiH9VV5CNXj?usp=sharing",
+            "dhiqar": "https://drive.google.com/drive/folders/19SoSeDVKGGGWCq7S_9A9RYkJCZ6XNVxc?usp=sharing",
+            "karbala": "https://drive.google.com/drive/folders/1G9SPTt2oPu3UmhkYNDprKWQ0wOYxHFIp?usp=sharing",
+            "anbar": "https://drive.google.com/drive/folders/1bYCDg7odAYqfNhRpg9KAMY3GSspF9-HB?usp=sharing",
+            "duhok": "https://drive.google.com/drive/folders/1NoBH7E9d9smX6_XHx89XfluW45mFq8aO?usp=sharing",
+            "erbil": "https://drive.google.com/drive/folders/1vtZfG4PkQtFcsS95CI840P7iW9pnkZXE?usp=sharing",
+            "sulaymaniyah": "https://drive.google.com/drive/folders/1CMX8fOMpAL-qgGUprrHRLodV5qkRWKLh?usp=sharing"
+          },
+          "source": "https://t.me/Educationiq/15423",
+          "note": "أرشيف نتائج الدور الثاني المنشور في قناة وزارة التربية، بروابط منفصلة للمديريات والمحافظات."
+        }
+      }
+    },
+    "sixth": {
+      "2026-2027": {
+        "status": "pending",
+        "message": "لم تُنشر روابط نتائج هذا العام في المصادر التي تم توثيقها حتى الآن."
+      },
+      "2025-2026": {
+        "1": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq/32685",
+          "note": "وزارة التربية أعلنت نتائج السادس الإعدادي للدور الأول عبر منصة نجاح. كما نشرت ملفات المديريات في قناتها الرسمية."
+        },
+        "2": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq",
+          "note": "نتائج السادس الإعدادي للدور الثاني للعام 2025–2026 متاحة عبر منصة نجاح."
+        }
+      },
+      "2024-2025": {
+        "1": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Educationiq/28771",
+          "note": "نتائج السادس الإعدادي للدور الأول للعام 2024–2025 عبر منصة نجاح."
+        },
+        "2": {
+          "type": "central",
+          "url": "https://najah.iq/",
+          "source": "https://t.me/Bsraedumedia",
+          "note": "نتائج السادس الإعدادي للدور الثاني للعام 2024–2025 عبر منصة نجاح."
+        }
+      },
+      "2023-2024": {
+        "1": {
+          "type": "districts",
+          "links": {
+            "anbar": "https://t.me/Educationiq/24743",
+            "basra": "https://t.me/Educationiq/24744",
+            "qadisiyah": "https://t.me/Educationiq/24745",
+            "rusafa1": "https://t.me/Educationiq/24746",
+            "rusafa3": "https://t.me/Educationiq/24747",
+            "rusafa2": "https://t.me/Educationiq/24748",
+            "karkh1": "https://t.me/Educationiq/24749",
+            "karkh3": "https://t.me/Educationiq/24750",
+            "karkh2": "https://t.me/Educationiq/24751",
+            "muthanna": "https://t.me/Educationiq/24752",
+            "najaf": "https://t.me/Educationiq/24753",
+            "babylon": "https://t.me/Educationiq/24754",
+            "diyala": "https://t.me/Educationiq/24755",
+            "dhiqar": "https://t.me/Educationiq/24756",
+            "salahdin": "https://t.me/Educationiq/24757",
+            "karbala": "https://t.me/Educationiq/24758",
+            "kirkuk": "https://t.me/Educationiq/24759"
+          },
+          "source": "https://t.me/s/Educationiq?before=24760",
+          "note": "ملفات الدور الأول نُشرت كمرفقات منفصلة في قناة وزارة التربية. بعض المديريات لا يظهر لها رابط ملف مستقل في المنشور الذي تم توثيقه."
+        },
+        "2": {
+          "status": "pending",
+          "message": "لم يتم توثيق رابط رسمي مباشر للدور الثاني لهذه السنة في سجل الروابط الحالي."
+        }
+      },
+      "2022-2023": {
+        "1": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://drive.google.com/drive/folders/18ZGU38Zx4czOuWg2-O-MjHVAn99SIR1d?usp=sharing",
+            "karkh2": "https://drive.google.com/drive/folders/19Qxb88dbRg9-J0EnF2uBbNwNtJ2RQ2Pc?usp=sharing",
+            "karkh3": "https://drive.google.com/drive/folders/10nG_la5lqW1i_H5fRyAoIdt_6GoxtRZH?usp=sharing",
+            "rusafa1": "https://drive.google.com/drive/folders/19eg6bTCZ1-YLX4iNE3eb2iDZWRY8WsGu?usp=sharing",
+            "rusafa2": "https://drive.google.com/drive/folders/1Nn4vtOWjSZCCP1fqinyjbpvOJdvXrpuu?usp=sharing",
+            "rusafa3": "https://drive.google.com/drive/folders/1X2dZ1RURHoc_rAVe5YCIDeWiL9SOCjNi?usp=sharing",
+            "salahdin": "https://drive.google.com/drive/folders/1YC1Ed0HGZlZFa-b5I42BKSTVx2ZekBeU?usp=sharing",
+            "kirkuk": "https://drive.google.com/drive/folders/1hFe6X6PRkMXSKF8-M3fARj9PmN4AJQib?usp=sharing",
+            "basra": "https://drive.google.com/drive/folders/1t7Bgkd9py4uO2df8FZibNKcD7JtmcAXo?usp=sharing",
+            "qadisiyah": "https://drive.google.com/drive/folders/13T6OB8b30BUxUZIq3LlMjCP6ILwpyBo0?usp=sharing",
+            "muthanna": "https://drive.google.com/drive/folders/15adfFc7Hwwx0gebp2zn9kaFSh_wESs8I?usp=sharing",
+            "najaf": "https://drive.google.com/drive/folders/1mF3a7R6mU1PaKqxCCDxz0QihwAh9mlEt?usp=sharing",
+            "wasit": "https://drive.google.com/drive/folders/1C3G2gKgg5mSRBrWdO0eDr6AgnKJIsCZL?usp=sharing",
+            "nineveh": "https://drive.google.com/drive/folders/1fXZQZu1EfuChWPzAMd60D0spebmxvZYx?usp=sharing",
+            "maysan": "https://drive.google.com/drive/folders/1Rr1-cN212MbkB2LIbfC8CF4IpxvP6Etr?usp=sharing",
+            "babylon": "https://drive.google.com/drive/folders/1CFSD3mWM11JOnJ6JFHFjDRd2sCdfJAPQ?usp=sharing",
+            "diyala": "https://drive.google.com/drive/folders/1VbgV4Y1lhyMIluI7SJb3srxKdCIOW1uY?usp=sharing",
+            "dhiqar": "https://drive.google.com/drive/folders/1BCVe5KHuDBLbJJhCIKkBT5-qhoAsYWwg?usp=sharing",
+            "karbala": "https://drive.google.com/drive/folders/1w-rTPpSUfAxhrjpINEHjUio38oUoHudz?usp=sharing",
+            "anbar": "https://drive.google.com/drive/folders/1g_zHgjq7bXZtlnHPR8b6uESSS8uCE45R?usp=sharing",
+            "duhok": "https://drive.google.com/drive/folders/1HSqxLTkdOQjt0tAfbWYaEgE0NN_IZ-yX?usp=sharing",
+            "erbil": "https://drive.google.com/drive/folders/15ybI0XVJHYL417jOCnj2pdmzssBnEcJm?usp=sharing",
+            "sulaymaniyah": "https://drive.google.com/drive/folders/14iIMHdDEevHxsz-NHoXwNm_KJTIjZF-i?usp=sharing"
+          },
+          "source": "https://afaq.iq/contents/view/details?id=179371",
+          "note": "روابط مجلدات نتائج الدور الأول كما وردت في إعلان نتائج السادس الإعدادي للعام 2022–2023. بعض روابط Google Drive قد تُعاد الاستفادة منها كمجلدات أرشيفية؛ تحقق من سنة الملفات داخل المجلد.",
+          "expired": true,
+          "checkedAt": "2026-12-30"
+        },
+        "2": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://t.me/Educationiq/20647",
+            "karkh2": "https://t.me/Educationiq/20648",
+            "karkh3": "https://t.me/Educationiq/20649",
+            "rusafa1": "https://t.me/Educationiq/20644",
+            "rusafa2": "https://t.me/Educationiq/20645",
+            "rusafa3": "https://t.me/Educationiq/20646",
+            "diyala": "https://t.me/Educationiq/20650",
+            "anbar": "https://t.me/Educationiq/20651",
+            "wasit": "https://t.me/Educationiq/20652",
+            "babylon": "https://t.me/Educationiq/20653",
+            "karbala": "https://t.me/Educationiq/20654",
+            "najaf": "https://t.me/Educationiq/20655",
+            "dhiqar": "https://t.me/Educationiq/20656",
+            "qadisiyah": "https://t.me/Educationiq/20657",
+            "maysan": "https://t.me/Educationiq/20658",
+            "muthanna": "https://t.me/Educationiq/20659",
+            "basra": "https://t.me/Educationiq/20660",
+            "kirkuk": "https://t.me/Educationiq/20661",
+            "nineveh": "https://t.me/Educationiq/20662",
+            "salahdin": "https://t.me/Educationiq/20663",
+            "erbil": "https://t.me/Educationiq/20664",
+            "sulaymaniyah": "https://t.me/Educationiq/20665",
+            "duhok": "https://t.me/Educationiq/20666"
+          },
+          "source": "https://www.alnaeem-news.iq/%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%86-%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D8%B1-%D8%A7/",
+          "note": "روابط ملفات الدور الثاني من قناة وزارة التربية لكل المحافظات والمديريات التي ظهرت في إعلان النتائج. تُفتح الملفات عبر تيليجرام."
+        }
+      },
+      "2021-2022": {
+        "1": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://drive.google.com/drive/folders/18ZGU38Zx4czOuWg2-O-MjHVAn99SIR1d?usp=sharing",
+            "karkh2": "https://drive.google.com/drive/folders/19Qxb88dbRg9-J0EnF2uBbNwNtJ2RQ2Pc?usp=sharing",
+            "karkh3": "https://drive.google.com/drive/folders/10nG_la5lqW1i_H5fRyAoIdt_6GoxtRZH?usp=sharing",
+            "rusafa1": "https://drive.google.com/drive/folders/19eg6bTCZ1-YLX4iNE3eb2iDZWRY8WsGu?usp=sharing",
+            "rusafa2": "https://drive.google.com/drive/folders/1Nn4vtOWjSZCCP1fqinyjbpvOJdvXrpuu?usp=sharing",
+            "rusafa3": "https://drive.google.com/drive/folders/1X2dZ1RURHoc_rAVe5YCIDeWiL9SOCjNi?usp=sharing",
+            "salahdin": "https://drive.google.com/drive/folders/1YC1Ed0HGZlZFa-b5I42BKSTVx2ZekBeU?usp=sharing",
+            "kirkuk": "https://drive.google.com/drive/folders/1hFe6X6PRkMXSKF8-M3fARj9PmN4AJQib?usp=sharing",
+            "basra": "https://drive.google.com/drive/folders/1t7Bgkd9py4uO2df8FZibNKcD7JtmcAXo?usp=sharing",
+            "qadisiyah": "https://drive.google.com/drive/folders/13T6OB8b30BUxUZIq3LlMjCP6ILwpyBo0?usp=sharing",
+            "muthanna": "https://drive.google.com/drive/folders/15adfFc7Hwwx0gebp2zn9kaFSh_wESs8I?usp=sharing",
+            "najaf": "https://drive.google.com/drive/folders/1mF3a7R6mU1PaKqxCCDxz0QihwAh9mlEt?usp=sharing",
+            "wasit": "https://drive.google.com/drive/folders/1C3G2gKgg5mSRBrWdO0eDr6AgnKJIsCZL?usp=sharing",
+            "nineveh": "https://drive.google.com/drive/folders/1fXZQZu1EfuChWPzAMd60D0spebmxvZYx?usp=sharing",
+            "maysan": "https://drive.google.com/drive/folders/1Rr1-cN212MbkB2LIbfC8CF4IpxvP6Etr?usp=sharing",
+            "babylon": "https://drive.google.com/drive/folders/1CFSD3mWM11JOnJ6JFHFjDRd2sCdfJAPQ?usp=sharing",
+            "diyala": "https://drive.google.com/drive/folders/1VbgV4Y1lhyMIluI7SJb3srxKdCIOW1uY?usp=sharing",
+            "dhiqar": "https://drive.google.com/drive/folders/1BCVe5KHuDBLbJJhCIKkBT5-qhoAsYWwg?usp=sharing",
+            "karbala": "https://drive.google.com/drive/folders/1w-rTPpSUfAxhrjpINEHjUio38oUoHudz?usp=sharing",
+            "anbar": "https://drive.google.com/drive/folders/1g_zHgjq7bXZtlnHPR8b6uESSS8uCE45R?usp=sharing",
+            "duhok": "https://drive.google.com/drive/folders/1HSqxLTkdOQjt0tAfbWYaEgE0NN_IZ-yX?usp=sharing",
+            "erbil": "https://drive.google.com/drive/folders/15ybI0XVJHYL417jOCnj2pdmzssBnEcJm?usp=sharing",
+            "sulaymaniyah": "https://drive.google.com/drive/folders/14iIMHdDEevHxsz-NHoXwNm_KJTIjZF-i?usp=sharing"
+          },
+          "source": "https://t.me/Educationiq/15423",
+          "note": "أرشيف نتائج السادس الإعدادي للدور الأول المنشور عبر قناة وزارة التربية.",
+          "expired": true,
+          "checkedAt": "2026-12-30"
+        },
+        "2": {
+          "type": "districts",
+          "links": {
+            "karkh1": "https://drive.google.com/drive/folders/1tOfDU9i8NRzAWKS9-1EnEp1UMGwaV9rZ?usp=sharing",
+            "karkh2": "https://drive.google.com/drive/folders/1VgbmKgzy1MOl1qfs9pjAS_P4_y9dQpIh?usp=sharing",
+            "karkh3": "https://drive.google.com/drive/folders/1BirQWoi1evJdX4bt4XIXL-lmzlLtlcf0?usp=sharing",
+            "rusafa1": "https://drive.google.com/drive/folders/1C-ppNN960srfu4CliVL7dvw_YlGUQORJ?usp=sharing",
+            "rusafa2": "https://drive.google.com/drive/folders/1EKhlxwBQ68jj9aD2thWaeaUJSxE1HoHL?usp=sharing",
+            "rusafa3": "https://drive.google.com/drive/folders/1D6wT0Agh2f0cdtNhaAHaWi9mKO1l373q?usp=sharing",
+            "salahdin": "https://drive.google.com/drive/folders/1d9lrwLmvDSQUa2nCp2wK2nmpivMIB3Qg?usp=sharing",
+            "kirkuk": "https://drive.google.com/drive/folders/1VPAyqc9KeMLsT1QC0NEraZdQA7Dw5bED?usp=sharing",
+            "basra": "https://drive.google.com/drive/folders/1YBa7TfdXmtU6AD6d3_zxJjH8ei1vWcFE?usp=sharing",
+            "qadisiyah": "https://drive.google.com/drive/folders/1cf5On7oq8ks37wPB5q_umh_PdcwqNt_c?usp=sharing",
+            "muthanna": "https://drive.google.com/drive/folders/1yfDaoVzwLgsMl11O0hk2HH_jE2D-eF9q?usp=sharing",
+            "najaf": "https://drive.google.com/drive/folders/1wsmA91ycwN62Eee6CznDY58cCst5bPRN?usp=sharing",
+            "wasit": "https://drive.google.com/drive/folders/1LZBtO2lvAMk5J5ISTh2ByTtA80PiT3_J?usp=sharing",
+            "nineveh": "https://drive.google.com/drive/folders/1OgrIzc2nkSRkpa5zhtO_u5AGQs1vigqv?usp=sharing",
+            "maysan": "https://drive.google.com/drive/folders/1Q-dRI-JQLaOJJKTAqAhS1rq6FqKEhxvE?usp=sharing",
+            "babylon": "https://drive.google.com/drive/folders/1r2Om6hR4ZcR3_UyWAlMPL5jSfpKhL-EN?usp=sharing",
+            "diyala": "https://drive.google.com/drive/folders/1aAoGNUaAjpivrEzTYR8jOyQMBHb3Uo_v?usp=sharing",
+            "dhiqar": "https://drive.google.com/drive/folders/1Mf7_Nui3JqrdNtghbhEVjcQGSJVYtB4_?usp=sharing",
+            "karbala": "https://drive.google.com/drive/folders/1w62gcIkYKcUX4-KtP4QqslbkkMJo5apV?usp=sharing",
+            "anbar": "https://drive.google.com/drive/folders/1YR6mpYgAcQ1_sNzU0o8NZtH0nnrTecPj?usp=sharing",
+            "duhok": "https://drive.google.com/drive/folders/1K4UxyKJ0B-_UM9Ctzuhs9xe7I140ygxk?usp=sharing",
+            "erbil": "https://drive.google.com/drive/folders/1BTfxI_6EgL9SRE7J_frBebNOVXXNCR4B?usp=sharing",
+            "sulaymaniyah": "https://drive.google.com/drive/folders/1OmWgE_UETFBlpfKdK6-y2-a6rIIyutRa?usp=sharing"
+          },
+          "source": "https://t.me/Educationiq/15423",
+          "note": "أرشيف نتائج السادس الإعدادي للدور الثاني المنشور عبر قناة وزارة التربية.",
+          "expired": true,
+          "checkedAt": "2026-12-30"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "note": "لإضافة صف جديد: أضف عنصراً في grades مع مواده. لا حاجة لتعديل أي كود. راجع docs/CONTENT_GUIDE_AR.md",
+  "stages": [
+    { "id": "primary", "name": "الابتدائية", "title": "المرحلة الابتدائية", "tagline": "اكتشاف · فضول · أساس قوي" },
+    { "id": "middle", "name": "المتوسطة", "title": "المرحلة المتوسطة", "tagline": "فهم · تجربة · توسّع" },
+    { "id": "secondary", "name": "الإعدادية", "title": "المرحلة الإعدادية", "tagline": "تركيز · استعداد · إنجاز" }
+  ],
+  "subjects": {
+    "arabic": { "name": "اللغة العربية", "topics": "نحو · أدب · بلاغة", "desc": "من جمال النص إلى دقة القاعدة: النحو والبلاغة والقراءة بين المخطوطات والحروف." },
+    "english": { "name": "اللغة الإنجليزية", "topics": "Grammar · Reading · Vocabulary", "desc": "المفردات والقواعد والقراءة بين القواميس والحروف المجسمة." },
+    "math": { "name": "الرياضيات", "topics": "معادلات · دوال · هندسة", "desc": "محاور ومنحنيات وأشكال هندسية، من المعادلة الأولى إلى التحليل." },
+    "science": { "name": "العلوم", "topics": "نبات · مادة · طاقة", "desc": "أول خطوة في الملاحظة والتجربة: النبات والمغناطيس والعدسة." },
+    "physics": { "name": "الفيزياء", "topics": "حركة · طاقة · موجات", "desc": "الذرة والموجة والبندول: القوانين التي تصف الحركة والطاقة." },
+    "chemistry": { "name": "الكيمياء", "topics": "عناصر · روابط · تفاعلات", "desc": "الجزيئات والروابط وأدوات المختبر، حيث تصبح البنية مرئية." },
+    "biology": { "name": "الأحياء", "topics": "خلية · وراثة · أجهزة حيوية", "desc": "داخل الخلية وحول شريط الـDNA." },
+    "islamic": { "name": "التربية الإسلامية", "topics": "مفاهيم · نصوص · مراجعة", "desc": "مساحة هادئة بزخرفة هندسية وإضاءة دافئة." },
+    "social": { "name": "الاجتماعيات", "topics": "تاريخ · جغرافية · وطنية", "desc": "أرض الرافدين: تضاريسها وحضاراتها." },
+    "history": { "name": "التاريخ", "topics": "أحداث · عصور · تسلسل زمني", "desc": "الزقورة وألواح الطين وخط الزمن." },
+    "geography": { "name": "الجغرافية", "topics": "خرائط · تضاريس · مناخ", "desc": "مجسم تضاريس بخطوط ارتفاع ونهرين وبوصلة." },
+    "economics": { "name": "الاقتصاد", "topics": "عرض · طلب · تنمية", "desc": "منحنيات السوق ومؤشرات النمو في مشهد واحد." },
+    "computer": { "name": "الحاسوب", "topics": "منطق · بيانات · برمجة", "desc": "لوحة إلكترونية تتدفق فيها البيانات." }
+  },
+  "grades": [
+    { "id": "p1", "stage": "primary", "name": "الأول الابتدائي", "bank": "primary-lower", "subjects": ["arabic", "math", "science", "english", "islamic"] },
+    { "id": "p2", "stage": "primary", "name": "الثاني الابتدائي", "bank": "primary-lower", "subjects": ["arabic", "math", "science", "english", "islamic"] },
+    { "id": "p3", "stage": "primary", "name": "الثالث الابتدائي", "bank": "primary-lower", "subjects": ["arabic", "math", "science", "english", "islamic"] },
+    { "id": "p4", "stage": "primary", "name": "الرابع الابتدائي", "bank": "primary-upper", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
+    { "id": "p5", "stage": "primary", "name": "الخامس الابتدائي", "bank": "primary-upper", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
+    { "id": "p6", "stage": "primary", "name": "السادس الابتدائي", "bank": "primary-upper", "subjects": ["arabic", "math", "science", "english", "islamic", "social"] },
+    { "id": "m1", "stage": "middle", "name": "الأول المتوسط", "bank": "middle", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social", "computer"] },
+    { "id": "m2", "stage": "middle", "name": "الثاني المتوسط", "bank": "middle", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social", "computer"] },
+    { "id": "m3", "stage": "middle", "name": "الثالث المتوسط", "bank": "middle", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "social"] },
+    { "id": "s4-sci", "stage": "secondary", "name": "الرابع الإعدادي", "track": "العلمي", "bank": "secondary", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "computer"] },
+    { "id": "s4-lit", "stage": "secondary", "name": "الرابع الإعدادي", "track": "الأدبي", "bank": "secondary", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic", "computer"] },
+    { "id": "s5-sci", "stage": "secondary", "name": "الخامس الإعدادي", "track": "العلمي", "bank": "secondary", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic", "computer"] },
+    { "id": "s5-lit", "stage": "secondary", "name": "الخامس الإعدادي", "track": "الأدبي", "bank": "secondary", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic", "computer"] },
+    { "id": "s6-sci", "stage": "secondary", "name": "السادس الإعدادي", "track": "العلمي", "bank": "secondary", "subjects": ["arabic", "english", "math", "physics", "chemistry", "biology", "islamic"] },
+    { "id": "s6-lit", "stage": "secondary", "name": "السادس الإعدادي", "track": "الأدبي", "bank": "secondary", "subjects": ["arabic", "english", "math", "history", "geography", "economics", "islamic"] }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+ "schema": 1,
+ "fetchedAt": "2026-12-30",
+ "publisher": "وزارة التعليم العالي والبحث العلمي",
+ "sources": [
+  "https://www.mohesr.gov.iq/ar/public_universities",
+  "https://www.mohesr.gov.iq/ar/private_universities"
+ ],
+ "items": [
+  {
+   "name": "جامعة بغداد",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد, الجادرية",
+   "founded": "1908",
+   "url": "https://uobaghdad.edu.iq"
+  },
+  {
+   "name": "الجامعة المستنصرية",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد-شارع فلسطين",
+   "founded": "1963",
+   "url": "https://www.uomustansiriyah.edu.iq/"
+  },
+  {
+   "name": "جامعة الموصل",
+   "kind": "public",
+   "gov": "nineveh",
+   "location": "الموصل",
+   "founded": "1967",
+   "url": "http://www.uomosul.edu.iq"
+  },
+  {
+   "name": "جامعة البصرة",
+   "kind": "public",
+   "gov": "basra",
+   "location": "البصرة",
+   "founded": "1967",
+   "url": "https://www.uobasrah.edu.iq/"
+  },
+  {
+   "name": "الجامعة التكنولوجية",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "شارع الصناعة",
+   "founded": "1975",
+   "url": "https://uotechnology.edu.iq"
+  },
+  {
+   "name": "جامعة النهرين",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد - الجادرية",
+   "founded": "1987",
+   "url": "https://nahrainuniv.edu.iq"
+  },
+  {
+   "name": "جامعة الكوفة",
+   "kind": "public",
+   "gov": "najaf",
+   "location": "محافظة النجف الاشرف",
+   "founded": "1987",
+   "url": "https://uokufa.edu.iq/"
+  },
+  {
+   "name": "جامعة القادسية",
+   "kind": "public",
+   "gov": "qadisiyah",
+   "location": "القادسية – الديوانية",
+   "founded": "1987",
+   "url": "https://qu.edu.iq"
+  },
+  {
+   "name": "جامعة تكريت",
+   "kind": "public",
+   "gov": "salahdin",
+   "location": "تكريت",
+   "founded": "1987",
+   "url": "https://www.tu.edu.iq"
+  },
+  {
+   "name": "جامعة الأنبار",
+   "kind": "public",
+   "gov": "anbar",
+   "location": "الأنبار - الرمادي",
+   "founded": "1987",
+   "url": "https://www.uoanbar.edu.iq"
+  },
+  {
+   "name": "الجامعة العراقية",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد - الاعظمية",
+   "founded": "1989",
+   "url": "https://aliraqia.edu.iq"
+  },
+  {
+   "name": "جامعة بابل",
+   "kind": "public",
+   "gov": "babylon",
+   "location": "بابل",
+   "founded": "1991",
+   "url": "https://www.uobabylon.edu.iq/"
+  },
+  {
+   "name": "جامعة ديالى",
+   "kind": "public",
+   "gov": "diyala",
+   "location": "ديالى - بعقوبة",
+   "founded": "1998",
+   "url": "https://uodiyala.edu.iq"
+  },
+  {
+   "name": "جامعة كربلاء",
+   "kind": "public",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2002",
+   "url": "https://uokerbala.edu.iq"
+  },
+  {
+   "name": "جامعة ذي قار",
+   "kind": "public",
+   "gov": "dhiqar",
+   "location": "ذي قار – الناصرية المدينة الجامعية",
+   "founded": "2002",
+   "url": "https://utq.edu.iq"
+  },
+  {
+   "name": "جامعة واسط",
+   "kind": "public",
+   "gov": "wasit",
+   "location": "الكوت",
+   "founded": "2003",
+   "url": "http://uowasit.edu.iq"
+  },
+  {
+   "name": "جامعة كركوك",
+   "kind": "public",
+   "gov": "kirkuk",
+   "location": "كركوك",
+   "founded": "2003",
+   "url": "https://uokirkuk.edu.iq"
+  },
+  {
+   "name": "جامعة ميسان",
+   "kind": "public",
+   "gov": "maysan",
+   "location": "محافظة ميسان",
+   "founded": "2007",
+   "url": "https://uomisan.edu.iq/ar"
+  },
+  {
+   "name": "جامعة المثنى",
+   "kind": "public",
+   "gov": "muthanna",
+   "location": "المثنى",
+   "founded": "2007",
+   "url": "https://mu.edu.iq"
+  },
+  {
+   "name": "جامعة سامراء",
+   "kind": "public",
+   "gov": "salahdin",
+   "location": "سامراء",
+   "founded": "2014",
+   "url": "https://uosamarra.edu.iq"
+  },
+  {
+   "name": "جامعة القاسم الخضراء",
+   "kind": "public",
+   "gov": "babylon",
+   "location": "العراق - بابل",
+   "founded": "2014",
+   "url": "https://www.uoqasim.edu.iq"
+  },
+  {
+   "name": "جامعة سومر",
+   "kind": "public",
+   "gov": "dhiqar",
+   "location": "ذي قار",
+   "founded": "2014",
+   "url": "http://www.uos.edu.iq"
+  },
+  {
+   "name": "جامعة الفلوجة",
+   "kind": "public",
+   "gov": "anbar",
+   "location": "الفلوجة",
+   "founded": "2014",
+   "url": "https://www.uofallujah.edu.iq"
+  },
+  {
+   "name": "جامعة نينوى",
+   "kind": "public",
+   "gov": "nineveh",
+   "location": "نينوى - الموصل",
+   "founded": "2014",
+   "url": "https://uoninevah.edu.iq"
+  },
+  {
+   "name": "جامعة الكرخ للعلوم",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "",
+   "founded": "2014",
+   "url": "https://kus.edu.iq"
+  },
+  {
+   "name": "جامعة أبن سينا للعلوم الطبية والصيدلانية",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد - طريق القادسية السريع",
+   "founded": "2014",
+   "url": "http://www.ibnsina.edu.iq"
+  },
+  {
+   "name": "جامعة البصرة للنفط والغاز",
+   "kind": "public",
+   "gov": "basra",
+   "location": "البصرة - الجمهورية - حي الزهراء",
+   "founded": "2014",
+   "url": "https://buog.edu.iq/ar"
+  },
+  {
+   "name": "جابر بن حيان الطبية",
+   "kind": "public",
+   "gov": "najaf",
+   "location": "العراق - النجف",
+   "founded": "2014",
+   "url": "https://www.jmu.edu.iq/ar"
+  },
+  {
+   "name": "جامعة الحمدانية",
+   "kind": "public",
+   "gov": "nineveh",
+   "location": "نينوى – مفرق الحمدانية",
+   "founded": "2014",
+   "url": "https://www.uohamdaniya.edu.iq"
+  },
+  {
+   "name": "جامعة تلعفر",
+   "kind": "public",
+   "gov": "nineveh",
+   "location": "نينوى - تلعفر",
+   "founded": "2014",
+   "url": "https://uotelafer.edu.iq"
+  },
+  {
+   "name": "جامعة تكنولوجيا المعلومات والأتصالات",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2014",
+   "url": "https://uoitc.edu.iq"
+  },
+  {
+   "name": "الجامعة التقنية الشمالية",
+   "kind": "public",
+   "gov": "nineveh",
+   "location": "نينوى - الموصل",
+   "founded": "2014",
+   "url": "https://ntu.edu.iq"
+  },
+  {
+   "name": "الجامعة التقنية الجنوبية",
+   "kind": "public",
+   "gov": "basra",
+   "location": "البصرة – مقابل مدينة البصرة الرياضية",
+   "founded": "2014",
+   "url": "https://www.stu.edu.iq"
+  },
+  {
+   "name": "الجامعة التقنية الوسطى",
+   "kind": "public",
+   "gov": "baghdad",
+   "location": "بغداد - الزعفرانية",
+   "founded": "2014",
+   "url": "https://www.mtu.edu.iq"
+  },
+  {
+   "name": "جامعة الفرات الأوسط التقنية",
+   "kind": "public",
+   "gov": "najaf",
+   "location": "النجف - الكوفة",
+   "founded": "2014",
+   "url": "https://atu.edu.iq"
+  },
+  {
+   "name": "جامعة الشطرة",
+   "kind": "public",
+   "gov": "dhiqar",
+   "location": "ذي قار",
+   "founded": "2023",
+   "url": null
+  },
+  {
+   "name": "كلية التراث الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "1988",
+   "url": "https://www.turath.edu.iq"
+  },
+  {
+   "name": "كلية المنصور الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "1988",
+   "url": "https://www.muc.edu.iq"
+  },
+  {
+   "name": "كلية الرافدين الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "1988",
+   "url": "https://ruc.edu.iq/"
+  },
+  {
+   "name": "كلية المامون الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "1990",
+   "url": "https://almamonuc.edu.iq"
+  },
+  {
+   "name": "كلية شط العرب الجامعة",
+   "kind": "private",
+   "gov": "basra",
+   "location": "بصرة",
+   "founded": "1993",
+   "url": "https://sa-uc.edu.iq"
+  },
+  {
+   "name": "كلية المعارف الجامعة",
+   "kind": "private",
+   "gov": "anbar",
+   "location": "انبار",
+   "founded": "1993",
+   "url": "https://www.uoa.edu.iq/"
+  },
+  {
+   "name": "كلية الحدباء الجامعة",
+   "kind": "private",
+   "gov": "nineveh",
+   "location": "نينوى",
+   "founded": "1994",
+   "url": "https://www.hcu.edu.iq"
+  },
+  {
+   "name": "كلية اليرموك الجامعة",
+   "kind": "private",
+   "gov": "diyala",
+   "location": "ديالى",
+   "founded": "1996",
+   "url": "https://al-yarmok.edu.iq/"
+  },
+  {
+   "name": "جامعة العلوم العراقية",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "1996",
+   "url": "http://aisu.edu.iq"
+  },
+  {
+   "name": "كلية بغداد للعلوم الطبية",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2000",
+   "url": "https://bcms.edu.iq/ar/"
+  },
+  {
+   "name": "جامعة اهل البيت",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2004",
+   "url": "https://www.abu.edu.iq"
+  },
+  {
+   "name": "الجامعة الأسلامية",
+   "kind": "private",
+   "gov": "najaf",
+   "location": "النجف",
+   "founded": "2004",
+   "url": "https://www.iunajaf.edu.iq"
+  },
+  {
+   "name": "كلية دجلة الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2004",
+   "url": "https://duc.edu.iq"
+  },
+  {
+   "name": "جامعة الكفيل",
+   "kind": "private",
+   "gov": "najaf",
+   "location": "النجف",
+   "founded": "2005",
+   "url": "https://alkafeel.edu.iq"
+  },
+  {
+   "name": "كلية السلام الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2005",
+   "url": "https://alsalam.edu.iq/"
+  },
+  {
+   "name": "كلية مدينة العلم الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2005",
+   "url": "https://www.mauc.edu.iq"
+  },
+  {
+   "name": "كلية الشيخ الطوسي الجامعة",
+   "kind": "private",
+   "gov": "najaf",
+   "location": "النجف",
+   "founded": "2006",
+   "url": "http://altoosi.edu.iq/ar/"
+  },
+  {
+   "name": "جامعة الامام جعفرالصادق ع",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2009",
+   "url": "https://www.sadiq.edu.iq"
+  },
+  {
+   "name": "كلية الرشيد الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2010",
+   "url": "https://alrasheedcol.edu.iq/"
+  },
+  {
+   "name": "كلية العراق الجامعة",
+   "kind": "private",
+   "gov": "basra",
+   "location": "بصرة",
+   "founded": "2010",
+   "url": "https://iuc.edu.iq"
+  },
+  {
+   "name": "كلية صدر العراق الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2010",
+   "url": "https://www.saderaliraqcollege.com"
+  },
+  {
+   "name": "كلية القلم الجامعة",
+   "kind": "private",
+   "gov": "kirkuk",
+   "location": "كركوك",
+   "founded": "2010",
+   "url": "https://alqalam.edu.iq"
+  },
+  {
+   "name": "كلية الحسين (ع) الجامعة",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2010",
+   "url": "https://www.huciraq.edu.iq"
+  },
+  {
+   "name": "كلية الحكمة الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2010",
+   "url": "https://hiuc.edu.iq/"
+  },
+  {
+   "name": "جامعة المستقبل",
+   "kind": "private",
+   "gov": "babylon",
+   "location": "بابل",
+   "founded": "2010",
+   "url": "https://www.uomus.edu.iq"
+  },
+  {
+   "name": "كلية الامام الجامعة/ بلد",
+   "kind": "private",
+   "gov": "salahdin",
+   "location": "صلاح الدين",
+   "founded": "2010",
+   "url": "https://www.alimamunc.edu.iq"
+  },
+  {
+   "name": "كلية الحلة الجامعة",
+   "kind": "private",
+   "gov": "babylon",
+   "location": "بابل",
+   "founded": "2011",
+   "url": "https://www.hilla-unc.edu.iq"
+  },
+  {
+   "name": "كلية اصول الدين الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2011",
+   "url": "https://ouc.edu.iq/"
+  },
+  {
+   "name": "جامعة الفراهيدي",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2013",
+   "url": "https://www.alfarahidiuc.edu.iq"
+  },
+  {
+   "name": "جامعة الكتاب",
+   "kind": "private",
+   "gov": "kirkuk",
+   "location": "كركوك",
+   "founded": "2013",
+   "url": "https://www.uoalkitab.edu.iq"
+  },
+  {
+   "name": "كلية الاسراء الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2013",
+   "url": "https://www.esraa.edu.iq"
+  },
+  {
+   "name": "كلية الصفوة الجامعة",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2013",
+   "url": "http://www.alsafwa.edu.iq"
+  },
+  {
+   "name": "كلية الكوت الجامعة",
+   "kind": "private",
+   "gov": "wasit",
+   "location": "واسط",
+   "founded": "2013",
+   "url": "https://alkutcollege.edu.iq/"
+  },
+  {
+   "name": "كلية المصطفى الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2013",
+   "url": "https://www.almustafauniversity.edu.iq"
+  },
+  {
+   "name": "كلية المزايا الجامعة",
+   "kind": "private",
+   "gov": "dhiqar",
+   "location": "ذي قار",
+   "founded": "2013",
+   "url": "https://www.mpu.edu.iq"
+  },
+  {
+   "name": "كلية النور الجامعة",
+   "kind": "private",
+   "gov": "nineveh",
+   "location": "نينوى",
+   "founded": "2013",
+   "url": "http://www.alnoor.edu.iq"
+  },
+  {
+   "name": "كلية الكنوز الجامعة",
+   "kind": "private",
+   "gov": "basra",
+   "location": "بصرة",
+   "founded": "2013",
+   "url": "https://www.kunoozu.edu.iq"
+  },
+  {
+   "name": "كلية الفارابي الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2013",
+   "url": "https://www.alfarabiuc.edu.iq"
+  },
+  {
+   "name": "كلية الطف الجامعة",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2014",
+   "url": "https://www.altuff.edu.iq"
+  },
+  {
+   "name": "كلية الزهراوي",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2014",
+   "url": "https://alzahu.edu.iq"
+  },
+  {
+   "name": "كلية النخبة الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2014",
+   "url": "https://alnukhba.edu.iq"
+  },
+  {
+   "name": "كلية النسور الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2014",
+   "url": "https://www.nuc.edu.iq"
+  },
+  {
+   "name": "كلية الفقه الجامعة",
+   "kind": "private",
+   "gov": "najaf",
+   "location": "النجف",
+   "founded": "2014",
+   "url": "http://alfiqh.education"
+  },
+  {
+   "name": "كلية بلاد الرافدين الجامعة",
+   "kind": "private",
+   "gov": "diyala",
+   "location": "ديالى",
+   "founded": "2014",
+   "url": "https://www.reg.bauc14.edu.iq"
+  },
+  {
+   "name": "جامعة اوروك الاهلية",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2015",
+   "url": "https://www.uruk.edu.iq"
+  },
+  {
+   "name": "الجامعة الوطنية للعلوم والتكنولوجيا",
+   "kind": "private",
+   "gov": "dhiqar",
+   "location": "ذي قار",
+   "founded": "2015",
+   "url": "https://www.nust.edu.iq"
+  },
+  {
+   "name": "كلية البصرة للعلوم والتكنولوجيا",
+   "kind": "private",
+   "gov": "basra",
+   "location": "بصرة",
+   "founded": "2015",
+   "url": "https://www.basrah-college.edu.iq"
+  },
+  {
+   "name": "كلية الهادي الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2015",
+   "url": "https://www.huc.edu"
+  },
+  {
+   "name": "كلية الآمال الجامعة",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2015",
+   "url": null
+  },
+  {
+   "name": "جامعة البيان",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2016",
+   "url": "https://albayan.edu.iq"
+  },
+  {
+   "name": "جامعة وارث الانبياء",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2017",
+   "url": "https://uowa.edu.iq"
+  },
+  {
+   "name": "جامعة العميد",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2017",
+   "url": "https://alameed.edu.iq/"
+  },
+  {
+   "name": "جامعة العين",
+   "kind": "private",
+   "gov": "dhiqar",
+   "location": "ذي قار",
+   "founded": "2017",
+   "url": "https://alayen.edu.iq"
+  },
+  {
+   "name": "جامعة الأمين",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2017",
+   "url": "https://alameen.edu.iq"
+  },
+  {
+   "name": "كلية أشور",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2017",
+   "url": "https://www.au.edu.iq"
+  },
+  {
+   "name": "كلية المنارة",
+   "kind": "private",
+   "gov": "maysan",
+   "location": "ميسان",
+   "founded": "2017",
+   "url": "https://uomanara.edu.iq/"
+  },
+  {
+   "name": "كلية الشرق الاوسط",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2017",
+   "url": "https://meuc.edu"
+  },
+  {
+   "name": "كلية العمارة الجامعة",
+   "kind": "private",
+   "gov": "maysan",
+   "location": "ميسان",
+   "founded": "2017",
+   "url": "https://WWW.alamarahuc.edu.iq"
+  },
+  {
+   "name": "جنات العراق",
+   "kind": "private",
+   "gov": "anbar",
+   "location": "انبار",
+   "founded": "2017",
+   "url": "https://jic.edu.iq"
+  },
+  {
+   "name": "جامعة الزهراء ( عليها السلام ) للبنات",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2019",
+   "url": "https://www.alzahraa.edu.iq/"
+  },
+  {
+   "name": "جامعة كلكامش",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2019",
+   "url": "https://www.gau.edu.iq"
+  },
+  {
+   "name": "الجامعة الامريكية",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2020",
+   "url": "https://auib.edu.iq"
+  },
+  {
+   "name": "جامعة المعقل",
+   "kind": "private",
+   "gov": "basra",
+   "location": "بصرة",
+   "founded": "2020",
+   "url": "https://WWW.almaaqal.edu.iq"
+  },
+  {
+   "name": "جامعة المشرق",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2020",
+   "url": "https://www.uom.edu.iq"
+  },
+  {
+   "name": "جامعة ساوة",
+   "kind": "private",
+   "gov": "muthanna",
+   "location": "المثنى",
+   "founded": "2020",
+   "url": "https://www.sawa-un.edu.iq"
+  },
+  {
+   "name": "كلية الهدى",
+   "kind": "private",
+   "gov": "anbar",
+   "location": "انبار",
+   "founded": "2020",
+   "url": "https://uoalhuda.edu.iq"
+  },
+  {
+   "name": "كلية ابن خلدون",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2020",
+   "url": "https://ik.edu.iq/"
+  },
+  {
+   "name": "كلية الامل للعلوم الطبية التخصصية",
+   "kind": "private",
+   "gov": "karbala",
+   "location": "كربلاء",
+   "founded": "2021",
+   "url": "https://alamal.edu.iq"
+  },
+  {
+   "name": "جامعة الشعب",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2022",
+   "url": "https://alshaab.edu.iq"
+  },
+  {
+   "name": "جامعة السراج الأهلية",
+   "kind": "private",
+   "gov": "anbar",
+   "location": "الأنبار",
+   "founded": "2024",
+   "url": "https://www.uosj.edu.iq"
+  },
+  {
+   "name": "كلية الشرق للعلوم التقنية التخصصية",
+   "kind": "private",
+   "gov": "basra",
+   "location": "البصرة",
+   "founded": "2024",
+   "url": "https://shau.edu.iq"
+  },
+  {
+   "name": "جامعة سهل نينوى",
+   "kind": "private",
+   "gov": "nineveh",
+   "location": "نينوى",
+   "founded": "2024",
+   "url": "https://www.snu.edu.iq"
+  },
+  {
+   "name": "جامعة قرطبة",
+   "kind": "private",
+   "gov": "najaf",
+   "location": "النجف",
+   "founded": "2024",
+   "url": "https://cur.edu.iq"
+  },
+  {
+   "name": "كلية القبس الاهلية",
+   "kind": "private",
+   "gov": "nineveh",
+   "location": "نينوى",
+   "founded": "2024",
+   "url": "https://alqabas.edu.iq"
+  },
+  {
+   "name": "جامعة الناجي",
+   "kind": "private",
+   "gov": "baghdad",
+   "location": "بغداد",
+   "founded": "2024",
+   "url": "https://alnaji-uni.edu.iq"
+  },
+  {
+   "name": "كلية عشتار",
+   "kind": "private",
+   "gov": "babylon",
+   "location": "بابل",
+   "founded": "2024",
+   "url": "https://ishtaruc.edu.iq"
+  },
+  {
+   "name": "جامعة مهد الحضارات",
+   "kind": "private",
+   "gov": "muthanna",
+   "location": "المثنى",
+   "founded": "2025",
+   "url": null
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-30",
+  "types": [
+    { "id": "books", "name": "الكتب", "icon": "book" },
+    { "id": "booklets", "name": "الملازم", "icon": "layers" },
+    { "id": "summaries", "name": "الملخصات", "icon": "summary" },
+    { "id": "lessons", "name": "الدروس", "icon": "play" },
+    { "id": "chapters", "name": "الفصول", "icon": "list" },
+    { "id": "files", "name": "الملفات", "icon": "file" }
+  ],
+  "officialSources": {
+    "note": "روابط صفحات الكتب المنهجية في موقع المديرية العامة للمناهج كما نُشرت في تشرين الأول 2023. قد يتغير ترتيب الموقع.",
+    "primary": { "title": "الكتب المنهجية للمرحلة الابتدائية", "url": "https://manahj.edu.iq/index.php?name=Pages&op=page&pid=149" },
+    "middle": { "title": "الكتب المنهجية للمرحلة المتوسطة", "url": "https://manahj.edu.iq/index.php?name=Pages&op=page&pid=148" },
+    "secondary": { "title": "الكتب المنهجية للمرحلة الإعدادية", "url": "https://manahj.edu.iq/index.php?name=Pages&op=page&pid=151" }
+  },
+  "items": []
+}

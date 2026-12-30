@@ -24,6 +24,7 @@ export async function resolveRoute(hash) {
     case 'admissions': return R(`#/admissions${p[1] ? `/${p[1]}` : ''}`, 'admissions', 'admissions', admissionsScreen, { tab: p[1] });
     case 'results': return ['third', 'sixth'].includes(p[1]) ? R(`#/results/${p[1]}`, 'results-grade', 'results', resultsGradeScreen, { grade: p[1] }) : R('#/results', 'results', 'results', resultsScreen);
     case 'news': return R('#/news', 'news', 'news', newsScreen);
+    case 'admin': return R('#/admin', 'class', 'library', async () => (await import('./ui/admin.js')).adminScreen());
     case 'share': return R('#/share', 'share', 'home', L.shareScreen);
   }
   return R('#/', 'home', 'home', L.homeScreen);

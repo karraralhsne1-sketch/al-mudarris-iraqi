@@ -22,13 +22,13 @@ const VIEWS = {
 };
 
 export const MOODS = {
-  home: { fog: 0xb6a1e2, top: 0xe9dffb, key: 0xffe6c4, keyI: 3.1, sky: 0xd9ccff, ground: 0x7a5fb8, hemiI: 0.62, env: 0.46, rim: 0x8b5bff, rimI: 110, gold: 90, floor: 0x8f7cc0, win: 1.15, chain: 0x4a3a78 },
-  stages: { fog: 0x9279cf, top: 0xcdbcf2, key: 0xffecd2, keyI: 2.7, sky: 0xc9b8ff, ground: 0x5f46a0, hemiI: 0.55, env: 0.42, rim: 0x8d5bff, rimI: 90, gold: 60, floor: 0x7059ab, win: 1.05, chain: 0x5a3fa8 },
-  library: { fog: 0x2b1a5c, top: 0x4d3592, key: 0xffdcae, keyI: 1.3, sky: 0x8f74d8, ground: 0x24123f, hemiI: 0.46, env: 0.42, rim: 0x9b6bff, rimI: 190, gold: 190, floor: 0x2d1c58, win: 0.75, chain: 0xe2bd7c },
-  tests: { fog: 0x241858, top: 0x453a9c, key: 0xf0e8ff, keyI: 1.3, sky: 0x8a80e6, ground: 0x1e1344, hemiI: 0.46, env: 0.45, rim: 0x7f7bff, rimI: 200, gold: 150, floor: 0x261a54, win: 0.7, chain: 0xe9e4f6 },
-  admissions: { fog: 0x3a2266, top: 0x7450a8, key: 0xffd9a4, keyI: 1.6, sky: 0xa886e0, ground: 0x2c1748, hemiI: 0.5, env: 0.45, rim: 0xb07bff, rimI: 190, gold: 260, floor: 0x3a2463, win: 0.95, chain: 0xc9b2f2 },
-  results: { fog: 0x221659, top: 0x44349c, key: 0xffe9c6, keyI: 1.3, sky: 0x8776e0, ground: 0x1c1040, hemiI: 0.46, env: 0.45, rim: 0x8d5bff, rimI: 210, gold: 200, floor: 0x251852, win: 0.7, chain: 0xe2bd7c },
-  news: { fog: 0x2f1b57, top: 0x5a3d99, key: 0xf6eaff, keyI: 1.3, sky: 0x9a7de0, ground: 0x231240, hemiI: 0.46, env: 0.45, rim: 0xa874ff, rimI: 210, gold: 170, floor: 0x2d1b54, win: 0.75, chain: 0xe9e4f6 },
+  home: { fog: 0x5a14d8, top: 0x9a45ff, key: 0xfff0dc, keyI: 2.5, sky: 0xc79bff, ground: 0x3c0a9c, hemiI: 0.62, env: 0.55, rim: 0xc040ff, rimI: 220, gold: 190, floor: 0x4a0fb8, win: 1.05, chain: 0xffc53d },
+  stages: { fog: 0x5210cc, top: 0x9340ff, key: 0xfff0dc, keyI: 2.3, sky: 0xbd8cff, ground: 0x38098f, hemiI: 0.6, env: 0.52, rim: 0xb045ff, rimI: 200, gold: 170, floor: 0x440dac, win: 1, chain: 0xc79bff },
+  library: { fog: 0x4509b8, top: 0x7d2cf5, key: 0xffe6bd, keyI: 1.9, sky: 0xb27dff, ground: 0x2e0780, hemiI: 0.58, env: 0.5, rim: 0xa94dff, rimI: 230, gold: 230, floor: 0x390a98, win: 0.95, chain: 0xffc53d },
+  tests: { fog: 0x4a0cc6, top: 0x8433ff, key: 0xfff2ff, keyI: 1.9, sky: 0xb58aff, ground: 0x300886, hemiI: 0.58, env: 0.52, rim: 0xb84dff, rimI: 230, gold: 190, floor: 0x3c0aa0, win: 0.95, chain: 0xf0e2ff },
+  admissions: { fog: 0x560fc4, top: 0x9a3cff, key: 0xffe3b0, keyI: 2.0, sky: 0xc290ff, ground: 0x380a88, hemiI: 0.6, env: 0.52, rim: 0xc75cff, rimI: 220, gold: 280, floor: 0x450fa6, win: 1, chain: 0xe0c2ff },
+  results: { fog: 0x4309be, top: 0x7a2cff, key: 0xffedcf, keyI: 1.9, sky: 0xb084ff, ground: 0x2c0780, hemiI: 0.58, env: 0.52, rim: 0xa44dff, rimI: 240, gold: 230, floor: 0x380a9a, win: 0.95, chain: 0xffc53d },
+  news: { fog: 0x500cc2, top: 0x8c36ff, key: 0xfaeeff, keyI: 1.9, sky: 0xbc8cff, ground: 0x340884, hemiI: 0.58, env: 0.52, rim: 0xc25cff, rimI: 240, gold: 200, floor: 0x400ca2, win: 0.95, chain: 0xf0e2ff },
 };
 
 export function resolveView(name, subject, portrait) {

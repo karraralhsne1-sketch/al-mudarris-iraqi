@@ -15,14 +15,17 @@ function glassMaterial(color, opacity) {
 }
 
 export const M = {
-  stone: std({ color: 0xe6def2, roughness: 0.52, metalness: 0.02 }),
-  stoneDark: std({ color: 0x5a3b72, roughness: 0.42, metalness: 0.12 }),
+  stone: std({ color: 0x5f16cc, roughness: 0.3, metalness: 0.18 }),
+  stoneDark: std({ color: 0x2b0670, roughness: 0.34, metalness: 0.12 }),
   pearl: std({ color: 0xf7f3fd, roughness: 0.28, metalness: 0.05 }),
   royal: std({ color: 0x6b2cb0, roughness: 0.2, metalness: 0.88 }),
   violet: std({ color: 0x8b4be8, roughness: 0.24, metalness: 0.55 }),
   midnight: std({ color: 0x2a143e, roughness: 0.22, metalness: 0.7 }),
   lavender: std({ color: 0xc9b2f2, roughness: 0.25, metalness: 0.45 }),
-  gold: std({ color: 0xe2bd7c, roughness: 0.24, metalness: 1 }),
+  gold: std({ color: 0xffc53d, roughness: 0.2, metalness: 1, emissive: 0x6b3f00, emissiveIntensity: 0.55 }),
+  column: std({ color: 0x7a2be8, roughness: 0.24, metalness: 0.22 }),
+  electric: std({ color: 0x9a2bff, roughness: 0.12, metalness: 0.5, emissive: 0x6a10ff, emissiveIntensity: 0.75 }),
+  goldThread: std({ color: 0xffd35a, roughness: 0.12, metalness: 1, emissive: 0xd98a00, emissiveIntensity: 0.75 }),
   chrome: std({ color: 0xe9e4f6, roughness: 0.12, metalness: 1 }),
   paper: std({ color: 0xf6efe0, roughness: 0.8, metalness: 0 }),
   clay: std({ color: 0xc08f5e, roughness: 0.78, metalness: 0.02 }),
@@ -36,7 +39,7 @@ export const M = {
   glowGold: new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.12, 0.62) }),
   glowViolet: new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, 0.75, 1.9) }),
   glowWhite: new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.4, 1.8) }),
-  inlay: std({ color: 0xe2bd7c, roughness: 0.3, metalness: 1, emissive: 0x7a5520, emissiveIntensity: 0.55 }),
+  inlay: std({ color: 0xffc53d, roughness: 0.3, metalness: 1, emissive: 0x7a5520, emissiveIntensity: 0.55 }),
 };
 M.glow = M.glowGold;
 

@@ -11,6 +11,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let exp = null;
 
 $('#brand').innerHTML = `${LOGO}<span><b>شد حيلك</b><small>SHID HAYLAK</small></span>`;
+$('#admin').innerHTML = icon('lock'); try { if (sessionStorage.getItem('shid:admin') || localStorage.getItem('shid:admin')) root.classList.add('is-admin'); } catch { /* تخزين محظور */ }
 $('#share').innerHTML = icon('share'); $('#bot').innerHTML = `${icon('send')}<span>البوت</span>`;
 const sb = $('#sound'), paint = () => { sb.innerHTML = icon(soundOn() ? 'sound' : 'mute'); sb.setAttribute('aria-pressed', soundOn()); }; paint(); sb.onclick = () => { setSound(!soundOn()); paint(); };
 

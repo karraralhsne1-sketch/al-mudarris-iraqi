@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-tone="light">
+<html lang="ar" dir="rtl" data-tone="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>شد حيلك — منصة التعليم العراقية</title>
 <meta name="description" content="منصة تعليمية عراقية: الصفوف والمواد والمكتبة والاختبارات، والحدود الدنيا الرسمية للقبول الجامعي.">
-<meta name="theme-color" content="#cfc0ee">
+<meta name="theme-color" content="#5a0fd6">
 <meta property="og:title" content="شد حيلك — منصة التعليم العراقية">
 <meta property="og:description" content="صفك وموادك واختباراتك وقبولك الجامعي في مكان واحد.">
 <meta property="og:type" content="website">
@@ -20,16 +21,17 @@
 <header class="top">
   <a id="brand" href="#/" aria-label="شد حيلك — الرئيسية"></a>
   <nav aria-label="أدوات">
+    <a class="btn icon" id="admin" href="#/admin" aria-label="لوحة الإدارة"></a>
     <button class="btn icon" id="sound" type="button" aria-pressed="false" aria-label="أصوات التنقل"></button>
     <a class="btn icon" id="share" href="#/share" aria-label="مشاركة المنصة"></a>
-    <a class="btn small" id="bot" href="https://t.me/dodeksks" target="_blank" rel="noopener" aria-label="البوت على تيليجرام"></a>
+    <a class="btn small" id="bot" href="https://t.me/uyebot" target="_blank" rel="noopener" aria-label="البوت على تيليجرام"></a>
   </nav>
 </header>
 <main id="view"></main>
 <nav id="nav" aria-label="أقسام المنصة"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="boot" aria-label="جارٍ التحميل"><i></i></div>
-<noscript><p style="position:relative;z-index:99;padding:120px 24px;text-align:center">يحتاج موقع شد حيلك إلى تفعيل JavaScript. يمكنك فتح <a href="https://t.me/dodeksks">حساب المنصة على تيليجرام</a>.</p></noscript>
+<noscript><p style="position:relative;z-index:99;padding:120px 24px;text-align:center">يحتاج موقع شد حيلك إلى تفعيل JavaScript. يمكنك فتح <a href="https://t.me/uyebot">بوت المنصة على تيليجرام</a>.</p></noscript>
 <script src="./vendor/gsap.min.js"></script>
 <script type="module" src="./js/main.js"></script>
 </body>

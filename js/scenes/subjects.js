@@ -201,19 +201,19 @@ function science(g) {
 
 // bg: الأفق، key: الضوء الرئيسي، rim: ضوء الحافة، chain: لون السلسلة
 export const SUBJECT_WORLDS = {
-  physics: { build: physics, bg: 0x1a2560, key: 0xd9e4ff, rim: 0x5aa4ff, chain: 0x9cc4ff },
-  chemistry: { build: chemistry, bg: 0x3a1a5e, key: 0xf7e2ff, rim: 0xd27bff, chain: 0xe0b4ff },
-  biology: { build: biology, bg: 0x123f45, key: 0xe6fff2, rim: 0x56e0a4, chain: 0xb8f0d4 },
-  math: { build: math, bg: 0x2a2070, key: 0xf1ebff, rim: 0x8f7bff, chain: 0xe2bd7c },
-  arabic: { build: arabic, bg: 0x4a2c4a, key: 0xffe9c8, rim: 0xf0b56a, chain: 0xe8c78c },
-  english: { build: english, bg: 0x283070, key: 0xf2f0ff, rim: 0x8aa2ff, chain: 0xcdd6ff },
-  islamic: { build: islamic, bg: 0x2c2058, key: 0xffefd2, rim: 0xe6b768, chain: 0xe8c78c },
-  history: { build: history, bg: 0x4d2f3e, key: 0xffe4bd, rim: 0xe89a5a, chain: 0xd9a066 },
-  geography: { build: geography, bg: 0x1d4560, key: 0xfdf6e4, rim: 0x5fc8d6, chain: 0xbfe6ea },
-  social: { build: social, bg: 0x3d3558, key: 0xfff0d6, rim: 0xe0a86a, chain: 0xe6cfa0 },
-  economics: { build: economics, bg: 0x2f1f5c, key: 0xfff4de, rim: 0xe2bd7c, chain: 0xe2bd7c },
-  computer: { build: computer, bg: 0x1b1650, key: 0xe9e6ff, rim: 0x7a6bff, chain: 0xb4aaff },
-  science: { build: science, bg: 0x2b4a63, key: 0xfffbe8, rim: 0x7fd8a8, chain: 0xd6ecd9 },
+  physics: { build: physics, bg: 0x6a0ea8, key: 0xd9e4ff, rim: 0x5aa4ff, chain: 0x9cc4ff },
+  chemistry: { build: chemistry, bg: 0x7610b0, key: 0xf7e2ff, rim: 0xd27bff, chain: 0xe0b4ff },
+  biology: { build: biology, bg: 0x620ca0, key: 0xe6fff2, rim: 0x56e0a4, chain: 0xb8f0d4 },
+  math: { build: math, bg: 0x7c14ae, key: 0xf1ebff, rim: 0x8f7bff, chain: 0xe2bd7c },
+  arabic: { build: arabic, bg: 0x6e0ea4, key: 0xffe9c8, rim: 0xf0b56a, chain: 0xe8c78c },
+  english: { build: english, bg: 0x6a0ea8, key: 0xf2f0ff, rim: 0x8aa2ff, chain: 0xcdd6ff },
+  islamic: { build: islamic, bg: 0x7610b0, key: 0xffefd2, rim: 0xe6b768, chain: 0xe8c78c },
+  history: { build: history, bg: 0x620ca0, key: 0xffe4bd, rim: 0xe89a5a, chain: 0xd9a066 },
+  geography: { build: geography, bg: 0x7c14ae, key: 0xfdf6e4, rim: 0x5fc8d6, chain: 0xbfe6ea },
+  social: { build: social, bg: 0x6e0ea4, key: 0xfff0d6, rim: 0xe0a86a, chain: 0xe6cfa0 },
+  economics: { build: economics, bg: 0x6a0ea8, key: 0xfff4de, rim: 0xe2bd7c, chain: 0xe2bd7c },
+  computer: { build: computer, bg: 0x7610b0, key: 0xe9e6ff, rim: 0x7a6bff, chain: 0xb4aaff },
+  science: { build: science, bg: 0x620ca0, key: 0xfffbe8, rim: 0x7fd8a8, chain: 0xd6ecd9 },
 };
 
 export function buildSubjectRoom(key) {

@@ -1,5 +1,5 @@
 import { BOT } from '../config.js';
-import { esc, getCatalog, gradeName, loadJSON, local } from '../data/store.js';
+import { esc, getCatalog, gradeName, loadContent, loadJSON, local } from '../data/store.js';
 import { icon } from './icons.js';
 import { backLink, copy, failed, toast } from './parts.js';
 
@@ -10,6 +10,7 @@ function shuffled(n, seed) { const a = [...Array(n).keys()]; let s = seed || 1; 
 
 // ملف خاص بالصف والمادة إن وُجد (catalog.grades[].quizzes)، وإلا بنك المرحلة.
 async function loadQuestions(grade, subject) {
+  const mine = (await loadContent('quizzes.json'))?.banks?.[grade.id]?.[subject]; if (mine?.questions?.length >= PREVIEW) return { label: mine.label, official: false, list: mine.questions, rev: `:${hash(JSON.stringify(mine.questions.slice(0, PREVIEW)))}` };
   const own = grade.quizzes?.[subject]; const bank = await loadJSON(own || `quizzes/${grade.bank}.json`);
   return { label: bank.label, official: bank.status === 'official', list: (own ? bank.questions : bank.subjects?.[subject]) || [] };
 }
@@ -34,8 +35,8 @@ export async function quizScreen({ grade: gid, subject }) {
       try { data = await loadQuestions(grade, subject); } catch { box.innerHTML = failed(); box.querySelector('[data-retry]').onclick = () => this.mount(el); return; }
       const qs = data.list.slice(0, PREVIEW), k = keyOf(gid, subject);
       if (!qs.length) { box.innerHTML = `<p>لا توجد أسئلة منشورة لهذه المادة بعد.</p>`; return; }
-      const fresh = () => ({ answers: [], score: 0, seed: hash(`${gid}${subject}${Date.now()}`), at: Date.now() });
-      let st = local.get(k); if (!st || !Array.isArray(st.answers) || st.answers.length > qs.length) st = fresh();
+      const fresh = () => ({ answers: [], score: 0, rev: data.rev || '', seed: hash(`${gid}${subject}${Date.now()}`), at: Date.now() });
+      let st = local.get(k); if (!st || (st.rev || '') !== (data.rev || '') || !Array.isArray(st.answers) || st.answers.length > qs.length) st = fresh();
       const save = () => local.set(k, st);
       const notice = `<p class="notice ${data.official ? 'ok' : ''}">${icon(data.official ? 'seal' : 'info')}<span>${esc(data.label)}</span></p>`;
       const draw = (picked = null) => {

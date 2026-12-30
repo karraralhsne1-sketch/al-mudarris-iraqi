@@ -1,5 +1,5 @@
 import { BOT, SITE_URL } from '../config.js';
-import { esc, getCatalog, gradeName, loadJSON, local, norm, safeUrl } from '../data/store.js';
+import { esc, fileUrl, getCatalog, getLibrary, gradeName, local, norm, safeUrl } from '../data/store.js';
 import { icon } from './icons.js';
 import { backLink, copy, empty, field, head, options, segmented, tile, toast } from './parts.js';
 import { quizProgress } from './quiz.js';
@@ -24,10 +24,10 @@ export async function gradesScreen({ stage }) {
 }
 
 const official = (lib, stage) => { const o = lib.officialSources[stage]; return `<a class="glass tile official" href="${safeUrl(o.url)}" target="_blank" rel="noopener"><span class="badge">${icon('seal')}</span><span class="tile-text"><b>${esc(o.title)}</b><small>موقع المديرية العامة للمناهج — وزارة التربية</small></span><span class="go">${icon('external')}</span></a>`; };
-const item = (i, c) => `<a class="glass tile" href="${safeUrl(i.url)}" target="_blank" rel="noopener"><span class="badge">${icon('file')}</span><span class="tile-text"><b>${esc(i.title)}</b><small>${[c.subjects[i.subject]?.name, i.year, i.source].filter(Boolean).map(esc).join(' · ')}</small></span><span class="go">${icon('external')}</span></a>`;
+const item = (i, c) => `<a class="glass tile" href="${fileUrl(i.url)}" target="_blank" rel="noopener"><span class="badge">${icon('file')}</span><span class="tile-text"><b>${esc(i.title)}</b><small>${[c.subjects[i.subject]?.name, i.year, i.source].filter(Boolean).map(esc).join(' · ')}</small></span><span class="go">${icon('external')}</span></a>`;
 
 export async function libraryScreen() {
-  const [c, lib] = await Promise.all([getCatalog(), loadJSON('library.json')]); const last = c.grades.find((g) => g.id === local.get('grade'));
+  const [c, lib] = await Promise.all([getCatalog(), getLibrary()]); const last = c.grades.find((g) => g.id === local.get('grade'));
   return {
     title: 'المكتبة التعليمية',
     html: `<section class="col">${head('المكتبة التعليمية', 'اختر الصف لفتح كتبه وملازمه وملخصاته ودروسه.')}${last ? tile({ href: `#/class/${last.id}`, ico: 'book', title: `تابع في ${gradeName(last)}`, text: 'آخر صف فتحته', cls: 'accent' }) : ''}
@@ -42,7 +42,7 @@ export async function libraryScreen() {
 const quizState = (g, s) => { const p = quizProgress(g, s); return !p?.answers?.length ? '5 أسئلة مجانية' : p.answers.length >= 5 ? `أكملتها · ${p.score} من 5` : `توقفت عند السؤال ${p.answers.length + 1}`; };
 
 export async function classScreen({ grade: id, tab = 'subjects' }) {
-  const [c, lib] = await Promise.all([getCatalog(), loadJSON('library.json')]), g = c.grades.find((x) => x.id === id); local.set('grade', id);
+  const [c, lib] = await Promise.all([getCatalog(), getLibrary()]), g = c.grades.find((x) => x.id === id); local.set('grade', id);
   const tabs = [['subjects', 'المواد'], ...lib.types.map((t) => [t.id, t.name]), ['tests', 'الاختبارات']]; if (!tabs.some(([t]) => t === tab)) tab = 'subjects';
   return {
     title: gradeName(g),
@@ -63,7 +63,7 @@ export async function classScreen({ grade: id, tab = 'subjects' }) {
 }
 
 export async function subjectScreen({ grade: id, subject: k }) {
-  const [c, lib] = await Promise.all([getCatalog(), loadJSON('library.json')]), g = c.grades.find((x) => x.id === id), s = c.subjects[k]; local.set('grade', id);
+  const [c, lib] = await Promise.all([getCatalog(), getLibrary()]), g = c.grades.find((x) => x.id === id), s = c.subjects[k]; local.set('grade', id);
   const items = lib.items.filter((i) => i.grade === id && i.subject === k);
   return {
     title: `${s.name} — ${gradeName(g)}`,

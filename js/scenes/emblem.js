@@ -6,9 +6,9 @@ import { GLYPHS } from '../data/glyphs.js';
 const RING = 26, ROWS = 3, N = RING * ROWS;
 // مسارات الشعار الأصلي (viewBox 180)
 const STROKES = [
-  { d: [[43, 121], [56, 109, 63, 83, 81, 81], [99, 79, 105, 106, 121, 88], [129, 79, 134, 66, 140, 55]], r: 0.135, z: 0.12, mat: 'royal' },
+  { d: [[43, 121], [56, 109, 63, 83, 81, 81], [99, 79, 105, 106, 121, 88], [129, 79, 134, 66, 140, 55]], r: 0.135, z: 0.12, mat: 'electric' },
   { d: [[47, 111], [61, 95, 69, 80, 82, 73], [97, 65, 112, 72, 126, 55]], r: 0.115, z: -0.1, mat: 'chrome' },
-  { d: [[52, 139], [68, 127, 79, 116, 94, 117], [108, 118, 118, 127, 133, 111]], r: 0.05, z: 0.16, mat: 'gold' },
+  { d: [[52, 139], [68, 127, 79, 116, 94, 117], [108, 118, 118, 127, 133, 111]], r: 0.055, z: 0.16, mat: 'goldThread' },
 ];
 const DOTS = [[55, 54, 0.14], [90, 36, 0.125], [124, 47, 0.11]];
 const map = (x, y, z = 0) => V((x - 90) / 38, (90 - y) / 38, z);
@@ -26,9 +26,9 @@ export function logoMark() {
 }
 
 export function wordmark() {
-  const g = geo.extrude(glyphShapes(GLYPHS['شد حيلك']), 0.17, 0.012, 10);
+  const g = geo.extrude(glyphShapes(GLYPHS['شد حيلك']), 0.17, 0.034, 10);
   g.translate(-GLYPHS['شد حيلك'].w / 2, 0, 0);
-  const m = new THREE.Mesh(g, [M.midnight, M.royal]); m.castShadow = true; m.receiveShadow = true;
+  const m = new THREE.Mesh(g, [M.electric, M.goldThread]); m.castShadow = true; m.receiveShadow = true;
   return m;
 }
 
@@ -38,7 +38,7 @@ export function createEmblem() {
   const body = new THREE.Group(); body.position.set(0, 5.75, 0); group.add(body);
   const blocks = new THREE.InstancedMesh(geo.box(0.6, 0.5, 0.5, 0.08), new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.55 }), N);
   blocks.castShadow = true; blocks.receiveShadow = true; blocks.frustumCulled = false; body.add(blocks);
-  const rand = rng(41), colors = [0x4d1f8c, 0x7a3ac6, 0x24123a, 0xf3ecff, 0xdcb678, 0x9a6bea], c = new THREE.Color();
+  const rand = rng(41), colors = [0x6a08e8, 0x9420ff, 0x3a0596, 0xb266ff, 0x7d12f5, 0xd9a8ff], c = new THREE.Color();
   const A = [], B = [], C = [], qA = [], delay = [];
   for (let i = 0; i < N; i++) {
     const a = rand() * Math.PI * 2, r = 5 + rand() * 8;
@@ -52,7 +52,10 @@ export function createEmblem() {
     const tone = rand(); blocks.setColorAt(i, c.set(colors[tone < 0.34 ? 0 : tone < 0.58 ? 1 : tone < 0.72 ? 2 : tone < 0.84 ? 3 : tone < 0.92 ? 4 : 5]));
   }
   const mark = logoMark(); mark.scale.setScalar(1.24); body.add(mark);
-  const halo = new THREE.Mesh(geo.torus(3.42, 0.022, 120, 8), M.gold); body.add(halo);
+  const halo = new THREE.Mesh(geo.torus(3.42, 0.03, 120, 8), M.goldThread); body.add(halo);
+  // خيط ذهبي يلتف لولبياً حول الحلقة
+  const helix = new THREE.CatmullRomCurve3(Array.from({ length: 240 }, (_, i) => { const a = (i / 240) * Math.PI * 2, w = a * 13, r = 2.76 + Math.cos(w) * 0.5; return V(Math.cos(a) * r, Math.sin(a) * r, Math.sin(w) * 1.02); }), true);
+  const thread = new THREE.Mesh(new THREE.TubeGeometry(helix, 960, 0.036, 6, true), M.goldThread); body.add(thread);
   const word = wordmark(); word.scale.set(2.5, 2.5, 3); word.position.set(0, 2.35, 2.7); group.add(word);
   const base = new Kit();
   base.add('stone', geo.cyl(4.9, 5.1, 0.22, 96), [0, 0.11, 0.6]).add('gold', geo.torus(4.92, 0.03, 128, 8), [0, 0.22, 0.6], [Math.PI / 2, 0, 0]);
@@ -79,6 +82,7 @@ export function createEmblem() {
       blocks.instanceMatrix.needsUpdate = true;
       const k = Math.max(0.0001, state.mark);
       mark.scale.setScalar(1.24 * k); mark.rotation.y = (1 - k) * 4 + Math.sin(t * 0.5) * 0.16 + pointer.x * 0.12;
+      thread.scale.setScalar(Math.max(0.0001, state.mark)); thread.rotation.z = state.spin;
       halo.scale.setScalar(Math.max(0.0001, state.mark)); halo.rotation.set(0.12 + Math.sin(t * 0.3) * 0.08, Math.cos(t * 0.27) * 0.1, 0);
       body.rotation.y = -0.2 + state.turn + pointer.x * 0.12 + Math.sin(t * 0.35) * 0.05; body.rotation.x = -pointer.y * 0.06;
       word.position.y = 2.85 - (1 - state.word) * 4.4; word.visible = state.word > 0.01;

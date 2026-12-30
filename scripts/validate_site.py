@@ -81,7 +81,23 @@ if cat:
             check_questions(f"quizzes/{name}", s, qs)
     notes.append(f"{len(ids)} صفاً، {len(subjects)} مادة، {sum(len(q) for b in banks.values() for q in b['subjects'].values())} سؤالاً")
 
+    # محتوى لوحة الإدارة. يُنشأ فارغاً عند غيابه حتى لا يطلب الموقع ملفاً مفقوداً.
+    (ROOT / "content").mkdir(exist_ok=True)
+    for name, blank in (("library", {"schema": 1, "items": []}), ("quizzes", {"schema": 1, "banks": {}})):
+        p = ROOT / f"content/{name}.json"
+        if not p.exists():
+            p.write_text(json.dumps(blank, indent=2) + "\n", encoding="utf-8")
+    grade_ids = {g["id"]: g for g in cat["grades"]}
+    for gid, bank in ((load("content/quizzes.json") or {}).get("banks") or {}).items():
+        for s, b in bank.items():
+            if s not in grade_ids.get(gid, {}).get("subjects", []):
+                err(f"content/quizzes: {gid}/{s} غير موجود")
+            check_questions("content/quizzes", f"{gid}/{s}", b.get("questions", []))
+
     lib = load("data/library.json")
+    extra = load("content/library.json")
+    if lib and extra:
+        lib = {**lib, "items": lib["items"] + extra.get("items", [])}
     if lib:
         types, seen = {t["id"] for t in lib["types"]}, set()
         by_grade = {g["id"]: g for g in cat["grades"]}

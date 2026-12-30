@@ -77,7 +77,7 @@ export function createHall(tier) {
   for (let i = 0; i <= 96; i++) { const a = (i / 96) * Math.PI * 2, r = 0.44 - 0.045 * Math.abs(Math.sin(a * 8)); i ? flute.lineTo(Math.cos(a) * r, Math.sin(a) * r) : flute.moveTo(r, 0); }
   const shaft = geo.extrude(flute, 7.6, 0); shaft.rotateX(-Math.PI / 2); shaft.translate(0, 4.5, 0);
   const cols = bays.map((b) => [bayX(b) + BAY / 2, 0, WALL_Z + 1.35]);
-  inst(shaft, M.pearl, cols);
+  inst(shaft, M.column, cols);
   const cap = new Kit();
   cap.add('stone', geo.cyl(0.62, 0.72, 0.3, 32), [0, 0.15, 0]).add('stone', geo.cyl(0.5, 0.6, 0.35, 32), [0, 0.5, 0]).add('stone', geo.cyl(0.78, 0.5, 0.55, 32), [0, 8.5, 0]).add('stone', geo.box(1.7, 0.3, 1.7), [0, 8.9, 0]);
   const capG = cap.build().children[0].geometry; inst(capG, M.stone, cols);
@@ -94,7 +94,7 @@ export function createHall(tier) {
 
   // خلفية كل قوس
   const shelfBays = bays.filter((b) => !isDoor(b) && b % 3 !== 0), windowBays = bays.filter((b) => !isDoor(b) && b % 3 === 0);
-  const winMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: new THREE.Color(0xfff2dc) }, uB: { value: new THREE.Color(0xb79cf5) }, uK: { value: 1 } },
+  const winMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: new THREE.Color(0xe7b8ff) }, uB: { value: new THREE.Color(0x8a2bff) }, uK: { value: 1 } },
     vertexShader: 'varying vec2 v; void main(){ v = position.xy; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }',
     fragmentShader: 'uniform vec3 uA,uB; uniform float uK; varying vec2 v; void main(){ float t = clamp(v.y/8.4,0.,1.); float bars = smoothstep(.03,.05,abs(fract(v.x/1.28+.5)-.5)*1.28)*smoothstep(.03,.05,abs(fract(v.y/1.55)-.5)*1.55); vec3 c = mix(uA,uB,t)*uK*mix(.35,1.,bars); gl_FragColor = vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
   inst(new THREE.ShapeGeometry(archPanel(5.3, 8.3, 4.5), 16), winMat, windowBays.map((b) => [bayX(b), 0, WALL_Z - 0.35]), false);
@@ -105,7 +105,7 @@ export function createHall(tier) {
   const strip = new Kit(); shelfYs.slice(1).forEach((y, i) => strip.add('glowGold', geo.slab(i === 3 ? 4.4 : 5, 0.025, 0.03), [0, y - 0.075, 0.34]));
   inst(strip.build().children[0].geometry, M.glowGold, shelfBays.map((b) => [bayX(b), 0, WALL_Z]), false);
   // الكتب
-  const rand = rng(77), books = [], colors = [], palette = [0x58268c, 0x7f48c2, 0xe9e0f7, 0x341a54, 0xd0a868, 0xa88be0, 0x67409a, 0x8f7ac2];
+  const rand = rng(77), books = [], colors = [], palette = [0x6a12d8, 0x9a3dff, 0xe6d2ff, 0x34087a, 0xffc04a, 0xb06bff, 0x7a1fe0, 0xc48bff];
   shelfBays.forEach((b) => shelfYs.forEach((y, row) => {
     const half = row === 4 ? 1.75 : 2.45; let x = -half;
     while (x < half - 0.1) {

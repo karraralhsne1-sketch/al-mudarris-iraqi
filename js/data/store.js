@@ -31,7 +31,14 @@ export async function getLibrary() {
 }
 // إعدادات المالك من اللوحة: نصوص الواجهة والأقسام والبوت. الناقص يأخذ القيمة الأصلية.
 export const getBot = async () => { const n = String((await getSettings()).bot || '').replace(/^@|^https?:\/\/t\.me\//g, ''); return /^\w{5,32}$/.test(n) ? { username: n, kind: /bot$/i.test(n) ? 'bot' : 'user', url: `https://t.me/${n}` } : BOT; };
-export const getSettings = async () => (await loadContent('settings.json')) || {};
+// المعاينة: لوحة الإدارة تفتح الموقع بـ ?preview=1 فيقرأ المسودة المحفوظة على جهاز المدير نفسه فقط.
+export const previewing = (() => { try { return new URLSearchParams(location.search).has('preview') && !!localStorage.getItem('shid:preview'); } catch { return false; } })();
+let now = {};
+export const getSettings = async () => { const s = previewing ? local.get('preview') : await loadContent('settings.json'); now = s && typeof s === 'object' ? s : {}; return now; };
+export const conf = () => now;
+// تيليجرام محجوب في العراق منذ تشرين الثاني 2026. يغيّرها المالك من «البوت والتواصل» إذا رُفع الحجب.
+export const tgBlocked = () => now.tgBlocked !== false;
+export const headOf = (id, [t, s]) => { const h = now.heads?.[id] || {}; return [h.t || t, h.s || s]; };
 
 let catalog;
 // تعديلات اللوحة على الصفوف والمواد: اسم، وصف، إضافة مادة إلى صف أو إخفاؤها

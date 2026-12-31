@@ -160,6 +160,16 @@ if priv:
 for rel in ("data/admissions/institutions.json", "data/admissions/channels.json", "data/results.json"):
     load(rel)
 
+# إعدادات اللوحة: قوائم بعناصر لها معرّف، ومواعيد بتاريخ صحيح
+settings = load("content/settings.json") or {}
+for key in ("notices", "pages", "exams", "links"):
+    ids = [x.get("id") for x in settings.get(key) or []]
+    if None in ids or len(ids) != len(set(ids)):
+        err(f"content/settings: عناصر {key} بلا معرّف أو بمعرّف مكرر")
+for x in settings.get("exams") or []:
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(x.get("date"))):
+        err(f"content/settings: تاريخ امتحان غير صحيح: {x.get('title')}")
+
 # الأخبار: يجب أن يبقى لكل خبر تاريخ ورابط أصلي
 news = load("news.json")
 if news:
@@ -167,7 +177,7 @@ if news:
     if len(ids) != len(set(ids)):
         err("news.json: أخبار مكررة")
     for n in news["items"]:
-        if not n.get("title") or not any(is_url(v) and "t.me/" in v for v in n.values() if isinstance(v, str)):
+        if not n.get("title") or not is_url(n.get("url")) or (n.get("kind", "official") == "official" and "t.me/" not in n["url"]):
             err(f"news.json: الخبر {n.get('id')} بلا عنوان أو رابط أصلي")
     notes.append(f"{len(ids)} أخبار")
 
@@ -188,8 +198,9 @@ while queue:
             queue.append(t)
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 refs = [(r, ROOT) for r in re.findall(r"""(?:src|href)=["']([^"'#]+)["']""", html)]
-for name in ("style", "app"):
-    refs += [(r, ROOT / "css") for r in re.findall(r"url\(([^)]+)\)", (ROOT / f"css/{name}.css").read_text(encoding="utf-8"))]
+for name in ("style", "app", "student", "admin"):
+    refs += [(r.strip("\"'"), ROOT / "css") for r in re.findall(r"url\(([^)]+)\)", (ROOT / f"css/{name}.css").read_text(encoding="utf-8"))]
+refs += [(f"assets/statues/{n}.bin", ROOT) for f in ("emblem", "stations") for n in re.findall(r"statue\('(\w+)'", (ROOT / f"js/scenes/{f}.js").read_text(encoding="utf-8"))]
 refs += [(r, ROOT) for r in ("assets/audio/study-loop.mp3", "vendor/three.bundle.min.js", "vendor/pdfjs/pdf.min.js", "vendor/pdfjs/pdf.worker.min.js")]
 for r, base in refs:
     if not re.match(r"^(https?:|data:|mailto:)", r) and not (base / r.split("?")[0]).resolve().is_file():

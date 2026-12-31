@@ -10,6 +10,7 @@ const VIEWS = {
   home: { at: 'home', p: [0.6, 4.6, 20], l: [0, 4.3, 0], s: [0.2, 0.115] },
   share: { at: 'home', p: [-6.4, 3.4, 14.5], l: [0, 4.4, 0], s: [0.2, 0.02] },
   me: { at: 'home', p: [-2.4, 3.2, 14.6], l: [-2.5, 2.4, 0], s: [0.2, 0.02] },
+  admin: { at: 'home', p: [3.2, 5.6, 17], l: [0.5, 3.4, 0], s: [0.1, 0.05] },
   stages: { at: 'stages', p: [0, 4.3, 15.5], l: [0, 3.5, 0], s: [0, 0.16] },
   grades: { at: 'stages', p: [1.6, 3.8, 11.4], l: [0, 3.0, 1], s: [0.2, 0.03] },
   library: { at: 'library', p: [0, 4.6, 14.6], l: [0, 3.5, 0], s: [0.2, 0.02] },
@@ -23,13 +24,13 @@ const VIEWS = {
 };
 
 export const MOODS = {
-  home: { fog: 0x5a14d8, top: 0x9a45ff, key: 0xfaf4ff, keyI: 2.5, sky: 0xc79bff, ground: 0x3c0a9c, hemiI: 0.62, env: 0.55, rim: 0xc040ff, rimI: 220, fill: 190, floor: 0x4a0fb8, win: 1.05, chain: 0xf3eaff },
-  stages: { fog: 0x5210cc, top: 0x9340ff, key: 0xfaf4ff, keyI: 2.3, sky: 0xbd8cff, ground: 0x38098f, hemiI: 0.6, env: 0.52, rim: 0xb045ff, rimI: 200, fill: 170, floor: 0x440dac, win: 1, chain: 0xc79bff },
-  library: { fog: 0x4509b8, top: 0x7d2cf5, key: 0xf6ecff, keyI: 1.9, sky: 0xb27dff, ground: 0x2e0780, hemiI: 0.58, env: 0.5, rim: 0xa94dff, rimI: 230, fill: 230, floor: 0x390a98, win: 0.95, chain: 0xf3eaff },
-  tests: { fog: 0x4a0cc6, top: 0x8433ff, key: 0xfff2ff, keyI: 1.9, sky: 0xb58aff, ground: 0x300886, hemiI: 0.58, env: 0.52, rim: 0xb84dff, rimI: 230, fill: 190, floor: 0x3c0aa0, win: 0.95, chain: 0xf0e2ff },
-  admissions: { fog: 0x560fc4, top: 0x9a3cff, key: 0xf8f0ff, keyI: 2.0, sky: 0xc290ff, ground: 0x380a88, hemiI: 0.6, env: 0.52, rim: 0xc75cff, rimI: 220, fill: 280, floor: 0x450fa6, win: 1, chain: 0xe0c2ff },
-  results: { fog: 0x4309be, top: 0x7a2cff, key: 0xf7f0ff, keyI: 1.9, sky: 0xb084ff, ground: 0x2c0780, hemiI: 0.58, env: 0.52, rim: 0xa44dff, rimI: 240, fill: 230, floor: 0x380a9a, win: 0.95, chain: 0xf3eaff },
-  news: { fog: 0x500cc2, top: 0x8c36ff, key: 0xfaeeff, keyI: 1.9, sky: 0xbc8cff, ground: 0x340884, hemiI: 0.58, env: 0.52, rim: 0xc25cff, rimI: 240, fill: 200, floor: 0x400ca2, win: 0.95, chain: 0xf0e2ff },
+  home: { fog: 0x36166e, top: 0x6038ae, key: 0xf9f4ff, keyI: 2.5, sky: 0xa48cdc, ground: 0x1d0838, hemiI: 0.42, env: 0.5, rim: 0x954dff, rimI: 170, fill: 120, floor: 0x2a0d58, win: 0.95, chain: 0xe1d6ee },
+  stages: { fog: 0x3a1378, top: 0x6b30c0, key: 0xf9f4ff, keyI: 2.4, sky: 0xa680ec, ground: 0x1b0734, hemiI: 0.42, env: 0.5, rim: 0x8d48ff, rimI: 165, fill: 120, floor: 0x260b50, win: 0.92, chain: 0xd4c6e8 },
+  library: { fog: 0x32106a, top: 0x5e28b0, key: 0xf5efff, keyI: 2.2, sky: 0x9b74e4, ground: 0x16052c, hemiI: 0.4, env: 0.48, rim: 0x9455ff, rimI: 180, fill: 140, floor: 0x210948, win: 0.9, chain: 0xe1d6ee },
+  tests: { fog: 0x38127a, top: 0x6530bc, key: 0xf8f3ff, keyI: 2.2, sky: 0x9f7cea, ground: 0x180630, hemiI: 0.4, env: 0.5, rim: 0x854dff, rimI: 180, fill: 130, floor: 0x240a4c, win: 0.9, chain: 0xdcd0ec },
+  admissions: { fog: 0x421688, top: 0x7638cc, key: 0xfaf5ff, keyI: 2.3, sky: 0xaf8cf2, ground: 0x1e0939, hemiI: 0.42, env: 0.5, rim: 0x9b58ff, rimI: 170, fill: 150, floor: 0x2b0e5a, win: 0.95, chain: 0xe1d6ee },
+  results: { fog: 0x341070, top: 0x612ab6, key: 0xf8f3ff, keyI: 2.2, sky: 0x9d78e8, ground: 0x17052e, hemiI: 0.4, env: 0.5, rim: 0x8850ff, rimI: 180, fill: 140, floor: 0x230a4a, win: 0.9, chain: 0xe1d6ee },
+  news: { fog: 0x391274, top: 0x682ebe, key: 0xf8f3ff, keyI: 2.2, sky: 0xa27ee8, ground: 0x1a0632, hemiI: 0.4, env: 0.5, rim: 0x9050ff, rimI: 180, fill: 130, floor: 0x250b4e, win: 0.9, chain: 0xdcd0ec },
 };
 
 export function resolveView(name, subject, portrait) {
@@ -40,7 +41,7 @@ export function resolveView(name, subject, portrait) {
       name, subject, room: true, x: ROOM.x,
       pos: [ROOM.x + (portrait ? 0 : 1.2), portrait ? 5 : 4.5, ROOM.z + 13 * (portrait ? 1.32 : 1)], look: [ROOM.x, 3.3, ROOM.z],
       shift: portrait ? [0, 0.23] : [0.2, 0.02], tone: 'dark',
-      mood: { ...MOODS.library, fog: w.bg, top: w.bg, topK: 2.1, key: w.key, keyI: 2.2, sky: w.key, hemiI: 0.62, env: 0.5, rim: w.rim, rimI: 260, fill: 170, chain: w.chain },
+      mood: { ...MOODS.library, fog: w.bg, top: w.bg, topK: 1.7, key: w.key, keyI: 2.2, sky: w.key, hemiI: 0.62, env: 0.5, rim: w.rim, rimI: 260, fill: 170, chain: w.chain },
     };
   }
   const v = VIEWS[name], x = X[v.at];

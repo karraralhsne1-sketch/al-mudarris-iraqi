@@ -1,6 +1,6 @@
 import { digits, esc, loadJSON, norm, safeUrl } from '../data/store.js';
 import { icon } from './icons.js';
-import { empty, failed, field, head, loading, options, segmented } from './parts.js';
+import { empty, failed, field, headFor, loading, options, segmented } from './parts.js';
 
 export const GOVERNORATES = [['baghdad', 'بغداد'], ['basra', 'البصرة'], ['nineveh', 'نينوى'], ['erbil', 'أربيل'], ['sulaymaniyah', 'السليمانية'], ['duhok', 'دهوك'], ['halabja', 'حلبجة'], ['kirkuk', 'كركوك'], ['najaf', 'النجف'], ['karbala', 'كربلاء'], ['babylon', 'بابل'], ['wasit', 'واسط'], ['maysan', 'ميسان'], ['dhiqar', 'ذي قار'], ['muthanna', 'المثنى'], ['qadisiyah', 'القادسية'], ['diyala', 'ديالى'], ['anbar', 'الأنبار'], ['salahdin', 'صلاح الدين']];
 const GOV = Object.fromEntries(GOVERNORATES), KURD = ['erbil', 'sulaymaniyah', 'duhok', 'halabja'];
@@ -18,7 +18,7 @@ export async function admissionsScreen({ tab = 'advisor', src = '', q = '' }) {
   if (!TABS.some(([t]) => t === tab)) tab = 'advisor';
   return {
     title: 'القبولات الجامعية',
-    html: `<section class="col wide">${head('القبولات الجامعية', 'اكتب معدلك وقارن خياراتك من ملفات وزارة التعليم العالي المنشورة.')}
+    html: `<section class="col wide">${headFor('admissions')}
       <div class="scroll-x">${segmented('أقسام القبولات', TABS, tab)}</div><div id="adm">${loading()}</div></section>`,
     async mount(el) {
       const box = el.querySelector('#adm'); let run = 0;

@@ -17,7 +17,7 @@ export function pickers(root, c, start, onChange) {
   subs(start.subject); G.onchange = () => { subs(S.value); onChange?.(); }; S.onchange = () => onChange?.();
 }
 export const selects = `${field('الصف', 'f-grade', '<select id="f-grade" data-grade></select>')}${field('المادة', 'f-subject', '<select id="f-subject" data-subject></select>')}`;
-export const lastPick = () => ({ grade: local.get('grade') || 's6-sci', ...local.get('admin-pick', {}) });
+export const lastPick = () => ({ grade: local.get('grade') || 's6-sci', ...local.get('admin-pick', {}), ...(jump.filter?.grade ? { grade: jump.filter.grade } : {}), ...(jump.filter?.type ? { type: jump.filter.type } : {}) });
 export const gName = (c, id) => { const g = c.grades.find((x) => x.id === id); return g ? gradeName(g) : id; };
 // زر حفظ واحد: يمنع التكرار ويعرض النتيجة بجانبه
 export async function saving(b, out, fn, done = DONE) {
@@ -26,3 +26,13 @@ export async function saving(b, out, fn, done = DONE) {
 }
 export const isLink = (u) => /^https?:\/\/[^\s]+\.[^\s]+$/.test(u || '');
 export function download(name, text, type = 'application/json') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+
+// انتقال موجّه بين أقسام اللوحة: تصفية جاهزة، أو حقل يُفتح عليه القسم، أو نافذة إضافة
+export const jump = { focus: '', add: '', filter: null };
+// نافذة تحرير موحدة. submit تعيد نص الخطأ، أو نصاً فارغاً عند النجاح
+export function sheet(title, html, ok, submit) {
+  const d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-label', title);
+  d.innerHTML = `<form method="dialog"><header><h2>${title}</h2><button type="button" class="btn icon" data-x aria-label="إغلاق">${icon('close')}</button></header><div class="sheet-b">${html}</div><footer><p class="feedback bad" role="alert"></p><button class="btn primary">${icon('check')}<span>${ok}</span></button><button type="button" class="btn" data-x>إلغاء</button></footer></form>`;
+  document.body.append(d); d.addEventListener('close', () => d.remove()); d.querySelectorAll('[data-x]').forEach((b) => { b.onclick = () => d.close(); });
+  d.querySelector('form').onsubmit = async (e) => { e.preventDefault(); const w = await submit(d, e.submitter); if (w) d.querySelector('.feedback').textContent = w; else d.close(); }; d.showModal(); d.querySelector('.sheet-b').querySelector('input,textarea,select')?.focus(); return d;
+}

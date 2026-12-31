@@ -1,6 +1,7 @@
-import { esc, loadContent, loadJSON, norm, safeUrl } from '../data/store.js';
+import { MINISTRY } from '../config.js';
+import { esc, loadContent, loadJSON, norm, safeUrl, tgBlocked } from '../data/store.js';
 import { icon } from './icons.js';
-import { backLink, empty, failed, field, head, loading, options, segmented, tile } from './parts.js';
+import { backLink, empty, failed, field, head, headFor, loading, options, segmented, tgNote, tile } from './parts.js';
 
 const GRADES = { third: 'الثالث المتوسط', sixth: 'السادس الإعدادي' };
 export const ROUNDS = [['1', 'الدور الأول'], ['2', 'الدور الثاني'], ['3', 'الدور الثالث']];
@@ -15,7 +16,7 @@ export const published = (d, g, y) => ROUNDS.some(([r]) => d.archive[g]?.[y]?.[r
 
 export async function resultsScreen() {
   const d = await resultsData().catch(() => null), y = d?.years[0], text = (g) => (!d ? 'نتائج الامتحانات الوزارية' : published(d, g, y) ? `${Y(y)}: الروابط متاحة` : `${Y(y)}: لم تُنشر بعد · الأرشيف متاح`);
-  return { title: 'النتائج الوزارية', html: `<section class="col">${head('النتائج الوزارية', 'اختر الصف، ثم السنة والدور والمحافظة للوصول إلى رابط النتائج الرسمي.')}<div class="stack">${tile({ href: '#/results/third', ico: 'chart', title: GRADES.third, text: text('third') })}${tile({ href: '#/results/sixth', ico: 'university', title: GRADES.sixth, text: text('sixth') })}</div><p class="notice">${icon('info')}<span>لا تعرض المنصة درجات الطلاب. الاستعلام يتم في المصدر الرسمي.</span></p></section>` };
+  return { title: 'النتائج الوزارية', html: `<section class="col">${headFor('results', 'اختر الصف، ثم السنة والدور والمحافظة للوصول إلى رابط النتائج الرسمي.')}<div class="stack">${tile({ href: '#/results/third', ico: 'chart', title: GRADES.third, text: text('third') })}${tile({ href: '#/results/sixth', ico: 'university', title: GRADES.sixth, text: text('sixth') })}</div><p class="notice">${icon('info')}<span>لا تعرض المنصة درجات الطلاب. الاستعلام يتم في المصدر الرسمي.</span></p></section>` };
 }
 export async function resultsGradeScreen({ grade }) {
   return {
@@ -30,10 +31,10 @@ export async function resultsGradeScreen({ grade }) {
       const say = (ico, t) => { note.innerHTML = `<p class="notice">${icon(ico)}<span>${t}</span></p>`; grid.innerHTML = ''; };
       const draw = () => {
         const y = d.archive[grade]?.[s.year], a = y?.[s.round], match = (l) => norm(l.name).includes(norm(s.q)), any = published(d, grade, s.year); $('label[for=r-year]').classList.toggle('full', !any); $('[data-find]').hidden = $('[data-rounds]').hidden = !any;
-        if (!any) { grid.innerHTML = ''; note.innerHTML = `<div class="glass panel pending">${icon('clock')}<div><h2>نتائج ${Y(s.year)} لم تُنشر بعد</h2><p>${esc(y?.message || 'لا يوجد إعلان رسمي موثق لهذه السنة.')}</p><p class="hint">أي رابط متداول قبل إعلان الوزارة غير موثوق. لا تدخل رقمك الامتحاني فيه.</p><div class="row"><a class="btn small" href="https://t.me/s/Educationiq" target="_blank" rel="noopener">${icon('news')}<span>قناة الوزارة</span></a>${prev ? `<button class="btn small" data-prev>${icon('clock')}<span>أرشيف ${Y(prev)}</span></button>` : ''}</div></div></div>`; const b = $('[data-prev]'); if (b) b.onclick = () => { s.year = prev; $('#r-year').value = prev; draw(); }; return; }
+        if (!any) { grid.innerHTML = ''; note.innerHTML = `<div class="glass panel pending">${icon('clock')}<div><h2>نتائج ${Y(s.year)} لم تُنشر بعد</h2><p>${esc(y?.message || 'لا يوجد إعلان رسمي موثق لهذه السنة.')}</p><p class="hint">أي رابط متداول قبل إعلان الوزارة غير موثوق. لا تدخل رقمك الامتحاني فيه.</p><div class="row"><a class="btn small" href="${tgBlocked() ? MINISTRY.wa : MINISTRY.tg}" target="_blank" rel="noopener">${icon('news')}<span>قناة الوزارة</span></a>${prev ? `<button class="btn small" data-prev>${icon('clock')}<span>أرشيف ${Y(prev)}</span></button>` : ''}</div></div></div>`; const b = $('[data-prev]'); if (b) b.onclick = () => { s.year = prev; $('#r-year').value = prev; draw(); }; return; }
         if (!a) { say('info', 'لا تتوفر روابط موثقة لهذا الدور. تظهر عند توفر إعلان رسمي.'); return; }
         if (a.expired) { say('info', 'حُذفت ملفات هذا الأرشيف من مصدرها، فلم تعد روابطها تعمل. راجع مديرية التربية في محافظتك.'); return; }
-        note.innerHTML = `<p class="notice ok">${icon('seal')}<span>${esc(a.note)} <a href="${safeUrl(a.source)}" target="_blank" rel="noopener">مصدر الإعلان</a></span></p>`; const bag = d.baghdad.map((b) => ({ ...b, name: `بغداد — ${b.name}` }));
+        note.innerHTML = `<p class="notice ok">${icon('seal')}<span>${esc(a.note)} <a href="${safeUrl(a.source)}" target="_blank" rel="noopener">مصدر الإعلان</a></span></p>${/\/\/t\.me\//.test(a.url || Object.values(a.links || {}).join()) ? tgNote('روابط هذا الأرشيف ملفات على تيليجرام، وهو محجوب في العراق حالياً. إذا لم تفتح، راجع مدرستك أو مديرية التربية.') : ''}`; const bag = d.baghdad.map((b) => ({ ...b, name: `بغداد — ${b.name}` }));
         const list = a.type === 'districts' ? [...d.locations, ...bag].map((l) => [l, a.links[l.id], 'أرشيف المديرية']) : [...d.locations, { id: 'baghdad', name: 'بغداد' }].map((l) => [l, a.url, a.type === 'central' ? (/najah\.iq/.test(a.url) ? 'منصة نجاح — حدد محافظتك' : 'الرابط الرسمي — حدد محافظتك') : 'ملفات تيليجرام']);
         const f = list.filter(([l]) => match(l)); grid.innerHTML = f.length ? f.map((x) => loc(...x)).join('') : empty('search', 'لا توجد محافظة بهذا الاسم', 'تحقق من الكتابة.');
       };

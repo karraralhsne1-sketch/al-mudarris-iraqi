@@ -1,8 +1,41 @@
 {
   "channel": "@Educationiq",
   "channel_url": "https://t.me/Educationiq",
-  "fetched_at": "2026-12-30T01:06:04+00:00",
+  "fetched_at": "2026-12-31T00:44:18+00:00",
   "items": [
+    {
+      "id": "shafaq-f232fceb98",
+      "title": "كركوك ونينوى والأنبار تعطل دوام المدارس ليوم غد الخميس (تحديث)",
+      "text": "كركوك ونينوى والأنبار تعطل دوام المدارس ليوم غد الخميس (تحديث)",
+      "excerpt": "",
+      "published_at": "2026-12-30T19:44:58+00:00",
+      "url": "https://shafaq.com/ar/%D9%85%D8%AC%D8%AA%D9%80%D9%85%D8%B9/%D9%83%D8%B1%D9%83%D9%88%D9%83-%D9%88%D9%86%D9%8A%D9%86%D9%88%D9%89-%D8%AA%D8%B9%D8%B7%D9%84%D8%A7%D9%86-%D8%AF%D9%88%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D9%84%D9%8A%D9%88%D9%85-%D8%BA%D8%AF-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3",
+      "image": null,
+      "source": "شفق نيوز",
+      "kind": "press"
+    },
+    {
+      "id": "bt-b6760af0de",
+      "title": "صلاح الدين تعطل الدوام في المدارس وتقلصه 50% في الدوائر الحكومية",
+      "text": "أعلن محافظ صلاح الدين، هيثم الزهوان، اليوم الأربعاء (30 كانون الأول 2026)، تعطيل الدوام الرسمي في جميع مدارس المحافظة يوم غد الخميس الموافق 31 كانون الأول 2026. وذكر قسم الإعلام والاتصال الحكومي في المحافظة، في بيان تلقته \"بغداد اليوم\"، أن المحافظ وجّه أيضاً بتقليص نسبة…",
+      "excerpt": "أعلن محافظ صلاح الدين، هيثم الزهوان، اليوم الأربعاء (30 كانون الأول 2026)، تعطيل الدوام الرسمي في جميع مدارس المحافظة يوم غد الخميس الموافق 31 كانون الأول 2026. وذكر قسم الإعلام والاتصال الحكومي في المحافظة، في بيان تلقته \"بغداد اليوم\"، أن المحافظ وجّه أيضاً بتقليص نسبة…",
+      "published_at": "2026-12-30T14:43:49+00:00",
+      "url": "https://baghdadtoday.news/308480-50.html",
+      "image": null,
+      "source": "بغداد اليوم",
+      "kind": "press"
+    },
+    {
+      "id": "shafaq-fcf4631a8d",
+      "title": "التعليم العالي تصادق على إلغاء \"نظام بولونيا\" وتقرّ ترتيبات جديدة للطلبة",
+      "text": "التعليم العالي تصادق على إلغاء \"نظام بولونيا\" وتقرّ ترتيبات جديدة للطلبة",
+      "excerpt": "",
+      "published_at": "2026-12-30T14:38:32+00:00",
+      "url": "https://shafaq.com/ar/%D9%85%D8%AC%D8%AA%D9%80%D9%85%D8%B9/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D8%AA%D8%B5%D8%A7%D8%AF%D9%82-%D8%B9%D9%84%D9%89-%D9%84%D8%BA%D8%A7-%D9%86%D8%B8%D8%A7%D9%85-%D8%A8%D9%88%D9%84%D9%88%D9%86%D9%8A%D8%A7-%D9%88%D8%AA%D9%82%D8%B1-%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D9%84%D8%B7%D9%84%D8%A8%D8%A9",
+      "image": null,
+      "source": "شفق نيوز",
+      "kind": "press"
+    },
     {
       "id": "35735",
       "title": "التربية تطور كفاءة تحليل الاختبارات الوطنية.",
@@ -11,7 +44,8 @@
       "published_at": "2026-11-16T11:01:27+00:00",
       "url": "https://t.me/Educationiq/35735",
       "image": null,
-      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq"
+      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq",
+      "kind": "official"
     },
     {
       "id": "35716",
@@ -20,8 +54,9 @@
       "excerpt": "بتمويل من وزارة التخطيط.. التربية تفتتح بنايتين مدرسيتين جديدتين في قضاء الموفقية افتتحت وزارة التربية، اليوم، بنايتين مدرسيتين جديدتين في قضاء الموفقية غرب الكوت، بتمويل من وزارة التخطيط وإشراف شعبة الأبنية المدرسية، بحضور محافظ واسط علي حسن سليمون، وعضو مجلس النواب طالب البيضاني، والمدير العام الدكتور أحمد شهاب العتابي، والمدير…",
       "published_at": "2026-11-16T09:00:36+00:00",
       "url": "https://t.me/Educationiq/35716",
-      "image": "https://cdn4.telesco.pe/file/PK_fMsllO0m2jizBcKwJhG8lQJFvS6ZHaSqtfEez3FPtvLgejf9yIQGsKTJYE4RkCN7v2sf4FoIau7Bmr7xzsmEG3oVRYbZ3KlhUAytL-hu8utdkRWvFdCMGNcBY6BwOXAyewtJYX_daSQJTlwdHVOQ8jUyB8tl9qsdsdsdvPS6eW9kt7WXg7VnJIDXiettbqdSynI9zujnSmeISPQ1ut0hPt58bzNanjKQz0CSc5tR-F_cCKlDkgouuqegDy2EMpXYNunVDba0PuteUAR2-wIgRzxoCFyJIvratV-ss0Y9O6KQ3oNUOnVcKp9hN8Qle8i_vIXXwVltxcvj3PqgnUQ.jpg",
-      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq"
+      "image": "https://cdn4.telesco.pe/file/h-16U5mgcoYJkZ7SGV1Q4CuzVjhzfWnoQSbUubf18Rx-3FbQexyG9qMyCEHohWirJMcE8SO0bJ_iJAwm3EN9wSu7aeNeJ-raByIBN8OxxBP4swx0m7wyrRGM2V2HfA5d1U-pNuSUUxNyMUJPeRHeOeGPUT-PoiXcahDQeo89_wp2PKvLfTsdevpOZvkQxLSf9vjA3_ydQvjDrkDjjfMfgU-jPQBrTlQ7-vxUHmohV_DQGqzLVwhVG-uMdETaVOMjxzHouGq1pDKY5G4hBGUFWBrzPiYZtJ1SM8iHU9yCmqPpzBTz-7RtN7634eX-OtL4AEL9gIH_ITUChWa_FYn_cA.jpg",
+      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq",
+      "kind": "official"
     },
     {
       "id": "35708",
@@ -30,8 +65,9 @@
       "excerpt": "اللامي يتفقد ديوان تربية صلاح الدين والمراكز الامتحانية في تكريت تفقد وكيل وزارة التربية للشؤون الفنية،رئيس اللجنة الدائمة للامتحانات حسين صبري اللامي، ديوان تربية صلاح الدين،اليوم، وكان في استقباله المدير العام أحمد سامي طاهر، حيث شملت جولته الأقسام والشعب الإدارية والفنية، للاطلاع على طبيعة العمل ومستوى الأداء، وتشخيص الاحتياجات…",
       "published_at": "2026-11-16T08:00:57+00:00",
       "url": "https://t.me/Educationiq/35708",
-      "image": "https://cdn4.telesco.pe/file/IqQZF5XuK-5mJTh73b8fB9nzfrm87JGAyg4oHavkyODbhJ7xXkT67KEBwAE7Q2jHTIFbj5M_8Nm0qVVmURQtlfb91o1PwfQksY30tBUnZtuTGb7033tkJI8_dE8LbBKj55XggXglCOekFQ8nbtSd4fefXIN6mkgNpgeqtNlrCDHS-dRTrMf0VSTwQFU51Mjw9FlBuipj_Wo693WpYRQvukz4zLJLAlCyZJHA709x7-utaeH1J-cEefhL_Qy7O0kbNYS8HehutUovsNwonB6k7xhNlmXsWX_pbahoITmP4g4GI8Em6eo-lII80MiC9qMJi3vhQp6292O3Pa8wvF72oA.jpg",
-      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq"
+      "image": "https://cdn4.telesco.pe/file/AIAdVJFQQGUNdn75cYbzV47r5XcsQEORUfTX1TWjfD8EZESWTJoIbep5h_Km1OimiAWJ2Tm5_ZuCZImTgQGHNmCZ6PTwdwZk9ClOwpeKFjir46Ltka_jJpf-Ve_j202eIw5ktsNnuEWhpWreD-1y9TmsOlUGQnROr16njStMkZF2NzJDbNkoBdpV_Y3hzDpur6DqPsQH-l-iG1iQd9PB0ZXNyMoTnTYQ_0LWl-UfeOF-kDRC0eP_tWHAbrxspCPlEYQYhjb0h5YmIDex2wPVjndbiE7RXllvuZ_vYz1BuTmN55f4nCNew2_7fPv-4mLBuSnFPJTUAqDD-Bzbr7ksyA.jpg",
+      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq",
+      "kind": "official"
     },
     {
       "id": "35700",
@@ -40,8 +76,9 @@
       "excerpt": "بشراكة التربية ومنظمة \"حلم\".... حملة \"ممكن\" تواصل تحويل الحدائق المدرسية إلى مساحات خضراء تتسع مبادرة \"ممكن\" البيئية، التي أطلقتها وزارة التربية بالتعاون مع منظمة \"حلم\" للتنمية المستدامة، برئاسة الدكتورة نوار عاصم، لتصل إلى مدارس المديرية العامة لتربية الكرخ الأولى، ضمن جهود تطوير الحدائق المدرسية وترسيخ ثقافة التشجير والعمل التطوعي.…",
       "published_at": "2026-11-16T07:00:03+00:00",
       "url": "https://t.me/Educationiq/35700",
-      "image": "https://cdn4.telesco.pe/file/lGlITwmjwb8cHSlIqP43d1-DoSv4GszuVBcdTUQTKdfmOPOyL4iw7mc7iW-iVc_Qkzg4isJq8tK2EKvN3dOv7LWcj8E9VStOiDxvGQdJUkrJMj8CVplpXbpWa5uAeXWd3yNUrWVurmlYzjSM1Bdxob2i_aHiFjm8xEeY5MBetcfxy8zB46LqspU03sGDfERXDPTNzSRf9uHRvUqKd5D00vLy5DXcGOo2dizRlAUNYNi7QiUvJN-9u4qPYvamGT5wtGpm7dscqcv7iu7_vTMz5lkL2shIiT6XW-mAJHALCTqCyMijOKoEW3aypovwS3njM-XD-YwfY8bK0wTQtN3tow.jpg",
-      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq"
+      "image": "https://cdn4.telesco.pe/file/jWpYhQupZRSwumMjj76b0SiEyVE3rOzNu5lOjoU3DBPUW5J7dfCT4YGNG4VoHA90pOmPfKkgYgIy15PRrQAmCRv3YCSuC3Cg_cGRuBGSNY7P3BL1_8Cou1VjiVh4jd0_UjWDzBYdlZ2q293r8-JtvSpvZAUAJXiyohuSgS9euG4978PJoFmSE3gLt-loLlYOlBoPR68iqqQmrj9TQNOLsunyw5KHPKQmuOnQN5UK9mDMx5bjpTtBFW_nUAwQDtgQq7RzzUlADEiDt8klDrDHzROZEkycfd5qitAyWshfO0tl7_ztM-RZ01C0QvOf0vAtFF_16C-k1U_ZehsvX99RhA.jpg",
+      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq",
+      "kind": "official"
     },
     {
       "id": "35699",
@@ -50,8 +87,9 @@
       "excerpt": "بين سطور الكتاب تنمو المعرفة، وبالمتابعة والاهتمام تمضي خطوات التعلم بثقة. #القادم_نجاح ••••• المكتب الاعلامي لوزير التربية 16-تشرين الثاني-2026",
       "published_at": "2026-11-16T05:30:02+00:00",
       "url": "https://t.me/Educationiq/35699",
-      "image": "https://cdn4.telesco.pe/file/eIhYOHAq50leVh3hEi4VimMDX26h6sPuAfskcU_W14uzsi6cU5eBElUnfp7rsEBqaVHYNBH2pBiiGAcMVGr36VZyP2cZz73bALUbmMgnHXlSR5HZUt-0Oth_MYa14pqsuOyx5krp7-gppGbaNB2-c_Bqv-RXsC4ucImtXrgrPPPiOTVgHyQoOnzLlFPvoqPAuB7hB6OaieiZPsiH8X5IJhwedsQbkqHn5voMxd_ZbzWyE0eNif86TySNlgnPRmQ1FHos3LD4IvBjtfWt6WWAM5sag5D5-NnRU1ZMZKF9FBx2eGn0f7FdgtcdiEOfK1anb3nIRxWBrFE-0T9aYa2o3w.jpg",
-      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq"
+      "image": "https://cdn4.telesco.pe/file/Osd1aRvwt1zJtOnLowMvI0Zcy_KyxEwFI1DXdCmNUPSevPY_BCQLPShNMgCXOpg57NpKBLGrmSeteWADIDY9tfad1jD0omAgrMlegvPsssi3SpA2LGzw6nH_H87DNSdwSS0qy5yNjOjw_Fpot6ZZRU0TJBa8tVAyLDHDRqbj3Bps8XF_TBl9tfCjfWuIf2j-CdFCtgSh2muqJlLrJ4J1N63JksYc_UbOa7SiWQ7bjbFcl3EjADQTKUAlHGqpYLQSWfjULbyvn-eOStqM8tWMyb9MXD2k7p6ypsPc5bB5DMK1-vWmxrf3sag4KKvB1ZHzzoFUKKw4sk4NP_YLufHv6w.jpg",
+      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq",
+      "kind": "official"
     },
     {
       "id": "35689",
@@ -60,8 +98,9 @@
       "excerpt": "زهرات واسط يتقدمن الصفوف.. التربية تصقل مهارات القيادة والإبداع الكشفي لدى تلميذاتها تمنح وزارة التربية تلميذاتها مساحة مبكرة لاكتشاف قدراتهن وممارسة القيادة، عبر برامج كشفية تجمع التدريب والإبداع والعمل الجماعي، حيث أقامت المديرية العامة لتربية واسط دورة لرؤساء السداسيات وعرفاء الطلائع ومساعديهم، خصصت برنامجها لمرحلة الزهرات في…",
       "published_at": "2026-11-15T18:00:01+00:00",
       "url": "https://t.me/Educationiq/35689",
-      "image": "https://cdn4.telesco.pe/file/NDYhge7GXQr5YxBF5SnkJms2Rsuep3dvvxFdXNzzD0egHuEzAAafVoKLtq7T2fOrAVmlINh3o4IQ6I7q6B3AYOM3rMHrqYNm8sZfcUPwJT7xnl3ZdeU7Lv9OhrX1oeUSTdM0FOczO3n3-_v8iaOSB0L1ibT23V4bPhiTtQ7JkFx_rmE2JZXEUk0WAeaaOxiCUuFd0HT-Uw3rW52OwoqJ2k0MV9zQQdqhJJqNIAlOihaJnTgW9mrSFTrw2Ze4abbIUFU-FaYiAv7UGMVNJh5BjAmjDyallQsgW59NkSP0xF2QIEaKKMnJrJ0ItdItMcKGW8dxvGRJmkmsIBHGsjyvuw.jpg",
-      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq"
+      "image": "https://cdn4.telesco.pe/file/loYrm0_xY1qZKMCMQbYpLwFjrJFkk8Z5LSxorKYnby1iUVycJvmdgj7b1b3FYNp3rC8hI3zER-YPfj2fH4drDh3c3PNGsTwmMVt30Sqz01b2uUGUbOiOm6MUI_0AAkLh90BoIOa25a_R8negLQuhhj8xADWSnUjVJUk-ZAmWc9OZTpbY4rQgGUTEmFlniwVE3qwR4_pO8ABTPgCuplgPgHgo-kznUJOXXKqB2JH3KMBBZysADQ5X56WQsbYY5Ybew8zC2bxXhwP2QYBYi--E2Jet-WeBkcDrnjZRPPmxbTvkje_Su1w5525i2d9-OwL5aIrSGqv61qVFbk2PFHRjrg.jpg",
+      "source": "وزارة التربية العراقية — القناة الرسمية @Educationiq",
+      "kind": "official"
     }
   ],
   "status": "ok"

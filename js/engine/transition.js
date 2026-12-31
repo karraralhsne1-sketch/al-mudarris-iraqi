@@ -18,6 +18,8 @@ export class TransitionEngine {
       const screenP = route.load().catch((e) => { console.error(e); return { title: 'شد حيلك', html: `<section class="col"><div class="empty"><b>تعذر فتح هذه الصفحة</b><p>تحقق من الاتصال ثم حدّث الصفحة.</p><a class="btn" href="#/">الرئيسية</a></div></section>` }; });
       if (first) { const s = await screenP; await this.mount(s, route); return; }
       const ix = (r) => STATIONS.findIndex((x) => x.id === r?.nav), dir = Math.sign(ix(route) - ix(prev)) || 1; // التقدم نحو اليسار
+      // أقسام الصفحة الواحدة (مساحة الطالب، لوحة الإدارة) تتبدل فوراً بلا رحلة كاميرا
+      if (prev?.shell && prev.shell === route.shell) { const s = await screenP; if (!this.reduced) await gsap.to(this.view, { opacity: 0, duration: 0.12 }); window.scrollTo(0, 0); await this.mount(s, route, 0); return; }
       this.onStart?.(route, prev);
       if (!this.reduced) await gsap.to(this.view, { x: dir * 70, opacity: 0, duration: 0.28, ease: 'power2.in' });
       this.view.innerHTML = ''; window.scrollTo(0, 0); this.setState('travelling');
@@ -34,9 +36,9 @@ export class TransitionEngine {
     const v = this.view; v.innerHTML = screen.html; document.title = screen.title.includes('شد حيلك') ? screen.title : `${screen.title} | شد حيلك`;
     this.onArrive?.(route); const ready = Promise.resolve(screen.mount?.(v)).catch((e) => console.error(e));
     if (this.reduced) { gsap.set(v, { x: 0, opacity: 1 }); } else {
-      const parts = [...v.querySelectorAll('.head, .home-copy > *, .gate, .stage, .col > :not(.head)')].slice(0, 14);
+      const parts = [...v.querySelectorAll('.head, .home-copy > *, .gate, .stage, .col > :not(.head), .space-body > *')].slice(0, 14);
       gsap.set(v, { x: 0, opacity: 1 });
-      await gsap.fromTo(parts, { x: -dir * 46, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.045, clearProps: 'transform,opacity' });
+      await gsap.fromTo(parts, { x: -dir * 46, y: dir ? 0 : 14, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: dir ? 0.6 : 0.36, ease: 'power3.out', stagger: dir ? 0.045 : 0.03, clearProps: 'transform,opacity' });
     }
     if (this.moved) v.querySelector('h1')?.focus({ preventScroll: true }); this.moved = true; await Promise.race([ready, new Promise((r) => setTimeout(r, 50))]);
   }

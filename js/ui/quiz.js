@@ -1,9 +1,9 @@
 import { getBot } from '../data/store.js';
-import { FULL, LEVELS, SHORT, compose, findQuestion, loadBank } from '../data/bank.js';
+import { LEVELS, compose, findQuestion, loadBank, sizes } from '../data/bank.js';
 import { esc, getCatalog, gradeName, local } from '../data/store.js';
 import { TAGS, finishTest, getRun, mastery, me, record, setRun, visit, wrongOf } from '../data/student.js';
 import { icon } from './icons.js';
-import { backLink, copy, failed, head, segmented, toast } from './parts.js';
+import { backLink, copy, failed, head, segmented, toast, tgNote } from './parts.js';
 import { play } from './sound.js';
 
 const NAMES = { short: 'اختبار قصير', full: 'اختبار شامل', unit: 'اختبار محور', errors: 'إعادة الأخطاء' };
@@ -47,7 +47,7 @@ function setup(box, ctx) {
   const wrong = Object.keys(wrongOf(gid, subject)).filter((id) => findQuestion(bank, id)).length, open = run && run.i < run.ids.length;
   box.innerHTML = `${head(esc(sub.name), esc(gradeName(grade)))}
     ${open ? `<a class="glass tile accent" href="${base}/run"><span class="badge">${icon('play')}</span><span class="tile-text"><b>أكمل من حيث توقفت</b><small>${NAMES[run.mode]} · السؤال ${run.i + 1} من ${run.ids.length}</small></span><span class="go">${icon('arrow')}</span></a>` : ''}
-    <div class="glass panel stack"><div class="modes" role="radiogroup" aria-label="نوع الاختبار">${[['short', 'clock', `${SHORT} أسئلة`], ['full', 'trophy', `حتى ${FULL} سؤالاً`], ['unit', 'target', 'محور واحد'], ['errors', 'refresh', wrong ? `${wrong} محفوظة` : 'لا أخطاء بعد']].map(([k, ic, t]) => `<button type="button" role="radio" class="mode" data-mode="${k}" ${k === 'errors' && !wrong ? 'disabled' : ''}>${icon(ic)}<b>${NAMES[k]}</b><small>${t}</small></button>`).join('')}</div>
+    <div class="glass panel stack"><div class="modes" role="radiogroup" aria-label="نوع الاختبار">${[['short', 'clock', `${sizes().short} ${sizes().short > 10 ? 'سؤالاً' : 'أسئلة'}`], ['full', 'trophy', `حتى ${sizes().full} سؤالاً`], ['unit', 'target', 'محور واحد'], ['errors', 'refresh', wrong ? `${wrong} محفوظة` : 'لا أخطاء بعد']].map(([k, ic, t]) => `<button type="button" role="radio" class="mode" data-mode="${k}" ${k === 'errors' && !wrong ? 'disabled' : ''}>${icon(ic)}<b>${NAMES[k]}</b><small>${t}</small></button>`).join('')}</div>
       <div data-lv><span class="lab">المستوى</span>${segmented('المستوى', [['0', 'متدرج'], ['1', LEVELS[1]], ['2', LEVELS[2]], ['3', LEVELS[3]]], '0')}</div>
       <div class="units" role="radiogroup" aria-label="المحور">${bank.units.map((u) => { const m = mastery(gid, subject, u.id); return `<button type="button" role="radio" class="unit" data-unit="${esc(u.id)}"><span><b dir="auto">${esc(u.name)}</b><small>${m.pct === null ? TAGS[m.tag] : `${TAGS[m.tag]}${m.tag === 'few' ? '' : ` · ${m.pct}٪`}`}</small></span>${meter(m.tag === 'few' ? null : m.pct, m.tag)}</button>`; }).join('')}</div>
       <button class="btn primary wide" data-start><span>ابدأ الاختبار</span>${icon('arrow')}</button></div>
@@ -81,7 +81,7 @@ function runner(box, ctx) {
     box.innerHTML = `<div class="score"><div class="ring" style="--p:${pct}"><b>${pct}٪</b></div><div><p class="eyebrow">${NAMES[run.mode]}</p><h1 tabindex="-1">${run.score} من ${total}</h1><p class="lead">${pct >= 85 ? 'عفية عليك! مستوى قوي.' : pct >= 60 ? 'زين! راجع أخطاءك وترتفع أكثر.' : 'بداية طبيعية. راجع الشرح وأعد الأخطاء.'}</p></div></div>
       <div class="stack">${[...per].map(([u, [r, n]]) => `<div class="unit flat"><span><b dir="auto">${esc(name(u))}</b><small>${r} من ${n}</small></span>${meter(Math.round((r / n) * 100), r / n >= 0.75 ? 'strong' : r / n >= 0.5 ? 'mid' : 'weak')}</div>`).join('')}</div>
       <div class="row">${left ? `<button class="btn primary" data-err>${icon('refresh')}<span>إعادة الأخطاء فقط (${left})</span></button>` : ''}${weak.length ? `<button class="btn ${left ? '' : 'primary'}" data-weak>${icon('target')}<span>تدرّب على أضعف محور</span></button>` : ''}<a class="btn" href="${base}">${icon('list')}<span>اختبار آخر</span></a><a class="btn" href="#/me">${icon('user')}<span>مستواي</span></a></div>
-      <details><summary>تابع مع بوت تيليجرام</summary><p class="hint">يستلم البوت رمز نتيجتك تلقائياً عند فتحه.</p><div class="row"><a class="btn" href="${h.url}" target="_blank" rel="noopener">${icon('send')}<span>فتح البوت</span></a><button class="btn" data-copy>${icon('copy')}<span>نسخ النتيجة</span></button></div></details>`;
+      <details><summary>تابع مع بوت تيليجرام</summary><p class="hint">يستلم البوت رمز نتيجتك تلقائياً عند فتحه.</p><div class="row"><a class="btn" href="${h.url}" target="_blank" rel="noopener">${icon('send')}<span>فتح البوت</span></a><button class="btn" data-copy>${icon('copy')}<span>نسخ النتيجة</span></button></div>${tgNote()}</details>`;
     const re = (sel, o) => { const b = box.querySelector(sel); if (b) b.onclick = () => { if (start(ctx, o)) { ctx.run = getRun(gid, subject); runner(box, ctx); box.scrollIntoView({ block: 'nearest' }); } }; }; re('[data-err]', { mode: 'errors' }); re('[data-weak]', { mode: 'unit', unit: weak[0] });
     box.querySelector('[data-copy]').onclick = async () => toast((await copy(h.text)) ? 'نُسخت النتيجة' : 'تعذر النسخ');
   };

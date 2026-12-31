@@ -1,6 +1,7 @@
 import * as THREE from '../../vendor/three.bundle.min.js';
 import { M } from '../engine/materials.js';
 import { Kit, V, geo, rng, archShape } from '../engine/kit.js';
+import { textPlane } from './iraq.js';
 import { atom, closedBook, letter, molecule, openBook, pedestal, smallArch } from './props.js';
 
 // عالم مستقل لكل مادة: مجسم رئيسي + محيط خاص + لوحة إضاءة. الأصل على أرض القاعة المستديرة.
@@ -78,8 +79,8 @@ function math(g) {
   around(9, 9.5, -ARC, ARC, (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry); base.add('glass', geo.box(2.7, 6.6, 0.06, 0.02), [x, 3.6, z], [0, ry, 0]); for (let i = 0; i < 6; i++) { base.add('lavender', geo.slab(2.7, 0.022, 0.03), [x, 0.7 + i * 1.15, z], [0, ry, 0]); const u = -1.35 + i * 0.54; base.add('lavender', geo.slab(0.022, 6.6, 0.03), [x + u * c, 3.6, z - u * s], [0, ry, 0]); } });
   g.add(base.build());
   // سطح z = f(x,y)
-  const S = 44, pg = new THREE.PlaneGeometry(6.4, 4.6, S, S); pg.rotateX(-Math.PI / 2); const mat = new THREE.MeshPhysicalMaterial({ color: 0x8a5cf0, roughness: 0.25, metalness: 0.35, side: THREE.DoubleSide, transparent: true, opacity: 0.88 }); const surf = new THREE.Mesh(pg, mat); surf.position.set(0, 2.2, 0.1); surf.castShadow = true; g.add(surf);
-  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.PlaneGeometry(1, 1)), new THREE.LineBasicMaterial({ color: 0xe9dcff, transparent: true, opacity: 0.55 })); const lines = [], L = 15;
+  const S = 44, pg = new THREE.PlaneGeometry(6.4, 4.6, S, S); pg.rotateX(-Math.PI / 2); const mat = new THREE.MeshPhysicalMaterial({ color: 0xa05cf0, roughness: 0.25, metalness: 0.35, side: THREE.DoubleSide, transparent: true, opacity: 0.88 }); const surf = new THREE.Mesh(pg, mat); surf.position.set(0, 2.2, 0.1); surf.castShadow = true; g.add(surf);
+  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.PlaneGeometry(1, 1)), new THREE.LineBasicMaterial({ color: 0xeedcff, transparent: true, opacity: 0.55 })); const lines = [], L = 15;
   for (let i = 0; i < L; i++) for (let j = 0; j < S; j++) { lines.push([i / (L - 1), j / S, i / (L - 1), (j + 1) / S], [j / S, i / (L - 1), (j + 1) / S, i / (L - 1)]); }
   const lp = new Float32Array(lines.length * 6); wire.geometry.dispose(); wire.geometry = new THREE.BufferGeometry(); wire.geometry.setAttribute('position', new THREE.BufferAttribute(lp, 3)); wire.position.copy(surf.position); wire.frustumCulled = false; g.add(wire);
   const F = (x, z, t) => 1.0 * Math.sin(x * 1.1 + t * 0.7) * Math.cos(z * 1.2) + 0.12 * x * x * 0.5 - 0.3;
@@ -107,14 +108,18 @@ function arabic(g) {
   const L = [['ض', 'trim', 2.1], ['ع', 'royal', 1.8], ['ن', 'violet', 1.8], ['ب', 'chrome', 1.6]].map(([c, m, s], i) => { const q = new Kit(); letter(q, c, m, [0, 0, 0], s, [0, 0, 0], 0.16); const o = q.build(); o.userData = { a: i * 1.57 }; g.add(o); return o; });
   return (t) => { b.position.y = 1.9 + Math.sin(t * 0.8) * 0.04; L.forEach((o, i) => { const a = o.userData.a + Math.sin(t * 0.25) * 0.3; o.position.set([0, -2.5, 2.4, 0.2][i], [4.8, 4, 4.1, 6.4][i] + Math.sin(t * 0.8 + i) * 0.12, [0.3, 0, 0, -1.6][i]); o.rotation.y = Math.sin(a + t * 0.35) * 0.35; }); };
 }
+// قاعة قراءة: ألواح رخام منقوشة بمهارات اللغة، وكتب مجلدة، وحرف A منحوت كقطعة متحف.
 function english(g) {
-  const k = new Kit(); let y = 0; [['royal', 4], ['pearl', 3.7], ['midnight', 3.4]].forEach(([m, w], i) => { closedBook(k, [0, y, 0], w, 0.55, 2.7, m, 0.08 - i * 0.1); y += 0.56; });
-  // أبراج مكعبات الحروف
-  const r = rng(31), mats = ['royal', 'lavender', 'pearl', 'midnight', 'trim'], ch = ['A', 'B', 'C', 'a'];
-  around(11, 8.8, -ARC, ARC, (x, z, ry, i) => { const n = 2 + ((i * 7) % 4); for (let j = 0; j < n; j++) { const m = mats[(r() * 5) | 0], tw = ry + (r() - 0.5) * 0.3; k.add(m, geo.box(1.35, 1.35, 1.35, 0.12), [x, 0.68 + j * 1.37, z], [0, tw, 0]); letter(k, ch[(i + j) % 4], m === 'trim' || m === 'pearl' || m === 'lavender' ? 'royal' : 'trim', [x + Math.sin(tw) * 0.68, 0.68 + j * 1.37, z + Math.cos(tw) * 0.68], 1.05, [0, tw, 0], 0.08); } });
-  k.add('midnight', geo.cyl(0.05, 0.05, 2.6, 16), [3.9, 1.3, 1.6], [0, 0, -0.35]).add('trim', geo.cone(0.07, 0.3, 16), [3.42, -0.0, 1.6], [0, 0, Math.PI - 0.35]); g.add(k.build());
-  const L = [['A', 'trim', 2.6], ['B', 'violet', 2.2], ['C', 'chrome', 2.2]].map(([c, m, s], i) => { const q = new Kit(); letter(q, c, m, [0, 0, 0], s, [0, 0, 0], 0.22); const o = q.build(); g.add(o); return o; });
-  return (t) => L.forEach((o, i) => { o.position.set([0, 2.2, -2.2][i], [3.1, 4.3, 4.4][i] + Math.sin(t * 0.8 + i * 1.4) * 0.12, [0.4, -0.4, -0.4][i]); o.rotation.y = Math.sin(t * 0.4 + i) * 0.4; });
+  const k = new Kit(); pedestal(k, 0, 0, 2.5, 0.5); let y = 0.5; [['royal', 3.5], ['pearl', 3.2], ['midnight', 2.9]].forEach(([m, w], i) => { closedBook(k, [0, y, 0], w, 0.42, 2.3, m, 0.1 - i * 0.1); y += 0.43; });
+  const words = ['Speaking', 'Reading', 'Grammar', 'Literature', 'Vocabulary', 'Writing', 'Listening'], spines = ['royal', 'midnight', 'violet', 'pearl', 'royal'];
+  around(7, 9, -ARC, ARC, (x, z, ry, i) => {
+    const s = Math.sin(ry), c = Math.cos(ry), at = (u, v, w) => [x + u * c + w * s, v, z - u * s + w * c]; k.add('stoneDark', geo.box(3.1, 0.5, 1.5, 0.05), at(0, 0.25, 0), [0, ry, 0]).add('trim', geo.box(2.72, 5.9, 0.3, 0.03), at(0, 3.45, -0.06), [0, ry, 0]).add('stone', geo.box(2.6, 5.78, 0.42, 0.04), at(0, 3.45, 0), [0, ry, 0]).add('trim', geo.box(1.5, 0.025, 0.02, 0.005), at(0, 3.75, 0.23), [0, ry, 0]);
+    for (let j = 0; j < 5; j++) k.add(spines[(i + j) % 5], geo.box(0.34, 1.05 + ((i * 3 + j) % 3) * 0.12, 0.8, 0.03), at(-0.8 + j * 0.4, 1.05 + ((i * 3 + j) % 3) * 0.06, 0.62), [0, ry, 0]).add('trim', geo.box(0.345, 0.03, 0.81, 0.005), at(-0.8 + j * 0.4, 1.32, 0.62), [0, ry, 0]);
+    const p = textPlane(2.4, 1.5, (q, W, H) => { q.direction = 'ltr'; q.fillStyle = '#f3ecff'; q.font = '600 0.44px Georgia, "Times New Roman", serif'; q.fillText(words[i], W / 2, H * 0.36, W * 0.94); q.fillStyle = '#c3aef0'; q.font = '400 0.2px Georgia, "Times New Roman", serif'; q.fillText('English Language', W / 2, H * 0.76, W * 0.9); }, { px: 170 }); p.position.set(...at(0, 4.05, 0.235)); p.rotation.y = ry; g.add(p);
+  });
+  k.add('midnight', geo.cyl(0.055, 0.07, 2.7, 20), [3.5, 1.36, 1.3], [0, 0, -0.3]).add('trim', geo.cyl(0.074, 0.074, 0.12, 20), [3.5, 1.36, 1.3], [0, 0, -0.3]).add('trim', geo.cone(0.06, 0.34, 16), [3.07, -0.05, 1.3], [0, 0, Math.PI - 0.3]); g.add(k.build());
+  const q = new Kit(); letter(q, 'A', 'pearl', [0, 0, 0], 3, [0, 0, 0], 0.42); letter(q, 'A', 'trim', [0, 0, -0.06], 3.06, [0, 0, 0], 0.3); const o = q.build(); g.add(o);
+  return (t) => { o.position.set(0, 3.65 + Math.sin(t * 0.6) * 0.08, 0.1); o.rotation.y = Math.sin(t * 0.3) * 0.45; };
 }
 
 function star8(R, r) { const s = new THREE.Shape(); for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8 + Math.PI / 8, q = i % 2 ? r : R; i ? s.lineTo(Math.cos(a) * q, Math.sin(a) * q) : s.moveTo(Math.cos(a) * q, Math.sin(a) * q); } s.closePath(); return s; }
@@ -183,7 +188,7 @@ function computer(g) {
   around(13, 9, -ARC, ARC, (x, z, ry, i) => { const H = 4 + ((i * 3) % 4) * 1.1, c = Math.cos(ry), s = Math.sin(ry); k.add('midnight', geo.box(1.7, H, 1.1, 0.06), [x, H / 2, z], [0, ry, 0]); for (let j = 0; j < H * 2 - 1; j++) k.add(j % 3 === 0 ? 'glowWhite' : j % 3 === 1 ? 'glowViolet' : 'lavender', geo.slab(0.5 + r() * 0.85, 0.05, 0.03), [x + 0.57 * s, 0.6 + j * 0.48, z + 0.57 * c], [0, ry, 0]); });
   g.add(k.build());
   const n = new THREE.InstancedMesh(geo.sphere(0.07, 12), M.glowWhite, traces.length * 2), d = new THREE.Object3D(); n.frustumCulled = false; g.add(n);
-  const cube = new THREE.InstancedMesh(geo.box(0.5, 0.5, 0.5, 0.06), new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.6 }), 27); const c = new THREE.Color(); for (let i = 0; i < 27; i++) cube.setColorAt(i, c.set([0x5b2bb0, 0xe6d4ff, 0xc9b2f2][(i * 7) % 3])); cube.castShadow = true; cube.frustumCulled = false; cube.position.y = 3.6; g.add(cube);
+  const cube = new THREE.InstancedMesh(geo.box(0.5, 0.5, 0.5, 0.06), new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.6 }), 27); const c = new THREE.Color(); for (let i = 0; i < 27; i++) cube.setColorAt(i, c.set([0x6f2bb0, 0xe6d4ff, 0xd3b2f2][(i * 7) % 3])); cube.castShadow = true; cube.frustumCulled = false; cube.position.y = 3.6; g.add(cube);
   return (t) => { traces.forEach((q, i) => { for (let j = 0; j < 2; j++) { d.position.copy(q.getPoint((t * 0.35 + i * 0.13 + j * 0.5) % 1)); d.rotation.set(0, 0, 0); d.scale.setScalar(1); d.updateMatrix(); n.setMatrixAt(i * 2 + j, d.matrix); } }); n.instanceMatrix.needsUpdate = true; const e = 0.58 + (Math.sin(t * 0.9) * 0.5 + 0.5) * 0.3; for (let i = 0; i < 27; i++) { d.position.set((i % 3 - 1) * e, (((i / 3) | 0) % 3 - 1) * e, (((i / 9) | 0) - 1) * e); d.updateMatrix(); cube.setMatrixAt(i, d.matrix); } cube.instanceMatrix.needsUpdate = true; cube.rotation.set(0.5, t * 0.35, 0.3); };
 }
 
@@ -201,19 +206,19 @@ function science(g) {
 
 // bg: الأفق، key: الضوء الرئيسي، rim: ضوء الحافة، chain: لون السلسلة
 export const SUBJECT_WORLDS = {
-  physics: { build: physics, bg: 0x6a0ea8, key: 0xd9e4ff, rim: 0x5aa4ff, chain: 0x9cc4ff },
-  chemistry: { build: chemistry, bg: 0x7610b0, key: 0xf7e2ff, rim: 0xd27bff, chain: 0xe0b4ff },
-  biology: { build: biology, bg: 0x620ca0, key: 0xe6fff2, rim: 0x56e0a4, chain: 0xb8f0d4 },
-  math: { build: math, bg: 0x7c14ae, key: 0xf1ebff, rim: 0x8f7bff, chain: 0xe6d4ff },
-  arabic: { build: arabic, bg: 0x6e0ea4, key: 0xf6ecff, rim: 0xc77dff, chain: 0xeadcff },
-  english: { build: english, bg: 0x6a0ea8, key: 0xf2f0ff, rim: 0x8aa2ff, chain: 0xcdd6ff },
-  islamic: { build: islamic, bg: 0x7610b0, key: 0xf8f0ff, rim: 0xb98aff, chain: 0xeadcff },
-  history: { build: history, bg: 0x620ca0, key: 0xf3e6ff, rim: 0xb45cff, chain: 0xd9c2ff },
-  geography: { build: geography, bg: 0x7c14ae, key: 0xf6f2ff, rim: 0x5fc8d6, chain: 0xbfe6ea },
-  social: { build: social, bg: 0x6e0ea4, key: 0xf5ecff, rim: 0xbd74ff, chain: 0xe2d0ff },
-  economics: { build: economics, bg: 0x6a0ea8, key: 0xf7f0ff, rim: 0xe6d4ff, chain: 0xe6d4ff },
-  computer: { build: computer, bg: 0x7610b0, key: 0xe9e6ff, rim: 0x7a6bff, chain: 0xb4aaff },
-  science: { build: science, bg: 0x620ca0, key: 0xf8fbff, rim: 0x7fd8a8, chain: 0xd6ecd9 },
+  physics: { build: physics, bg: 0x3c1480, key: 0xd9e4ff, rim: 0x5aa4ff, chain: 0x9cc4ff },
+  chemistry: { build: chemistry, bg: 0x43188c, key: 0xf7e2ff, rim: 0xb07bff, chain: 0xd6bcf6 },
+  biology: { build: biology, bg: 0x361076, key: 0xe6fff2, rim: 0x56e0a4, chain: 0xb8f0d4 },
+  math: { build: math, bg: 0x471c90, key: 0xf4ebff, rim: 0xa37bff, chain: 0xe6d4ff },
+  arabic: { build: arabic, bg: 0x3e157e, key: 0xf6ecff, rim: 0xad80ff, chain: 0xefdcff },
+  english: { build: english, bg: 0x3c1480, key: 0xf4f0ff, rim: 0x8aa2ff, chain: 0xcdd6ff },
+  islamic: { build: islamic, bg: 0x43188c, key: 0xf8f0ff, rim: 0xb18cff, chain: 0xefdcff },
+  history: { build: history, bg: 0x361076, key: 0xf3e6ff, rim: 0xa262ff, chain: 0xe2c2ff },
+  geography: { build: geography, bg: 0x471c90, key: 0xf8f2ff, rim: 0x5fc8d6, chain: 0xbfe6ea },
+  social: { build: social, bg: 0x3e157e, key: 0xf5ecff, rim: 0xa770ff, chain: 0xe9d0ff },
+  economics: { build: economics, bg: 0x3c1480, key: 0xf7f0ff, rim: 0xe6d4ff, chain: 0xe6d4ff },
+  computer: { build: computer, bg: 0x43188c, key: 0xede6ff, rim: 0x906bff, chain: 0xc1aaff },
+  science: { build: science, bg: 0x361076, key: 0xf8fbff, rim: 0x7fd8a8, chain: 0xd6ecd9 },
 };
 
 export function buildSubjectRoom(key) {

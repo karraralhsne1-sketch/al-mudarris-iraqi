@@ -2,18 +2,18 @@ import { esc, fileUrl, getCatalog, getLibrary, gradeName, local, norm } from '..
 import { icon } from '../icons.js';
 import { empty, field, options, segmented, toast } from '../parts.js';
 import { read, save, toBase64 } from './api.js';
-import { DONE, LIB, btn, flip, gName, input, isLink, lastPick, pickers, saving, selects, uid } from './kit.js';
+import { DONE, LIB, btn, flip, gName, input, isLink, jump, lastPick, pickers, saving, selects, uid } from './kit.js';
 
 const MAX_MB = 25, EXT = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'webp'], nameOf = (f) => f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
 export async function files(body, alive) {
   const [c, base, saved] = await Promise.all([getCatalog(), getLibrary(), read(LIB)]); if (!alive()) return;
   let items = saved?.items || [], edit = null, mode = 'file', shown = 30; const types = Object.fromEntries(base.types.map((t) => [t.id, t.name])), flt = { grade: '', type: '', state: '' };
-  body.innerHTML = `<form class="glass panel stack"><h2></h2><div class="filters">${selects}${field('القسم', 'f-type', `<select id="f-type">${options(base.types.map((t) => [t.id, t.name]), 'booklets')}</select>`)}${field('السنة (اختياري)', 'f-year', input('f-year', '2026-2027'))}</div>
+  body.innerHTML = `<form class="glass panel stack"><h2></h2><div class="filters">${selects}${field('القسم', 'f-type', `<select id="f-type">${options(base.types.map((t) => [t.id, t.name]), 'booklets')}</select>`)}</div>
       ${segmented('مصدر الملف', [['file', 'رفع ملفات'], ['link', 'رابط خارجي']], 'file')}
       <label class="drop" for="f-file">${icon('upload')}<b>اختر ملفاً أو عدة ملفات</b><small>PDF أو Word أو PowerPoint أو صورة، حتى ${MAX_MB} ميغابايت للملف</small><input class="sr" type="file" id="f-file" multiple accept="${EXT.map((x) => `.${x}`).join(',')}"></label>
       <label class="field" for="f-url" hidden><span>الرابط (Google Drive يُعرض داخل الموقع)</span>${input('f-url', 'https://', 'type="url" dir="ltr"')}</label>
       <div data-one>${field('العنوان', 'f-title', input('f-title', 'مثال: ملزمة الفصل الأول', 'maxlength="140"'))}</div><div data-many class="stack" hidden></div>
-      <div class="filters">${field('الفصل أو الوحدة (اختياري)', 'f-unit', input('f-unit', 'الفصل الأول', 'maxlength="60"'))}${field('المؤلف أو المصدر (اختياري)', 'f-source', input('f-source', 'اسم الأستاذ أو الجهة', 'maxlength="120"'))}</div>
+      <details data-extra><summary>تفاصيل اختيارية</summary><div class="filters">${field('الفصل أو الوحدة', 'f-unit', input('f-unit', 'الفصل الأول', 'maxlength="60"'))}${field('السنة', 'f-year', input('f-year', '2026-2027'))}${field('المؤلف أو المصدر', 'f-source', input('f-source', 'اسم الأستاذ أو الجهة', 'maxlength="120"'))}</div></details>
       ${flip('id="f-pin"', 'تثبيت في أعلى القائمة', false)}${flip('id="f-draft"', 'حفظ كمسودة', false, 'لا يظهر للطلاب حتى تنشره')}
       <p class="feedback" role="status"></p><div class="row"><button class="btn primary" data-save>${icon('check')}<span></span></button>${btn('data-cancel hidden', 'close', 'إلغاء التعديل')}</div></form>
     <div class="row between"><h2>الملفات المضافة</h2><span class="count"></span></div>
@@ -24,7 +24,7 @@ export async function files(body, alive) {
   const picked = () => { const l = mode === 'file' ? picks() : [], multi = l.length > 1; drop.querySelector('b').textContent = multi ? `${l.length} ملفات` : l[0] ? l[0].name : edit && !isLink(edit.url) ? 'الملف الحالي محفوظ. اختر ملفاً لاستبداله' : 'اختر ملفاً أو عدة ملفات'; if (l.length === 1 && !$('#f-title').value) $('#f-title').value = nameOf(l[0]); $('[data-one]').hidden = multi; many.hidden = !multi; many.innerHTML = multi ? `<span class="lab">عناوين الملفات</span>${l.map((x, i) => `<input data-t="${i}" maxlength="140" aria-label="عنوان الملف ${i + 1}" value="${esc(nameOf(x))}">`).join('')}` : ''; };
   const reset = (i = null) => {
     edit = i; f.reset(); pickers(f, c, i || lastPick()); say(''); $('#f-type').value = i?.type || local.get('admin-pick', {}).type || 'booklets'; $('#f-file').multiple = !i;
-    if (i) { $('#f-title').value = i.title; $('#f-year').value = i.year || ''; $('#f-source').value = i.source || ''; $('#f-unit').value = i.unit || ''; $('#f-pin').checked = !!i.pin; $('#f-draft').checked = !!i.draft; if (isLink(i.url)) $('#f-url').value = i.url; }
+    if (i) { $('#f-title').value = i.title; $('#f-year').value = i.year || ''; $('#f-source').value = i.source || ''; $('#f-unit').value = i.unit || ''; $('#f-pin').checked = !!i.pin; $('#f-draft').checked = !!i.draft; if (isLink(i.url)) $('#f-url').value = i.url; $('[data-extra]').open = !!(i.year || i.source || i.unit); }
     setMode(i && isLink(i.url) ? 'link' : 'file'); f.querySelector('h2').textContent = i ? 'تعديل ملف' : 'إضافة ملفات'; $('[data-save] span').textContent = i ? 'حفظ التعديل' : 'نشر'; $('[data-cancel]').hidden = !i;
   };
   f.querySelectorAll('[data-seg]').forEach((b) => { b.onclick = () => setMode(b.dataset.seg); }); $('#f-file').onchange = picked; $('[data-cancel]').onclick = () => reset();
@@ -53,5 +53,5 @@ export async function files(body, alive) {
     const r = await saving($('[data-save]'), out, async (tell) => { for (const [n, u] of uploads.entries()) { tell(`جارٍ تجهيز الملف ${n + 1} من ${uploads.length}. لا تغلق الصفحة.`); u.base64 = await toBase64(u.file); } tell(uploads.length ? 'جارٍ الرفع. لا تغلق الصفحة.' : 'جارٍ الحفظ.'); return save({ path: LIB, uploads, remove, message: add.length > 1 ? `admin: files ${add.length}` : `admin: ${edit ? 'update' : 'add'} ${add[0].id}`, update: (d) => { const cur = d?.items || [], ids = new Set(add.map((a) => a.id)); return put(d, edit && cur.some((q) => ids.has(q.id)) ? cur.map((q) => (ids.has(q.id) ? add[0] : q)) : [...cur, ...add]); } }); });
     if (r) { items = r.items; local.set('admin-pick', { grade: g, subject: k, type }); reset(); list(); say(DONE); }
   };
-  $('#f-find').oninput = () => { shown = 30; list(); }; for (const k of ['grade', 'type', 'state']) $(`#l-${k}`).onchange = (e) => { flt[k] = e.target.value; shown = 30; list(); }; reset(); list();
+  $('#f-find').oninput = () => { shown = 30; list(); }; for (const k of ['grade', 'type', 'state']) $(`#l-${k}`).onchange = (e) => { flt[k] = e.target.value; shown = 30; list(); }; if (jump.filter) for (const k of ['grade', 'type', 'state']) if (jump.filter[k]) { flt[k] = jump.filter[k]; $(`#l-${k}`).value = flt[k]; } reset(); jump.filter = null; list();
 }

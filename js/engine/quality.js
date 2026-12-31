@@ -5,8 +5,8 @@ const TIERS = {
   high: { name: 'high', dprMax: 2, dprMin: 1, shadows: 2048, reflection: 0.6, chainLinks: 116, chainSeg: [48, 12], books: 1, dust: 240, antialias: true },
 };
 
-export function detectTier() {
-  const forced = new URLSearchParams(location.search).get('q');
+export function detectTier(want = '') {
+  const forced = new URLSearchParams(location.search).get('q') || want;
   if (TIERS[forced]) return { ...TIERS[forced] };
   const cores = navigator.hardwareConcurrency || 4;
   const memory = navigator.deviceMemory || 4;

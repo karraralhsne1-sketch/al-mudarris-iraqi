@@ -3,7 +3,7 @@ import { LEVELS, bankIndex, qid } from '../../data/bank.js';
 import { icon } from '../icons.js';
 import { empty, field, options, segmented, toast } from '../parts.js';
 import { read, save } from './api.js';
-import { QUIZ, area, btn, download, input, lastPick, pickers, saving, selects } from './kit.js';
+import { QUIZ, area, btn, download, input, jump, lastPick, pickers, saving, selects } from './kit.js';
 
 const LABEL = 'أسئلة تدريبية من إعداد المنصة — ليست أسئلة وزارية ولا معتمدة رسمياً', MIN = 5;
 const LV = { سهل: 1, متوسط: 2, متقدم: 3, صعب: 3 };
@@ -64,5 +64,5 @@ export async function bank(body, alive) {
     const r = ref(), [g, s] = at; if (mode === 'replace' && own.length < MIN && own.length && !confirm(`لديك ${own.length} أسئلة فقط، فسيبقى الطلاب يرون الأصلية معها حتى تكتمل ${MIN}. هل تحفظ؟`)) return;
     const n = await saving(e.currentTarget, null, () => save({ path: QUIZ, message: `admin: quiz ${g}/${s}`, update: (d) => { const o = structuredClone(d || {}); o.schema = 1; o.banks ||= {}; o.hidden ||= {}; if (own.length) (o.banks[g] ||= {})[s] = { status: 'practice', label: LABEL, mode, questions: own }; else if (o.banks[g]) { delete o.banks[g][s]; if (!Object.keys(o.banks[g]).length) delete o.banks[g]; } if (r) { if (hidden.size) o.hidden[r.f] = [...hidden]; else delete o.hidden[r.f]; } return o; } })); if (n) { data = n; load(); }
   };
-  pickers($('[data-pick]'), c, lastPick(), changed); await load();
+  pickers($('[data-pick]'), c, lastPick(), changed); jump.filter = null; await load(); if (jump.add === 'q') { jump.add = ''; openForm(); }
 }

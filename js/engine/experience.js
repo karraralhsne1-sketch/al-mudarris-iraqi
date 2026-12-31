@@ -3,7 +3,7 @@ import { STATIONS } from '../config.js';
 import { Chain } from './chain.js';
 import { CameraRig } from './camera.js';
 import { V, disposeGroup } from './kit.js';
-import { M, createEnvironment } from './materials.js';
+import { FX, M, createEnvironment } from './materials.js';
 import { FrameGovernor } from './quality.js';
 import { createHall, stationX, SPACING } from '../scenes/hall.js';
 import { createEmblem } from '../scenes/emblem.js';
@@ -18,9 +18,9 @@ const NUMS = ['keyI', 'hemiI', 'env', 'rimI', 'fill', 'win', 'topK'];
 // Scene Manager: يملك المشهد والإضاءة والمحطات، ويقدّم travel() لمحرك الانتقالات.
 export class Experience {
   constructor(canvas, tier, { reduced, onLost, onRestored }) {
-    this.tier = tier; this.reduced = reduced; this.canvas = canvas;
+    this.tier = tier; this.reduced = reduced; this.canvas = canvas; FX.veins = tier.name !== 'low';
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: tier.antialias, powerPreference: 'high-performance', stencil: false });
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.02;
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.06;
     r.shadowMap.enabled = !!tier.shadows; r.shadowMap.type = THREE.PCFShadowMap;
     this.scene = new THREE.Scene(); this.scene.fog = new THREE.FogExp2(0xffffff, 0.021);
     this.envRT = createEnvironment(r); this.scene.environment = this.envRT.texture;
@@ -36,7 +36,7 @@ export class Experience {
     canvas.addEventListener('webglcontextrestored', () => {
       this.lost = false; this.envRT.dispose(); this.envRT = createEnvironment(r); this.scene.environment = this.envRT.texture; onRestored?.(); this.start();
     });
-    document.addEventListener('visibilitychange', () => (document.hidden ? r.setAnimationLoop(null) : this.start()));
+    document.addEventListener('visibilitychange', () => (document.hidden ? r.setAnimationLoop(null) : this.start())); addEventListener('shid:scene', () => { if (this.reduced && this.view) this.renderStill(); });
   }
   get portrait() { return innerWidth < 900; }
 
@@ -151,8 +151,8 @@ export class Experience {
         .to(s, { gather: 1, duration: G * k, ease: 'sine.inOut' }, 0.1).add(() => onCue?.('gather'), 0.15)
         .to(rig.pos, { z, y, duration: 2.6 * k, ease: 'power3.inOut' }, 1.9 * k)
         .to(s, { melt: 1, duration: 0.5 * k, ease: 'power2.out' }, (G - 0.05) * k).add(() => onCue?.('form'), (G - 0.05) * k)
-        .to(s, { cast: 1, duration: 0.6 * k, ease: 'none' }, (G + 0.05) * k)
-        .to(s, { lift: 1, duration: 1.15 * k, ease: 'elastic.out(1,0.62)' }, (G + 0.7) * k).add(() => onCue?.('lift'), (G + 0.7) * k)
+        .to(s, { cast: 1, duration: 0.85 * k, ease: 'none' }, (G - 0.1) * k)
+        .to(s, { lift: 1, duration: 1.15 * k, ease: 'power3.inOut' }, (G + 0.7) * k).add(() => onCue?.('lift'), (G + 0.7) * k)
         .add(() => onText?.(), (G + 0.75) * k)
         .to(this.chain, { head: home, duration: 1.3 * k, ease: 'power2.inOut' }, (G + 0.3) * k);
     });

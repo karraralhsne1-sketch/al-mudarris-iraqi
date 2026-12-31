@@ -1,10 +1,10 @@
 import { getCatalog, getSettings } from './data/store.js';
 import * as L from './ui/learn.js';
-import { closedScreen } from './ui/notices.js';
+import { closedScreen, pageScreen } from './ui/notices.js';
 import { quizScreen } from './ui/quiz.js';
 import { admissionsScreen } from './ui/admissions.js';
 import { newsScreen } from './ui/news.js';
-import { errorsScreen, meScreen, setupScreen, syncScreen } from './ui/me.js';
+import { meRoute } from './ui/me.js';
 import { readerScreen } from './ui/reader.js';
 import { resultsGradeScreen, resultsScreen } from './ui/results.js';
 
@@ -27,11 +27,12 @@ export async function resolveRoute(hash) {
     case 'tests': return R(`#/tests${grade ? `/${grade.id}` : ''}`, 'tests', 'tests', L.testsScreen, { grade: grade?.id });
     case 'quiz': { if (!grade?.subjects.includes(p[2])) break; const m = p[3] === 'run' ? 'run' : ''; return R(`#/quiz/${grade.id}/${p[2]}${m ? '/run' : p[3] === 'unit' ? `/unit/${p[4]}` : ''}`, 'quiz', 'tests', quizScreen, { grade: grade.id, subject: p[2], mode: m, unit: p[3] === 'unit' ? p[4] : '' }); }
     case 'read': return R(`#/read/${p[1]}`, 'class', 'library', readerScreen, { id: p[1] }, { reading: true });
-    case 'me': { const S = { setup: setupScreen, errors: errorsScreen, sync: syncScreen, restore: syncScreen }[p[1]]; return R(`#/me${S ? `/${p[1]}${p[1] === 'restore' ? `/${p[2]}` : ''}` : ''}`, 'me', 'home', S || meScreen, { code: p[1] === 'restore' ? p[2] : '' }); }
+    case 'me': { const { load, params, path } = meRoute(p.slice(1)); return R(path, 'me', 'home', load, params, { shell: 'me' }); }
+    case 'page': return R(`#/page/${p[1] || ''}`, 'share', 'home', pageScreen, { id: p[1] });
     case 'admissions': { const q = dec(p[3] || ''); return R(`#/admissions${p[1] ? `/${p[1]}` : ''}${p[2] ? `/${p[2]}` : ''}${q ? `/${encodeURIComponent(q)}` : ''}`, 'admissions', 'admissions', admissionsScreen, { tab: p[1], src: p[2], q }); }
     case 'results': return ['third', 'sixth'].includes(p[1]) ? R(`#/results/${p[1]}`, 'results-grade', 'results', resultsGradeScreen, { grade: p[1] }) : R('#/results', 'results', 'results', resultsScreen);
     case 'news': return R('#/news', 'news', 'news', newsScreen);
-    case 'admin': return R('#/admin', 'class', 'library', async () => (await import('./ui/admin/index.js')).adminScreen());
+    case 'admin': return R(`#/admin${p[1] ? `/${p[1]}` : ''}`, 'admin', 'home', async (q) => (await import('./ui/admin/index.js')).adminScreen(q), { tab: p[1] || '' }, { shell: 'admin' });
     case 'share': return R('#/share', 'share', 'home', L.shareScreen);
   }
   return R('#/', 'home', 'home', L.homeScreen);

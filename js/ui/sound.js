@@ -5,6 +5,8 @@ const LOOP = [0.1, 0.1 + 58.1818181], SCALE = [62, 64, 66, 67, 69, 71, 74, 76];
 const saver = !!navigator.connection?.saveData, pref = { music: !saver, fx: true, vol: 0.5, ...local.get('sound', {}) };
 let ctx = null, master, musicG, fxG, src = null, loading = null, ready = false; const cache = new Map();
 export const sound = {
+  // القيم التي يختارها المالك تخص من لم يغيّر إعداده بنفسه
+  defaults(d = {}) { if (local.get('sound')) return; if (typeof d.music === 'boolean' && !saver) pref.music = d.music; if (typeof d.fx === 'boolean') pref.fx = d.fx; if (d.vol > 0 && d.vol <= 1) pref.vol = d.vol; },
   get music() { return pref.music; }, get fx() { return pref.fx; }, get vol() { return pref.vol; }, get any() { return pref.music || pref.fx; },
   set(k, v) { pref[k] = v; local.set('sound', pref); if (!ctx && ready) unlock(); if (k === 'music') (v ? startMusic : stopMusic)(); if (k === 'vol' && musicG && src) musicG.gain.setTargetAtTime(level(), ctx.currentTime, 0.1); if (k === 'fx' && v) play('note', 2); },
 };

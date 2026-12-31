@@ -48,15 +48,15 @@ export function createHall(tier) {
   if (tier.reflection) {
     const res = Math.round(Math.min(1400, innerWidth) * tier.reflection * Math.min(1.5, devicePixelRatio || 1));
     floor = new THREE.Reflector(new THREE.PlaneGeometry(len + 80, 60), { textureWidth: res, textureHeight: Math.round(res * innerHeight / innerWidth), color: 0xffffff, shader: floorShader, multisample: 0 });
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.ShadowMaterial({ color: 0x2a1458, opacity: 0.3 }));
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.ShadowMaterial({ color: 0x0b021a, opacity: 0.42 }));
     sh.rotation.x = -Math.PI / 2; sh.position.set(cx, 0.012, 12); sh.receiveShadow = true; group.add(sh);
   } else {
-    floor = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.MeshStandardMaterial({ color: 0xd9cdee, roughness: 0.5, metalness: 0.15 }));
+    floor = new THREE.Mesh(new THREE.PlaneGeometry(len + 80, 60), new THREE.MeshStandardMaterial({ color: 0x5a2c98, roughness: 0.3, metalness: 0.3 }));
     floor.receiveShadow = true;
   }
   floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, 12); group.add(floor);
 
-  // المسار المنحني المطعّم بالذهب
+  // المسار المنحني المطعّم بالبلاتين
   const pathPts = (o) => Array.from({ length: 80 }, (_, i) => { const x = xStart - (i / 79) * len; return V(x, 0.02, 5.4 + o + Math.sin(x * 0.21) * 1.5); });
   const ribbon = (o, w, mat) => {
     const pts = pathPts(o), pos = [], idx = [];
@@ -94,7 +94,7 @@ export function createHall(tier) {
 
   // خلفية كل قوس
   const shelfBays = bays.filter((b) => !isDoor(b) && b % 3 !== 0), windowBays = bays.filter((b) => !isDoor(b) && b % 3 === 0);
-  const winMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: new THREE.Color(0xe7b8ff) }, uB: { value: new THREE.Color(0x8a2bff) }, uK: { value: 1 } },
+  const winMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: new THREE.Color(0xd8c0ff) }, uB: { value: new THREE.Color(0x7b36e0) }, uK: { value: 1 } },
     vertexShader: 'varying vec2 v; void main(){ v = position.xy; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }',
     fragmentShader: 'uniform vec3 uA,uB; uniform float uK; varying vec2 v; void main(){ float t = clamp(v.y/8.4,0.,1.); vec2 g = fract(v/1.06+vec2(.5,.25))-.5; vec2 a = abs(g); float sq = max(a.x,a.y), di = (a.x+a.y)*.7071; float star = min(sq,di); float w1 = smoothstep(.012,.03,abs(star-.27)); float w2 = smoothstep(.012,.03,abs(max(sq,di)-.2)); float w3 = max(smoothstep(.27,.29,star)*0.+1.-smoothstep(.012,.026,min(a.x,a.y))*0.,0.); float ray = mix(smoothstep(.008,.022,min(abs(g.x),abs(g.y))),1.,1.-smoothstep(.27,.28,star)); float bars = w1*w2*ray*w3; vec3 c = mix(uA,uB,t)*uK*mix(.22,1.,bars); gl_FragColor = vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
   inst(new THREE.ShapeGeometry(archPanel(5.3, 8.3, 4.5), 16), winMat, windowBays.map((b) => [bayX(b), 0, WALL_Z - 0.35]), false);
@@ -104,8 +104,11 @@ export function createHall(tier) {
   inst(shelf.build().children[0].geometry, M.stoneDark, shelfBays.map((b) => [bayX(b), 0, WALL_Z]), false);
   const strip = new Kit(); shelfYs.slice(1).forEach((y, i) => strip.add('glowWhite', geo.slab(i === 3 ? 4.4 : 5, 0.025, 0.03), [0, y - 0.075, 0.34]));
   inst(strip.build().children[0].geometry, M.glowWhite, shelfBays.map((b) => [bayX(b), 0, WALL_Z]), false);
+  // حزم ضوء تنزل من الشناشيل على الأرض
+  const rays = tier.name === 'low' ? null : new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false, uniforms: { uT: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; uniform float uT; void main(){ float e = smoothstep(0.,.28,v.x)*smoothstep(1.,.72,v.x); float s = .72+.28*sin(v.x*31.+sin(uT*.11)*1.2); gl_FragColor = vec4(vec3(.44,.34,1.)*e*s*pow(v.y,1.35)*.2,1.); }' });
+  if (rays) { const g = new THREE.PlaneGeometry(3.6, 15); g.translate(0, -7.5, 0); g.rotateX(-0.86); const m = inst(g, rays, windowBays.map((b) => [bayX(b) + 0.3, 8.3, WALL_Z + 0.4]), false); m.receiveShadow = false; m.renderOrder = 5; }
   // الكتب
-  const rand = rng(77), books = [], colors = [], palette = [0x6a12d8, 0x9a3dff, 0xe6d2ff, 0x34087a, 0xffffff, 0xb06bff, 0x7a1fe0, 0xc48bff];
+  const rand = rng(77), books = [], colors = [], palette = [0x4a1a86, 0x6d34b4, 0x2d104f, 0x220a40, 0xd4c4e8, 0x8a5cc8, 0x3c1670, 0x5a2a98, 0xa686d6];
   shelfBays.forEach((b) => shelfYs.forEach((y, row) => {
     const half = row === 4 ? 1.75 : 2.45; let x = -half;
     while (x < half - 0.1) {
@@ -114,7 +117,7 @@ export function createHall(tier) {
       x += w + 0.008 + (rand() > 0.95 ? 0.25 : 0);
     }
   }));
-  const bookMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.48, metalness: 0.12 }), books.length);
+  const bookMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.18 }), books.length);
   const c = new THREE.Color();
   books.forEach(([x, y, z, , w, h, d, lean], i) => { dummy.position.set(x, y, z); dummy.rotation.set(0, 0, lean); dummy.scale.set(w, h, d); dummy.updateMatrix(); bookMesh.setMatrixAt(i, dummy.matrix); bookMesh.setColorAt(i, c.set(colors[i])); });
   bookMesh.receiveShadow = true; bookMesh.computeBoundingSphere(); group.add(bookMesh);
@@ -140,7 +143,7 @@ export function createHall(tier) {
   const n = tier.dust, pos = new Float32Array(n * 3), rd = rng(5);
   for (let i = 0; i < n; i++) pos.set([xStart - rd() * len, 0.5 + rd() * 9, -7 + rd() * 18], i * 3);
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xf1e4ff, size: 0.035, transparent: true, opacity: 0.6, depthWrite: false })); group.add(dust);
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xe9dcff, size: 0.028, transparent: true, opacity: 0.5, depthWrite: false })); group.add(dust);
 
-  return { group, floor, winMat, update(t) { dust.position.y = Math.sin(t * 0.15) * 0.35; } };
+  return { group, floor, winMat, update(t) { if (rays) rays.uniforms.uT.value = t; dust.position.y = Math.sin(t * 0.15) * 0.35; } };
 }
